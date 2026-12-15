@@ -4950,14 +4950,12 @@ html.tfe-on .tfe{display:block}
   display:grid;place-items:center;pointer-events:none}
 .hc-emblema b{display:block;font-weight:200;font-size:clamp(90px,min(26dvh,17vw),250px);line-height:.8;letter-spacing:-.07em;margin-left:-.06em;
   color:transparent;background:linear-gradient(175deg,#FFFFFF 10%,color-mix(in srgb,var(--c) 40%,#F3EFE6) 45%,var(--c) 75%,color-mix(in srgb,var(--c2) 80%,#000) 100%);
-  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c) 55%,transparent));
-  animation:hcflutua 6s ease-in-out infinite;will-change:transform}
-/* o eco do número: um contorno que respira por trás */
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c) 55%,transparent))}
+/* o eco do número: um contorno fino por trás. O número e o eco ficam parados:
+   o brilho do número em movimento era o que mais pesava no celular (versão leve) */
 .hc-emblema b::before{content:attr(data-n);position:absolute;inset:0;z-index:-1;color:transparent;
-  -webkit-text-stroke:1px color-mix(in srgb,var(--c) 60%,transparent);transform:scale(1.1);opacity:.2;animation:hceco 4s ease-in-out infinite;will-change:transform,opacity}
+  -webkit-text-stroke:1px color-mix(in srgb,var(--c) 60%,transparent);transform:scale(1.1);opacity:.2}
 .hc-emblema b{position:relative}
-@keyframes hceco{50%{transform:scale(1.17);opacity:.06}}
-@keyframes hcflutua{50%{transform:translate3d(0,-7px,0)}}
 
 /* o gráfico vivo no pé da carta */
 .hc-graf{position:absolute;left:0;right:0;bottom:31%;height:22%;overflow:hidden;pointer-events:none;opacity:.6;
@@ -4969,12 +4967,6 @@ html.tfe-on .tfe{display:block}
 .hc-graf .g{fill:color-mix(in srgb,var(--c) 85%,#fff)}.hc-graf .r{fill:color-mix(in srgb,var(--c) 35%,#3a3a48)}
 .hc-graf line{stroke:color-mix(in srgb,var(--c) 60%,#888);stroke-width:1}
 
-/* faíscas subindo */
-.hc-part{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.hc-part i{position:absolute;left:var(--x);top:0;bottom:0;width:4px;animation:hcsobe var(--s) linear var(--d) infinite;will-change:transform,opacity;opacity:0}
-.hc-part i::before{content:'';position:absolute;left:0;top:0;width:var(--z);height:var(--z);border-radius:50%;
-  background:var(--c);box-shadow:0 0 8px 1px var(--c)}
-@keyframes hcsobe{0%{transform:translate3d(0,100%,0);opacity:0}12%{opacity:.9}80%{opacity:.5}100%{transform:translate3d(10px,-8%,0);opacity:0}}
 
 /* o brilho que passa quando a carta é tocada */
 .hc-brilho{position:absolute;inset:-20%;pointer-events:none;opacity:0;z-index:5;
@@ -5070,7 +5062,6 @@ html[data-tf="m15"] .tf-veu span::before{content:'Velas de 15 minutos'}
 @media(max-height:520px){.hc-vivo{display:none}.hc-sub{display:none}}
 @media(prefers-reduced-motion:reduce){
   .tfe *,.tfe,.tfe-cortina,.tf-veu{animation:none !important;transition-duration:.01s !important;transition-delay:0s !important}
-  .hc-part{display:none}
 }
 /* ═══ ESCOLHA DO TEMPO GRÁFICO: a moldura em volta das cartas ═══
    Só o que está ao redor muda — cabeçalho, título, relógio e rodapé. As
@@ -26610,15 +26601,6 @@ if(window.TF_ESCOLHIDO)arrancarApp();
     return '<svg viewBox="0 0 '+x+' 100" preserveAspectRatio="none" aria-hidden="true">'+h+'</svg>';
   }
   const _graf={M5:grafico(7),M15:grafico(31),M30:grafico(53),H1:grafico(97)};
-  function particulas(){
-    let h='';
-    for(let i=0;i<14;i++){
-      const x=(6+((i*37)%88)),d=-(i*0.73%9).toFixed(2),s=(6+(i*1.7%5)).toFixed(2),z=(1.5+(i%3)*.9).toFixed(1);
-      h+='<i style="--x:'+x+'%;--d:'+d+'s;--s:'+s+'s;--z:'+z+'px"></i>';
-    }
-    return h;
-  }
-  const _part=particulas();
   const RUNA='<svg class="r1" viewBox="0 0 100 100" aria-hidden="true">'+
     '<circle cx="50" cy="50" r="46" stroke-width="1" stroke-dasharray="1 5" opacity=".9"/>'+
     '<circle cx="50" cy="50" r="40" stroke-width="1" stroke-dasharray="18 6 2 6" opacity=".55"/></svg>'+
@@ -26640,7 +26622,6 @@ if(window.TF_ESCOLHIDO)arrancarApp();
         '<span class="hc-hex"></span><span class="hc-raios"></span>'+
         '<span class="hc-feixe"></span>'+
         '<span class="hc-runa">'+RUNA+'</span>'+
-        '<span class="hc-part">'+_part+'</span>'+
         '<span class="hc-graf">'+_graf[tf]+'</span>'+
         '<span class="hc-emblema"><b data-n="'+t.num+'">'+t.num+'</b></span>'+
         '<span class="hc-brilho"></span>'+
