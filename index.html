@@ -15,8 +15,8 @@
 <!-- ═══════════ APLICATIVO NO CELULAR ═══════════
      O manifesto e o service worker fazem o site virar aplicativo na tela inicial
      (sem barra do navegador). O aplicativo abre na hora pela cópia guardada no
-     aparelho e confere por trás se há versão nova no GitHub: na tela de escolha
-     do tempo gráfico ela já entra; nas outras telas aparece "Atualizar". -->
+     aparelho e confere por trás se há versão nova no GitHub: logo ao abrir ela
+     já entra; com o terminal em uso aparece "Atualizar". -->
 <link rel="manifest" href="manifest.webmanifest">
 <script>
 (function(){
@@ -27,8 +27,8 @@
   navigator.serviceWorker.addEventListener('message',function(e){
     if(!e.data||e.data.tipo!=='m15fx-nova')return;
     var h=document.documentElement;
-    /* na tela de escolha do tempo gráfico, parada: entra direto na versão nova */
-    if(h.classList.contains('tfe-on')&&Date.now()-toque>1500){recarregar();return;}
+    /* acabou de abrir e ainda não tocou em nada: entra direto na versão nova */
+    if(performance.now()<6000&&!toque){recarregar();return;}
     if(typeof toast==='function')toast('Versão nova da plataforma pronta','Atualizar',recarregar);
   });
   /* voltou ao aplicativo depois de um tempo fora: confere se há versão nova */
@@ -60,14 +60,14 @@
   var OK={M5:1,M15:1,M30:1,H1:1};
   if(s&&!OK[s])s=null;
   var tf=OK[s||u]?(s||u):'M15';
-  /* Abrir o link ou RECARREGAR a página mostra sempre a escolha do tempo
-     gráfico (os quatro cartões); escolhido, o terminal abre na tela inicial.
-     Só a troca feita por dentro do terminal (o véu) pula essa escolha. */
+  /* Abrir o aplicativo (ou recarregar a página) entra direto no último tempo
+     gráfico usado, na tela "Suas paridades", onde fica o seletor M5 · M15 ·
+     M30 · H1. Só a troca feita por dentro do terminal (o véu) volta para
+     onde você estava. */
   if(s&&!veu)s=null;
   window.TF_MODO=tf;window.TF_ESCOLHIDO=!!s;
   var h=document.documentElement;h.setAttribute('data-tf',tf.toLowerCase());
-  if(!s)h.classList.add('tfe-on');
-  else if(veu)h.classList.add('tf-veu');
+  if(s&&veu)h.classList.add('tf-veu');
 })();
 </script>
 <!-- ═══════════ SINCRONIZAÇÃO NA NUVEM ═══════════
@@ -262,11 +262,6 @@ svg{display:block}
   font-weight:600;flex-shrink:0}
 .assetbar .chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:1px}
 .assetbar .chips::-webkit-scrollbar{display:none}
-
-
-
-
-
 
 .btn.addpar{display:flex;align-items:center;justify-content:center;flex-shrink:0;
   width:30px;height:30px;padding:0;border-radius:6px}
@@ -493,7 +488,6 @@ svg{display:block}
 .aerow .acao{flex-shrink:0}
 .placar{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
 
-
 .placar .k{display:block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
   font-weight:700;margin-top:5px}
 .destaque{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--panel2);
@@ -527,9 +521,6 @@ svg{display:block}
 .dlab:hover{color:var(--txt)}
 .daynav.ativo .dlab{color:var(--cyan);font-weight:600}
 /* ---------- lente do histórico: dia · semana · mês · tudo ---------- */
-
-
-
 
 .diaresumo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .diaresumo .dt{font-size:15px;font-weight:600}
@@ -576,64 +567,15 @@ td.foco .cv b{font-weight:700}
 
 /* ---------- cabeçalho ordenável ---------- */
 
-
-
-
-
-
 /* ---------- filtro por percentual (Análise) ---------- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* interruptor */
 
-
-
-
-
-
-
-
-
 /* lado do corte */
-
-
-
-
-
-
 
 /* valor */
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* leitura do filtro */
-
-
-
-
 
 /* ---------- barra segmentada ---------- */
 .seg{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--panel3)}
@@ -724,19 +666,6 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
 
 /* continuação da escada — os gales que caem depois da virada da hora */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 .regbtns{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .regbtn{border-radius:var(--r);padding:17px 14px;border:1px solid;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:2px;transition:transform .12s var(--t),filter var(--t)}
@@ -761,8 +690,6 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
 
 .nextc{display:flex;align-items:baseline;gap:8px}
 .nextc .hh{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.03em}
-
-
 
 .metarow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
   padding-top:12px;border-top:1px solid var(--line)}
@@ -822,9 +749,6 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
 .dcell .k{font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700}
 .dcell .v{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
 
-
-
-
 /* ════════════════════ ASSISTENTE ════════════════════ */
 .chat{display:flex;flex-direction:column;height:min(70vh,640px)}
 
@@ -833,20 +757,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
 .msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
 .msg.ai b{color:var(--cyan);font-weight:600}
 
-
-
-
-
-
-
-
-
-
 /* ---------- gerenciador de pares ---------- */
-
-
-
-
 
 /* ---------- matriz semanal do cronograma ---------- */
 .matrix{min-width:600px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
@@ -879,22 +790,6 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
 .sess select.sm{padding:5px 22px 5px 8px;font-size:12px;font-family:var(--mono);
   background-position:calc(100% - 12px) 52%,calc(100% - 8px) 52%}
 .cron{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .parrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);
   border-radius:var(--r-sm);margin-bottom:7px;background:var(--panel2);transition:var(--t)}
@@ -948,7 +843,6 @@ html.gt-on .toast{z-index:320;left:50%}
 .toast.on.hasact{pointer-events:auto}   /* o aviso com "Desfazer" precisa aceitar o toque */
 .btn.danger{color:var(--red);border-color:rgba(246,94,107,.3)}
 .btn.danger:hover{color:var(--red);border-color:var(--red);background:var(--red-soft)}
-
 
 /* com uma janela aberta o aviso sobe, para não cobrir os botões */
 .toast.up{bottom:auto;top:20px;transform:translate(-50%,-80px)}
@@ -1140,32 +1034,10 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 .gcard.foco::before{background:linear-gradient(90deg,transparent,rgba(34,211,238,.8),transparent)}
 .gcard.lider::before{background:linear-gradient(90deg,transparent,rgba(217,180,91,.85),transparent)}
 
-
-
-
-
-
 .gselo{font-size:8px;letter-spacing:.02em;font-weight:700;flex-shrink:0;
   padding:3px 8px;border-radius:99px;white-space:nowrap}
 .gselo.uso{color:var(--cyan);border:1px solid var(--cyan-line);background:var(--cyan-soft)}
 .gselo.top{color:#221A08;background:linear-gradient(180deg,#E6CA7C,#C9A24C)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .glin{display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding-bottom:clamp(2px,.5vh,4px);border-bottom:1px solid rgba(120,152,196,.08)}
@@ -1173,11 +1045,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 .glin i{font-style:normal;font-size:9px;color:var(--faint);font-weight:500}
 .glin b{font-family:var(--mono);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .glin .tag{font-size:8px;padding:2px 6px}
-
-
-
-
-
 
 /* ---------- leitura do momento ---------- */
 .gread{max-width:760px;margin:0 auto;text-align:center;font-size:clamp(11.5px,1.45vh,13px);
@@ -1216,8 +1083,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 .gate-nota{font-size:10px;color:var(--faint);line-height:1.65;max-width:560px}
 .gate-nota em{font-style:normal;color:var(--dim)}
 
-
-
 /* volta para a tela inicial pelo logotipo */
 .side-brand,.topmark{cursor:pointer}
 
@@ -1246,8 +1111,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
   background:linear-gradient(168deg,rgba(18,28,45,.8) 0%,rgba(7,12,21,.9) 74%);
   box-shadow:0 24px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.03)}
 
-
-
 .gesc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   padding:10px 16px;border-bottom:1px solid var(--fio);background:rgba(34,211,238,.03)}
 .gesc-l{font-size:10px;color:var(--dim);font-weight:500}
@@ -1258,51 +1121,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 .gesc-b button:hover{color:var(--txt);background:var(--panel2)}
 .gesc-b button.on{background:var(--cyan-soft);color:var(--cyan);
   box-shadow:inset 0 0 0 1px var(--cyan-line)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ---------- rodapé / entrada ---------- */
 .gate-foot{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1vh,11px);text-align:center;
@@ -1318,8 +1136,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 .gtenter:active{transform:translateY(0)}
 .gate-nota{font-size:10px;color:var(--faint);line-height:1.65;max-width:560px}
 .gate-nota em{font-style:normal;color:var(--dim)}
-
-
 
 /* volta para a tela inicial pelo logotipo */
 .side-brand,.topmark{cursor:pointer}
@@ -1386,7 +1202,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
   .gdbtn{gap:10px;padding:11px 14px}
   .gdbtn .rs{display:none}
 }
-
 
 /* ---------- quem pediu menos movimento, recebe menos movimento ---------- */
 @media(prefers-reduced-motion:reduce){
@@ -1645,9 +1460,6 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 
 /* ---------- tamanho do ciclo ---------- */
 
-
-
-
 /* campo com unidade dentro, para o rótulo não virar uma frase */
 .inpu{position:relative;display:flex;align-items:center}
 .inpu input{width:100%}
@@ -1659,17 +1471,7 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 
 /* escolha em trilho, no lugar de mais um select */
 
-
-
-
-
 /* ---------- planos de entrada calculados ---------- */
-
-
-
-
-
-
 
 .plano{position:relative;display:flex;flex-direction:column;text-align:left;overflow:hidden;
   background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);transition:var(--t)}
@@ -1680,98 +1482,26 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
   background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet))}
 .plano.nao{opacity:.62}
 
-
-
-
-
-
-
-
-
 /* fatia da banca que a entrada representa */
 .pl-p{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--dim);
   min-width:46px;text-align:right;cursor:help}
 .plano.on .pl-p{color:var(--faint)}
 
-
-
-
-
-
-
-
-
-
-
-
-
 .lad{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* numerozinho do passo, para a tela ser lida de cima para baixo */
 
-
-
-
-
-
 .sumo{font-family:var(--mono)}
-
 
 /* ═══════════ META DA BANCA ═══════════ */
 
-
-
-
-
-
-
 .mcd{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint)}
-
 
 /* resumo da projeção: os quatro números que resumem o plano */
 /* ─── console de configuração: onde os números entram ───
    Um campo é um bloco só — rótulo, unidade e valor no mesmo cartão,
    que acende no foco. Nada de caixa dentro de caixa.               */
 .cfg{padding:17px 16px 19px}
-
-
-
-
-
-
-
-
-
-
 
 .cf-k{font-size:7.5px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;
   color:var(--faint);transition:color .16s;line-height:1.3}
@@ -1781,43 +1511,21 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
   color:var(--faint);flex-shrink:0}
 .cf-s{margin-left:auto}
 
-
-
-
 /* o tempo: número e unidade no mesmo cartão */
 .tempo{gap:9px}
 .tempo .inp{flex:0 0 52px;width:52px}
 
-
-
-
 /* as duas partes do simulador */
-
-
 
 /* ---------- escolha do que descobrir, na aba Simulação ---------- */
 
-
 /* campo só de leitura: a taxa que a conta encontrou */
-
-
 
 /* a aba mostra só os campos do modo em uso */
 
-
 /* ---------- registro da banca de hoje ---------- */
 
-
-
-
-
 /* trilho de cumprimento: quantos dias do plano a banca de hoje já cobre */
-
-
-
-
-
-
 
 /* ══════════════════════════════════════════════════════════════════
    O DIA — o instrumento de registro
@@ -1826,27 +1534,12 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
    — e o campo é a única coisa azul da tela, para não haver dúvida de
    onde se digita.                                                   */
 
-
 /* ---------- navegação do dia ---------- */
-
-
-
-
-
-
-
 
 /* o seletor nativo fica por cima, invisível: o clique abre o calendário
    do sistema, mas quem aparece é o nosso */
 
-
-
-
-
 /* ---------- o alvo do dia ---------- */
-
-
-
 
 /* ---------- o valor do dia: o centro da área ----------
    Não é um formulário, é o mostrador. O número é grande, centrado e sem
@@ -1854,69 +1547,9 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
    está lá. Enquanto se digita, a linha de baixo já diz o que aquele
    número significa contra a meta. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ---------- leitura rápida do dia ---------- */
 
-
-
-
-
-
 /* ---------- a escada ---------- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ---------- o fecho: a única coisa acesa da tela ---------- */
 /* sem as setinhas do navegador: dinheiro não se clica, se digita */
@@ -1931,14 +1564,7 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
   box-shadow:0 16px 32px -12px rgba(34,211,238,.7),inset 0 1px 0 rgba(255,255,255,.45)}
 .dgo:active{transform:translateY(0)}
 
-
-
-
 /* ---------- caixa: aporte e saque, fora do resultado ---------- */
-
-
-
-
 
 @media(max-width:620px){
   
@@ -1951,75 +1577,16 @@ a,button,.sub,.tb,.gcard,.plano{touch-action:manipulation;
 
 /* ---------- gaveta do detalhe do dia ---------- */
 
-
-
-
-
-
-
-
-
-
 /* navegação da tabela dia a dia */
-
-
-
-
-
-
 
 td.acao{text-align:right;width:1%;white-space:nowrap}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* trilho do prazo: onde hoje cai entre a data inicial e a final */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .btn.win{border-color:rgba(16,217,155,.35);color:var(--green);background:var(--green-soft);font-weight:600}
 .btn.win:hover{border-color:var(--green);background:rgba(16,217,155,.18)}
 .btn.lose{border-color:rgba(246,94,107,.35);color:var(--red);background:var(--red-soft);font-weight:600}
 .btn.lose:hover{border-color:var(--red);background:rgba(246,94,107,.18)}
-
 
 .mop{display:grid;grid-template-columns:34px 1fr auto 54px 34px;align-items:center;gap:10px;
   padding:10px 13px;border-top:1px solid var(--line);background:var(--panel2)}
@@ -2027,13 +1594,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .mop.w{box-shadow:inset 2px 0 0 var(--green)}
 .mop.l{box-shadow:inset 2px 0 0 var(--red)}
 .mop.tot{background:var(--panel3);font-weight:700}
-
-
-
-
-
-
-
 
 .btn.ic{width:34px;padding:0;justify-content:center;font-size:17px;line-height:1}
 .tag.t-dim{color:var(--faint);border-color:var(--line2);background:transparent}
@@ -2045,12 +1605,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 }
 
 /* ── legenda da escada: melhor › pior, uma vez por tabela ── */
-
-
-
-
-
-
 
 /* rótulo dentro da fatia da barra */
 .seg.rot{height:16px;border-radius:5px}
@@ -2067,73 +1621,24 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 
 /* ── seletor de ordenação da Análise ── */
 
-
-
-
 .subs.sm .sub{padding:5px 10px;font-size:11px}
 
 /* ── mapa hora × dia da semana ── */
 
-
-
-
-
-
-
-
-
-
-
-
-
 .op.vazia td{opacity:.5}
-
 
 /* ═══════════ GERENCIAMENTO DE BANCA ═══════════ */
 /* barra do dia entre stop loss e stop win */
 .gbar{margin-top:14px}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* área de lançamento */
-
-
-
-
-
-
-
 
 .btn.dgr{color:var(--faint)}
 .btn.dgr:hover{color:var(--red);border-color:rgba(246,94,107,.35)}
 
 /* ── lançar por resultado: um toque, o valor vem da escada ── */
 
-
-
 .resg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
-
-
-
-
-
-
-
-
-
-
 
 @media(max-width:640px){
   .resg{grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}
@@ -2144,14 +1649,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 
 /* lista de lançamentos */
 
-
-
-
-
-
-
-
-
 .li{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
 .lt{font-size:12px;color:var(--dim)}
 
@@ -2160,12 +1657,8 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 
 .lh{font-family:var(--mono);font-size:10px;color:var(--faint);text-align:right}
 
-
 /* estatísticas */
 .egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
-
-
-
 
 @media(max-width:860px){
   
@@ -2177,47 +1670,7 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 
 /* ─── dia a dia no celular: um cartão por dia ─── */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* a lista do mapa rola dentro do próprio quadro: a tela não cresce por causa dela */
-
-
-
 
 /* ══════════════════════════════════════════════════════════════════
    CELULAR · ACABAMENTO
@@ -2342,7 +1795,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
   .tw tbody td{font-size:13.5px}
 }
 
-
 /* ══════════════════════════════════════════════════════════════════
    MESA DE CATALOGAÇÃO · AGORA · CELULAR (redesenho)
    O registro vira uma mesa só: a fita com as horas do dia, as quatro
@@ -2430,7 +1882,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 #cycle.velas .step.done{cursor:pointer}
 #cycle.velas .step.done:active{transform:scale(.96)}
 
-
 @keyframes velaviva{0%,100%{background:var(--panel)}50%{background:rgba(34,211,238,.22)}}
 
 /* ---------- mesa: botões ---------- */
@@ -2486,7 +1937,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
   background:radial-gradient(130% 100% at 100% 0%,rgba(34,211,238,.11),transparent 55%),var(--panel)}
 .agnow:empty{display:none}
 
-
 .ag-k{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);font-weight:500;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag-dot{width:7px;height:7px;border-radius:99px;background:var(--faint);flex-shrink:0}
@@ -2495,8 +1945,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .ag-hora{display:block;margin-top:7px;font-family:var(--mono);font-size:42px;font-weight:700;
   letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .ag-s{display:block;margin-top:6px;font-size:12px;color:var(--dim)}
-
-
 
 .ag-bar{height:4px;margin-top:14px;border-radius:99px;background:var(--panel3);overflow:hidden}
 .ag-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan-d),var(--cyan));
@@ -2520,10 +1968,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .agv.fut{opacity:.45}
 .agv-t{font-family:var(--mono);font-size:10px;color:var(--dim)}
 
-
-
-
-
 .ag-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:15px;padding:13px 14px;
   border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);
   font-size:13.5px;font-weight:600;transition:var(--t)}
@@ -2532,9 +1976,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .ag-cta.urg{border-color:transparent;color:#03161C;background:linear-gradient(180deg,#34DDF4,#12B4CF);
   box-shadow:0 12px 28px -14px rgba(34,211,238,.8)}
 .ag-prox{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
-
-
-
 
 .agp{position:relative;flex:0 0 auto;width:118px;display:flex;flex-direction:column;gap:6px;
   padding:12px 12px 11px 15px;text-align:left;overflow:hidden;isolation:isolate;
@@ -2577,11 +2018,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .agp-sep::after{content:'';display:block;width:1px;height:70%;background:linear-gradient(180deg,transparent,var(--line2),transparent)}
 .agp-vt{font-style:normal;font-size:10px;color:var(--yellow);margin-left:4px;vertical-align:middle}
 
-
-
-
-
-
 .agp-r{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:5px;vertical-align:middle}
 .agp.top{border-color:rgba(217,180,91,.55);
   box-shadow:0 0 0 1px rgba(217,180,91,.16),0 14px 30px -22px rgba(217,180,91,.55);background:linear-gradient(160deg,rgba(217,180,91,.13),transparent 70%),var(--panel2)}
@@ -2607,11 +2043,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .ag-link:hover{text-decoration-color:var(--yellow)}
 @media(max-width:380px){.ag-cron b{font-size:34px}.ag-cron em{font-size:26px}}
 
-
-
-
-
-
 .legenda{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}
 .lg-t{font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:9px}
 .lg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px}
@@ -2633,67 +2064,13 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .lg-q span{display:block;font-size:10.5px;color:var(--faint);line-height:1.5;margin-top:3px}
 /* encadeamento */
 
-
-
-
-
-
-
-
-
 /* ramos do gatilho */
-
-
-
-
-
-
 
 /* gatilhos */
 
-
-
-
-
-
-
-
-
-
-
 /* indicação do ciclo */
 
-
-
-
-
-
-
-
-
-
-
 /* assistente enxuto */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
 .refcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:13px 14px;text-align:left;
@@ -2730,18 +2107,7 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .gcard.on{box-shadow:0 0 0 1px var(--cyan-line),0 1px 0 rgba(255,255,255,.1) inset,0 34px 60px -34px rgba(34,211,238,.45),0 26px 48px -32px #000}
 .gcard.on::after{opacity:.85}
 
-
-
-
-
-
 /* a janela: hora grande e o selo da referência */
-
-
-
-
-
-
 
 /* filtro de referência e ordem */
 .grkref{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0 2px;font-size:10.5px;color:var(--faint)}
@@ -2752,29 +2118,7 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .grkref button.on{border-color:var(--cyan-line);color:var(--cyan);background:linear-gradient(160deg,rgba(34,211,238,.16),transparent 70%),var(--panel2);
   box-shadow:0 0 0 1px rgba(34,211,238,.14),0 10px 20px -16px rgba(34,211,238,.6)}
 
-
-
 /* ═══ par e ímpar — uma área para cada lado ═══ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* estado da janela no relógio de hoje */
 
@@ -2782,14 +2126,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .qdo.ps{color:var(--line2)}
 .qdo.ag{color:var(--cyan);font-weight:700}
 .qdo.px{color:var(--gold);font-weight:700}
-
-
-
-
-
-
-
-
 
 /* estados de cada vela no histórico */
 .pip.d{color:#C6A4FF;border-color:rgba(198,164,255,.55);background:rgba(198,164,255,.14);font-size:11px}
@@ -2802,15 +2138,12 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .hlegenda .pip{width:20px;height:20px;min-width:20px;font-size:9.5px;pointer-events:none;display:inline-flex;
   align-items:center;justify-content:center}
 
-
 .pend-sec{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;
   margin:14px 0 2px}
 .pend-sec em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:400;color:var(--line2)}
 .pend-l.branco{opacity:.8}
 .pend-l.branco .pd-h{color:var(--faint)}
 /* pendências de catalogação */
-
-
 
 .pend{margin-top:18px;border:1px solid rgba(245,165,36,.28);border-radius:18px;padding:16px 18px;
   background:radial-gradient(110% 80% at 0% 0%,rgba(245,165,36,.10),transparent 60%),var(--panel2);
@@ -2856,14 +2189,8 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .gp-nome{font-size:26px;font-weight:700;letter-spacing:-.035em;color:var(--txt);line-height:1.05}
 .gpar.on .gp-nome{color:hsla(var(--ph,200),95%,72%,1)}
 
-
-
-
-
-
 .gp-pe{font-size:11px;color:var(--dim);line-height:1.5}
 .gp-pe b{font-family:var(--mono);color:var(--txt)}
-
 
 .gpar.novo{align-items:flex-start;justify-content:center;gap:8px;border-style:dashed;background:var(--panel)}
 .gpar.novo .gp-plus{font-size:30px;line-height:1;color:var(--cyan);font-weight:300}
@@ -2878,104 +2205,12 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 /* ═══ janelas em cartões: sem rolagem lateral, tudo enquadrado ═══ */
 /* ═══ lista da porta: colunas numéricas, acabamento premium ═══ */
 
-
-
-
-
-
-
-
-
-
-
-
 /* fração pequena embaixo do número nas tabelas */
 .frac{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--faint);margin-top:1px}
 
-
-
-
-
 /* ═══ detalhe da janela, dentro da lista ═══ */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ═══ M15 AI — leitura do dia ═══ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ═══ gaveta do horário ═══ */
 .dw-ctx{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -3001,7 +2236,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .dw-qp div:last-child{border-bottom:none;background:var(--panel2);color:var(--txt);font-weight:600}
 .dw-qp b{font-family:var(--mono);font-weight:600;color:var(--txt)}
 .dw-qp b.neg{color:var(--red)}
-
 
 .dw-sub{font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-top:14px}
 .dw-aviso{border:1px solid rgba(245,165,36,.32);background:var(--yellow-soft);border-radius:var(--r-sm);
@@ -3240,7 +2474,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
   .histbar .jfbtn{margin-top:0}
   #histPn.filt-on #histFiltBtn{color:var(--cyan);border-color:var(--cyan-line);background:var(--cyan-soft)}
 
-
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -3322,26 +2555,11 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 }
 /* ═══ console de filtros e cartões compactos ═══ */
 
-
-
-
-
-
-
-
 /* separador de turno dentro da grade */
-
-
 
 /* cartões mais baixos: cabe mais janela na tela sem perder a leitura */
 
 .jcard{gap:9px;padding:12px 13px 10px;border-radius:15px}
-
-
-
-
-
-
 
 .jp{padding:3px 1px;border-radius:7px}
 .jp i{font-size:6.5px;letter-spacing:.04em}
@@ -3352,8 +2570,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .jn b{font-size:12px;margin-top:2px}
 .jn u{font-size:8px}
 .jf{padding-top:8px;font-size:9.5px}
-
-
 
 .jcard{position:relative;display:flex;flex-direction:column;gap:13px;padding:16px 17px 14px;
   border:1px solid var(--line);border-radius:18px;cursor:pointer;isolation:isolate;overflow:hidden;
@@ -3374,18 +2590,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .jcard.aberta{border-color:var(--cyan-line)}
 .jh{display:flex;align-items:center;gap:9px}
 .jrk{font-family:var(--mono);font-size:10px;color:var(--faint);background:var(--panel3);border-radius:6px;padding:3px 6px}
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* a régua do ciclo */
 
@@ -3422,61 +2626,25 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
   .jn b{font-size:13px}
 }
 
-
-
-
-
 .jcard .jf{padding-top:7px}
 /* console centralizado, tingido pelo gale escolhido */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* os cartões herdam a cor do gale escolhido */
 
 .jcard.lider{border-color:color-mix(in srgb,var(--gc,var(--cyan)) 45%,transparent)}
 
-
-
 /* faixa da janela que está para ser operada */
-
-
-
-
-
-
-
-
-
 
 .jcard.destaque{border-color:color-mix(in srgb,var(--gc,var(--cyan)) 55%,transparent);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--gc,var(--cyan)) 28%,transparent),
     0 1px 0 rgba(255,255,255,.07) inset,0 30px 56px -34px color-mix(in srgb,var(--gc,var(--cyan)) 45%,#000)}
-
-
 
 /* os blocos internos do cartão ocupam a largura toda (a faixa de destaque
    estava encolhendo o primeiro cartão) */
 .jcard{align-items:stretch}
 .jcard>*{min-width:0;width:100%}
 
-
 /* a janela da vez: dourada e no centro da grade */
-
-
-
-
-
 
 .jcard.destaque{grid-column:1/-1;justify-self:center;width:100%;max-width:430px;
   border-color:rgba(217,180,91,.55);
@@ -3490,8 +2658,6 @@ td.acao{text-align:right;width:1%;white-space:nowrap}
 .jcard.destaque .jver{color:var(--gold)}
 @media(max-width:700px){.jcard.destaque{max-width:none}}
 /* ═══ verde e vermelha ═══ */
-
-
 
 .cf-lado{position:relative;padding:16px 18px;border-radius:18px;overflow:hidden;
   border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.04),transparent 55%),var(--panel2);
@@ -3601,7 +2767,6 @@ input.inp::placeholder{color:var(--faint)}
 .jcard.rasa{opacity:.88}
 .jcard.passou{opacity:.86}
 
-
 .agp.pass{opacity:.82}
 /* rótulos pequenos com leitura real */
 .jn i,.jp i,.jf,.jrk{color:#A9BCD6}
@@ -3612,7 +2777,6 @@ table th{color:#A9BCD6}
 .tag{border-width:1px}
 /* blocos internos dos cartões com fundo próprio */
 .jn,.jp{background:rgba(255,255,255,.05);border-color:var(--line)}
-
 
 /* ═══════════════════════════════════════════════════════════
    AJUSTE FINAL DO TEMA
@@ -3763,15 +2927,7 @@ table tbody tr:hover{background:rgba(255,255,255,.05)}
 
 /* a faixa da janela da vez não pinta a linha inteira: só a cápsula dourada */
 
-
-
 /* comparação recolhida dentro de cada aba */
-
-
-
-
-
-
 
 /* ═══ tabelas da Análise no mesmo padrão dos recortes ═══
    percentual em cima, contagem embaixo, coluna do win destacada */
@@ -3816,7 +2972,6 @@ td.c-acc .cv b{color:var(--txt)}
 .neg-bt.tg .nb-ic{background:linear-gradient(150deg,#3DC0F5,#1C8ADB);color:#fff;box-shadow:0 8px 20px -8px rgba(42,171,238,.9)}
 .neg-bt.tg .nb-ic svg{fill:#fff}
 .neg-canal{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#8C8575;text-align:center}
-
 
 .ovl.neg{background:radial-gradient(90% 70% at 50% 20%,rgba(217,180,91,.10),transparent 60%),rgba(3,3,4,.9)}
 .modal.lux.neg{width:min(460px,100%);border:1px solid rgba(217,180,91,.38);background:#0B0A08;
@@ -3888,12 +3043,7 @@ td.c-acc .cv b{color:var(--txt)}
 .neg-outra:hover{color:#E8CD8A}
 .modal.lux.neg .lux-pe{border-top-color:rgba(217,180,91,.16);color:#7A7466}
 
-
-
-
-
 .userbox{position:relative}
-
 
 /* ═══ rolagem fluida ═══
    O fundo da porta de entrada (brilhos + malha) é fixo e fica numa camada
@@ -4402,9 +3552,6 @@ html.tut-on .gate,html.tut-on .app,html.tut-on .tabbar{visibility:hidden}
 .assetbar .cl{display:flex;align-items:center;gap:9px}
 .assetbar .cl em{font-style:normal;color:color-mix(in srgb,var(--c) 62%,#9C9585)}
 
-
-
-
 .btn.addpar{border:0 !important;border-radius:10px;background:rgba(255,255,255,.04);color:#9C9585;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .btn.addpar:hover{color:#22D3EE;background:rgba(34,211,238,.1);box-shadow:inset 0 0 0 1px rgba(34,211,238,.4)}
@@ -4734,21 +3881,10 @@ h1,h2,h3,.gate-hero p,.gread,.ph p,.bk-sub{text-wrap:balance}
 
 /* ---------- Janelas do dia: uma margem só para tudo ---------- */
 
-
-
-
-
-
-
-
-
-
 /* ---------- cartão da janela ---------- */
 .jcard{gap:12px;padding:16px}
 
-
 /* escada: colunas iguais, rótulo curto, nada cortado */
-
 
 .jp{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0;border-radius:8px;text-align:center}
 .jp i{display:block;font-size:8px !important;letter-spacing:.08em;line-height:1;white-space:nowrap;overflow:visible;text-overflow:clip}
@@ -4851,189 +3987,17 @@ h1,h2,h3,.gate-hero p,.gread,.ph p,.bk-sub{text-wrap:balance}
   .panel-b>.filters .stepper .sv{flex:1;display:flex;justify-content:center;align-items:baseline}
 }
 
-/* ═══════════════════════════════════════════════════════════
-   TEMPO GRÁFICO — tela de escolha (M5 · M15) e identidade do M5
-   Duas cartas vivas, como numa seleção de heróis: cada uma com a sua
-   arte animada. Tudo que se mexe é transform/opacity, para rodar liso
-   até em celular simples.
-   ═══════════════════════════════════════════════════════════ */
+/* ═══ TEMPO GRÁFICO: a cor de cada um e o véu da troca ═══
+   Ao trocar no seletor M5 · M15 · M30 · H1, um véu na cor do tempo gráfico
+   cobre a tela enquanto o outro terminal abre. */
 html{--tfc:#22D3EE}
 html[data-tf="m5"]{--tfc:#B497FF}
-html.tfe-on,html.tfe-on body{overflow:hidden}
-
-.tfe{--bone:#F3EFE6;--bone2:#BDB6A7;--bone3:#7D776B;--ouro:#E2BE6A;
-  position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;
-  background:#020203;color:var(--bone);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
-  -webkit-font-smoothing:antialiased;opacity:1;transition:opacity .12s ease}
-html.tfe-on .tfe{display:block}
-.tfe.parado *,.tfe.parado *::before,.tfe.parado *::after{animation-play-state:paused !important}
-.tfe.some{opacity:0;pointer-events:none}
-
-/* a arena: névoa colorida atrás de cada carta e um chão que reflete */
-.tfe-arena{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.tfe-arena i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;will-change:transform}
-.tfe-arena i:nth-child(1){left:-18vmax;top:-10vmax;background:radial-gradient(closest-side,rgba(150,110,255,.30),transparent 70%);animation:tfenevoa 18s ease-in-out infinite alternate}
-.tfe-arena i:nth-child(2){right:-20vmax;top:-6vmax;background:radial-gradient(closest-side,rgba(40,200,235,.24),transparent 70%);animation:tfenevoa 22s ease-in-out infinite alternate-reverse}
-.tfe-arena i:nth-child(3){left:20%;bottom:-48vmax;width:60vmax;background:radial-gradient(closest-side,rgba(226,190,106,.12),transparent 70%)}
-.tfe-arena::after{content:'';position:absolute;inset:0;background:
-  radial-gradient(120% 80% at 50% 45%,transparent 50%,rgba(0,0,0,.85) 100%),
-  linear-gradient(180deg,transparent 70%,rgba(0,0,0,.6))}
-@keyframes tfenevoa{to{transform:translate3d(6vmax,4vmax,0) scale(1.08)}}
-.tfe-grao{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-.tfe-in{position:relative;z-index:1;height:100vh;height:100dvh;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
-  padding:calc(env(safe-area-inset-top,0px) + clamp(12px,2.4vh,26px)) clamp(14px,3vw,44px) calc(env(safe-area-inset-bottom,0px) + clamp(10px,2vh,22px))}
-.tfe-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
-.tfe-marca{display:flex;align-items:center;gap:11px;min-width:0}
-.tfe-glifo{width:32px;height:32px;border-radius:50%;flex:0 0 auto;background:var(--marca) center/cover no-repeat;
-  box-shadow:0 0 0 1px rgba(226,190,106,.45),0 0 24px -6px rgba(226,190,106,.6)}
-.tfe-marca b{display:block;font-size:13.5px;font-weight:600;letter-spacing:.12em;line-height:1;color:var(--bone)}
-.tfe-marca em{display:block;margin-top:5px;font-style:normal;font-size:10.5px;line-height:1;color:var(--bone3)}
-.tfe-tit{margin:0;text-align:center;font-weight:300;font-size:clamp(14px,1.5vw,20px);letter-spacing:.01em;color:var(--bone2);white-space:nowrap}
-.tfe-tit b{font-weight:500;color:var(--bone)}
-.tfe-data{margin:0;justify-self:end;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:500;
-  color:var(--bone);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-
-/* o palco */
-.tfe-palco{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.4vw,56px);min-height:0;perspective:1400px}
-.hc{--c:#3DDCF4;--c2:#0E7490;--cg:rgba(61,220,244,.55);--rx:0deg;--ry:0deg;--mx:0;--my:0;
-  position:relative;flex:0 0 auto;height:min(74dvh,700px);aspect-ratio:.68/1;max-width:44vw;
-  margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center;
-  -webkit-tap-highlight-color:transparent;outline:none;
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
-.hc[data-tf="M5"]{--c:#B497FF;--c2:#5B3FD6;--cg:rgba(180,151,255,.6)}
-.tfe-palco:has(.hc:hover) .hc:not(:hover),.tfe-palco:has(.hc:focus-visible) .hc:not(:focus-visible){opacity:.5}
-.hc:hover,.hc:focus-visible{transform:translateY(-10px)}
-
-.hc-moldura{position:absolute;inset:0;border-radius:24px;overflow:hidden;isolation:isolate;
-  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;
-  box-shadow:0 30px 70px -30px #000,0 0 0 1px rgba(255,255,255,.05);will-change:transform}
-.hc.vira .hc-moldura{transition:transform .08s linear,box-shadow .45s ease}
-.hc:hover .hc-moldura,.hc:focus-visible .hc-moldura{box-shadow:0 40px 90px -30px var(--cg),0 0 0 1px rgba(255,255,255,.08)}
-/* a borda viva: um feixe de luz que gira em volta da carta */
-.hc-moldura::before{content:'';position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;margin:-80% 0 0 -80%;z-index:-1;
-  background:conic-gradient(from 0deg,transparent 0 52%,color-mix(in srgb,var(--c) 70%,transparent) 66%,var(--ouro) 74%,#fff 76%,var(--c) 80%,transparent 92%);
-  animation:hcgira 5.5s linear infinite;will-change:transform}
-.hc:hover .hc-moldura::before{animation-duration:2.6s}
-@keyframes hcgira{to{transform:rotate(360deg)}}
-.hc-arte{position:absolute;inset:1.5px;border-radius:23px;overflow:hidden;
-  background:
-    radial-gradient(90% 40% at 50% 100%,color-mix(in srgb,var(--c2) 45%,transparent),transparent 70%),
-    radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--c2) 55%,#000) 0%,#07060C 55%,#030305 100%)}
-/* textura de colmeia, como a armadura de uma skin */
-.hc-hex{position:absolute;inset:0;pointer-events:none;opacity:.13;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33v16.17' fill='none' stroke='%23ffffff' stroke-width='.7'/%3E%3C/svg%3E");
-  -webkit-mask:radial-gradient(70% 55% at 50% 40%,#000,transparent 75%);mask:radial-gradient(70% 55% at 50% 40%,#000,transparent 75%)}
-/* raios de luz girando atrás do emblema */
-.hc-raios{position:absolute;left:50%;top:38%;width:170%;aspect-ratio:1;margin:-85% 0 0 -85%;pointer-events:none;opacity:.5;
-  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 34%,transparent) 0 4deg,transparent 4deg 18deg);
-  -webkit-mask:radial-gradient(closest-side,#000 8%,transparent 62%);mask:radial-gradient(closest-side,#000 8%,transparent 62%);
-  animation:hcgira 60s linear infinite;will-change:transform}
-.hc:hover .hc-raios{opacity:.8}
-/* cantoneiras douradas */
-.hc-arte::before,.hc-arte::after{content:'';position:absolute;z-index:6;width:34px;height:34px;pointer-events:none;opacity:.8;
-  border:1.5px solid var(--ouro);filter:drop-shadow(0 0 6px rgba(226,190,106,.55))}
-.hc-arte::before{left:10px;top:10px;border-right:0;border-bottom:0;border-top-left-radius:14px}
-.hc-arte::after{right:10px;bottom:10px;border-left:0;border-top:0;border-bottom-right-radius:14px}
-
-.hc-feixe{position:absolute;left:50%;top:-10%;width:90%;height:75%;margin-left:-45%;pointer-events:none;
-  background:radial-gradient(50% 60% at 50% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);opacity:.7;
-  transform:translate3d(calc(var(--mx)*-10px),0,0)}
-.hc-runa{position:absolute;left:50%;top:38%;width:92%;aspect-ratio:1;transform:translate3d(-50%,-50%,0);pointer-events:none;opacity:.55}
-.hc-runa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
-.hc-runa svg.r1{animation:hcgira 34s linear infinite}
-.hc-runa svg.r2{animation:hcgira 52s linear infinite reverse}
-.hc-runa circle{fill:none;stroke:var(--c);vector-effect:non-scaling-stroke}
-
-.hc-emblema{position:absolute;left:0;right:0;top:38%;transform:translate3d(calc(var(--mx)*14px),calc(-50% + var(--my)*10px),0);
-  display:grid;place-items:center;pointer-events:none}
-.hc-emblema b{display:block;font-weight:200;font-size:clamp(90px,min(26dvh,17vw),250px);line-height:.8;letter-spacing:-.07em;margin-left:-.06em;
-  color:transparent;background:linear-gradient(175deg,#FFFFFF 10%,color-mix(in srgb,var(--c) 40%,#F3EFE6) 45%,var(--c) 75%,color-mix(in srgb,var(--c2) 80%,#000) 100%);
-  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c) 55%,transparent))}
-/* o eco do número: um contorno fino por trás. O número e o eco ficam parados:
-   o brilho do número em movimento era o que mais pesava no celular (versão leve) */
-.hc-emblema b::before{content:attr(data-n);position:absolute;inset:0;z-index:-1;color:transparent;
-  -webkit-text-stroke:1px color-mix(in srgb,var(--c) 60%,transparent);transform:scale(1.1);opacity:.2}
-.hc-emblema b{position:relative}
-
-/* o gráfico vivo no pé da carta */
-.hc-graf{position:absolute;left:0;right:0;bottom:31%;height:22%;overflow:hidden;pointer-events:none;opacity:.6;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
-  transform:translate3d(calc(var(--mx)*-6px),0,0)}
-.hc-graf svg{position:absolute;left:0;top:0;height:100%;width:200%;animation:hcanda 16s linear infinite;will-change:transform}
-.hc[data-tf="M15"] .hc-graf svg{animation-duration:30s}
-@keyframes hcanda{to{transform:translate3d(-50%,0,0)}}
-.hc-graf .g{fill:color-mix(in srgb,var(--c) 85%,#fff)}.hc-graf .r{fill:color-mix(in srgb,var(--c) 35%,#3a3a48)}
-.hc-graf line{stroke:color-mix(in srgb,var(--c) 60%,#888);stroke-width:1}
-
-
-/* o brilho que passa quando a carta é tocada */
-.hc-brilho{position:absolute;inset:-20%;pointer-events:none;opacity:0;z-index:5;
-  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.04) 54%,transparent 62%);
-  transform:translate3d(-60%,0,0)}
-.hc:hover .hc-brilho,.hc:focus-visible .hc-brilho{animation:hcbrilho 1.1s cubic-bezier(.3,.6,.2,1) forwards}
-@keyframes hcbrilho{0%{opacity:1;transform:translate3d(-60%,0,0)}100%{opacity:1;transform:translate3d(60%,0,0)}}
-
-.hc-vivo{position:absolute;left:16px;top:52px;z-index:6;display:flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:99px;
-  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;font-weight:500;color:var(--bone);font-variant-numeric:tabular-nums;
-  background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.hc-vivo::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.hc-tag{position:absolute;right:16px;top:16px;z-index:6;font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;
-  color:#14100A;background:linear-gradient(180deg,#F1D58F,#C9A04A);box-shadow:0 4px 14px -6px rgba(226,190,106,.8)}
-.hc-tag.uso{color:#06060A;background:var(--c);box-shadow:0 4px 14px -6px var(--c)}
-
-/* a placa com o nome */
-.hc-placa{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1vh,8px);
-  padding:clamp(28px,6vh,60px) 14px clamp(14px,2.6vh,24px);
-  background:linear-gradient(180deg,transparent,rgba(3,3,6,.85) 38%,#030306)}
-.hc-placa::before{content:'';width:62%;height:1px;margin-bottom:clamp(4px,1vh,10px);background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
-.hc-nome{font-size:clamp(26px,min(5.4dvh,5vw),46px);font-weight:700;letter-spacing:.14em;margin-right:-.14em;line-height:1;color:var(--bone);
-  text-shadow:0 0 24px color-mix(in srgb,var(--c) 70%,transparent)}
-.hc-sub{font-style:normal;font-size:clamp(10.5px,1.5dvh,13px);color:var(--bone2);letter-spacing:.02em}
-.hc-sel{margin-top:clamp(6px,1.4vh,12px);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:62%;
-  padding:clamp(9px,1.5vh,12px) 18px;border-radius:12px;font-size:clamp(12px,1.6dvh,14px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:#07070A;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));
-  box-shadow:0 10px 26px -10px var(--c),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.hc:hover .hc-sel{transform:scale(1.04)}
-.hc:focus-visible .hc-sel{outline:2px solid var(--bone);outline-offset:3px}
-
-.hc-chao{position:absolute;left:8%;right:8%;bottom:-26px;height:40px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,var(--cg),transparent);opacity:.35;filter:blur(8px);transition:opacity .45s ease}
-.hc:hover .hc-chao,.hc:focus-visible .hc-chao{opacity:.9}
-
-
-
-.tfe-pe{display:flex;align-items:center;justify-content:center;gap:14px;font-size:11.5px;color:#6F6A60;min-height:20px}
-.tfe-pe kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;padding:2px 7px;border-radius:6px;color:#CFC9BC;
-  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.tfe-fechar{padding:8px 16px;border:0;border-radius:99px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:500;color:var(--bone);
-  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.tfe-fechar:hover{background:rgba(255,255,255,.1)}
-
-/* entrada: as cartas sobem do chão */
-.tfe.entra .hc{animation:hcentra .6s cubic-bezier(.2,.8,.2,1) calc(var(--o)*.08s) both}
-.tfe.entra .tfe-top,.tfe.entra .tfe-pe{animation:hcfade .5s ease both}
-@keyframes hcentra{from{opacity:0;transform:translate3d(0,46px,0) scale(.94)}to{opacity:1;transform:none}}
-@keyframes hcfade{from{opacity:0}to{opacity:1}}
-
-/* escolha: a carta escolhida avança, a outra sai de cena */
-.tfe-palco.vai .hc{pointer-events:none}
-.tfe-palco.vai .hc:not(.escolhida){opacity:0 !important;transform:translate3d(0,40px,0) scale(.92) !important;transition:transform .35s ease,opacity .25s ease}
-
-.tfe-palco.vai .hc.escolhida{transform:scale(1.07) !important;opacity:1 !important}
-.tfe-palco.vai .hc.escolhida .hc-chao{opacity:1}
-
-.tfe-cortina,.tf-veu{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;
+.tf-veu{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;
   color:#F3EFE6;font-family:Inter,system-ui,sans-serif;pointer-events:none}
-.tfe-cortina{z-index:8;opacity:0;transition:opacity .12s ease}
-.tfe-cortina.on{opacity:1;pointer-events:auto}
-.tfe-cortina.m5,html[data-tf="m5"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#26185A 0%,#100A22 46%,#030304 100%)}
-.tfe-cortina.m15,html[data-tf="m15"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#073B48 0%,#05171C 46%,#030304 100%)}
-.tfe-cortina b,.tf-veu b{font-weight:200;font-size:clamp(100px,22vh,240px);line-height:.85;letter-spacing:-.07em}
-.tfe-cortina span,.tf-veu span{font-size:13px;color:rgba(243,239,230,.6)}
-.tfe-cortina b,.tfe-cortina span{opacity:0;transform:scale(.96);transition:opacity .16s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
-.tfe-cortina.on b,.tfe-cortina.on span{opacity:1;transform:none}
+html[data-tf="m5"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#26185A 0%,#100A22 46%,#030304 100%)}
+html[data-tf="m15"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#073B48 0%,#05171C 46%,#030304 100%)}
+.tf-veu b{font-weight:200;font-size:clamp(100px,22vh,240px);line-height:.85;letter-spacing:-.07em}
+.tf-veu span{font-size:13px;color:rgba(243,239,230,.6)}
 .tf-veu{z-index:2147483001;display:none;transition:opacity .18s ease}
 html.tf-veu .tf-veu{display:grid}
 .tf-veu.sai{opacity:0}
@@ -5041,95 +4005,12 @@ html[data-tf="m5"] .tf-veu b::before{content:'M5'}
 html[data-tf="m15"] .tf-veu b::before{content:'M15'}
 html[data-tf="m5"] .tf-veu span::before{content:'Velas de 5 minutos'}
 html[data-tf="m15"] .tf-veu span::before{content:'Velas de 15 minutos'}
-
-/* telas estreitas: as cartas ficam lado a lado, mais altas que largas */
-@media(max-width:760px){
-  .tfe-top{grid-template-columns:1fr auto}
-  .tfe-tit{grid-column:1/-1;grid-row:2;margin-top:clamp(8px,1.6vh,16px);font-size:clamp(15px,4.4vw,19px)}
-  .tfe-palco{gap:10px}
-  .hc{height:min(70dvh,560px);max-width:calc(50vw - 22px)}
-  
-  .tfe-palco{position:relative}
-  .hc-vivo{left:10px;top:44px;font-size:9.5px;padding:4px 8px 4px 7px}
-  .hc-tag{right:10px;top:12px;font-size:9.5px;padding:3px 8px}
-  .hc-arte::before,.hc-arte::after{width:24px;height:24px}
-  .hc-arte::before{left:8px;top:8px}.hc-arte::after{right:8px;bottom:8px}
-  .hc-emblema b{font-size:clamp(70px,min(22dvh,30vw),150px)}
-  .hc-sel{min-width:80%;letter-spacing:.05em}
-  .tfe-pe span{display:none}
-  .hc-sub span{display:none}
-}
-@media(max-height:520px){.hc-vivo{display:none}.hc-sub{display:none}}
 @media(prefers-reduced-motion:reduce){
-  .tfe *,.tfe,.tfe-cortina,.tf-veu{animation:none !important;transition-duration:.01s !important;transition-delay:0s !important}
+  .tf-veu{animation:none !important;transition-duration:.01s !important;transition-delay:0s !important}
 }
-/* ═══ ESCOLHA DO TEMPO GRÁFICO: a moldura em volta das cartas ═══
-   Só o que está ao redor muda — cabeçalho, título, relógio e rodapé. As
-   cartas M5 e M15 (.hc) e o "ou" entre elas ficam exatamente como são. */
-.tfe-top{grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;position:relative}
-.tfe-top::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * clamp(8px,1.4vh,14px));height:1px;
-  background:linear-gradient(90deg,transparent,rgba(226,190,106,.22) 20%,rgba(226,190,106,.32) 50%,rgba(226,190,106,.22) 80%,transparent)}
-.tfe-marca{gap:12px;justify-self:start;padding:6px 16px 6px 6px;border-radius:99px;
-  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px -18px #000}
-.tfe-glifo{width:38px;height:38px;box-shadow:0 0 0 1px rgba(226,190,106,.55),0 0 0 4px rgba(226,190,106,.08),0 0 26px -4px rgba(226,190,106,.55)}
-.tfe-marca b{font-size:15px;font-weight:700;letter-spacing:.14em;
-  background:linear-gradient(180deg,#FFFFFF,#D9D2C3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tfe-marca em{display:flex;align-items:center;gap:8px;margin-top:6px}
-.tfe-pro{font-size:8.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
-.tfe-marca-s{font-size:10.5px;color:var(--bone3);white-space:nowrap}
-.tfe-marca-s::before{content:"·";margin-right:8px;color:rgba(226,190,106,.5)}
-.tfe-cab{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
-.tfe-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:9.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
-.tfe-eyebrow i{width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--ouro))}
-.tfe-eyebrow i:last-child{background:linear-gradient(90deg,var(--ouro),transparent)}
-.tfe-eyebrow span{padding-left:.3em}
-.tfe-tit{font-weight:300;font-size:clamp(18px,1.9vw,27px);letter-spacing:-.01em;color:var(--bone2);line-height:1.1}
-.tfe-tit b{font-weight:600;background:linear-gradient(180deg,#FFF3CF,#E2BE6A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tfe-relo{justify-self:end;display:flex;align-items:center;gap:11px;padding:8px 16px 8px 14px;border-radius:16px;
-  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px -18px #000}
-.tfe-relo-dot{position:relative;width:8px;height:8px;border-radius:50%;background:#2EE6A8;box-shadow:0 0 10px rgba(46,230,168,.8)}
-.tfe-relo-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(46,230,168,.5);animation:tfepulso 2s ease-out infinite}
-@keyframes tfepulso{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
-.tfe-relo-tx{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.tfe-data{justify-self:auto;font-size:17px;font-weight:600;letter-spacing:.05em;line-height:1;color:var(--bone)}
-.tfe-relo small{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bone3);line-height:1}
 /* rodapé */
-.tfe-pe{gap:10px;flex-wrap:wrap;min-height:34px;color:var(--bone3)}
-#tfePe{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
-.tfe-selo{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:500;color:#A9A293;
-  background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.tfe-selo svg{width:13px;height:13px;fill:none;stroke:var(--ouro);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-.tfe-selo kbd{margin:0 1px}
-.tfe-fechar{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;font-weight:600;color:#1A1205;
-  background:linear-gradient(180deg,#F2D68C,#D2A84E);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 10px 26px -12px rgba(226,190,106,.7)}
-.tfe-fechar:hover{background:linear-gradient(180deg,#F6DFA0,#DBB45C)}
-.tfe-fechar[hidden]{display:none}
-@media(max-height:700px) and (min-width:761px){.tfe-eyebrow{display:none}}
-/* celular: marca e relógio numa linha, título centralizado embaixo */
-@media(max-width:760px){
-  .tfe-top{grid-template-columns:1fr auto;row-gap:clamp(10px,1.8vh,16px)}
-  .tfe-top::after{bottom:calc(-1 * clamp(6px,1.2vh,12px))}
-  .tfe-cab{grid-column:1/-1;grid-row:2;gap:5px}
-  .tfe-tit{margin-top:0;font-size:clamp(19px,5.6vw,24px)}
-  .tfe-marca{padding:5px 13px 5px 5px;gap:10px;min-width:0}
-  .tfe-glifo{width:34px;height:34px}
-  .tfe-marca b{font-size:14px}
-  .tfe-marca-s{display:none}
-  .tfe-relo{padding:7px 12px 7px 11px;gap:9px;border-radius:14px}
-  .tfe-data{font-size:15px}
-  .tfe-pe span#tfePe{display:flex}
-  .tfe-pe #tfePe .tfe-selo{display:inline-flex}
-  .tfe-kb{display:none!important}
-  .tfe-selo{padding:6px 11px;font-size:10.5px}
-}
-@media(max-width:760px) and (max-height:680px){
-  .tfe-eyebrow{display:none}
-  .tfe-pe #tfePe .tfe-selo:nth-child(2){display:none}
-}
-@media(max-width:360px){.tfe-selo{font-size:10px;padding:6px 9px}.tfe-relo small{display:none}}
 
+/* celular: marca e relógio numa linha, título centralizado embaixo */
 
 /* celular: as velas do quadrante numa linha e a leitura do ciclo embaixo, sem se cobrirem */
 
@@ -5177,18 +4058,9 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes gpesq{to{background-position:-200% 0}}
 /* ═══ PORTA: janelas 100% por cor ═══ */
 
-
-
-
-
-
-
 .jcard.t-verde{box-shadow:inset 3px 0 0 var(--green),0 0 0 1px var(--line)}
 .jcard.t-vermelha{box-shadow:inset 3px 0 0 var(--red),0 0 0 1px var(--line)}
 .jcard.t-ambas{box-shadow:inset 3px 0 0 #D9B45B,0 0 0 1px var(--line)}
-
-
-
 
 /* ═══ CENTRAL 100% (Dashboard) ═══ */
 #dash100{margin-top:16px}
@@ -5197,25 +4069,12 @@ button{-webkit-tap-highlight-color:transparent}
   box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -40px #000}
 .d1::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.55),var(--cyan),transparent)}
 
-
-
-
-
 .d1-s{display:flex;flex-direction:column;gap:3px;padding:12px 12px 10px;border-radius:14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
 .d1-s::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--cyan)}
 .d1-s.t-ambas::before{background:linear-gradient(90deg,var(--green),#E2BE6A,var(--red))}
 .d1-s.t-verde::before{background:var(--green)}.d1-s.t-vermelha::before{background:var(--red)}
 .d1-s b{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--txt);line-height:1}
 .d1-s span{font-size:11px;color:var(--faint);line-height:1.3}
-
-
-
-
-
-
-
-
-
 
 .d1-sec{display:flex;align-items:center;gap:10px;margin:18px 2px 10px}
 .d1-sec b{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt)}
@@ -5266,16 +4125,6 @@ button{-webkit-tap-highlight-color:transparent}
 .d1-hk{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .d1-hk em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;color:var(--cyan)}
 
-
-
-
-
-
-
-
-
-
-
 .d1-hn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--faint)}
 .d1-hn button{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:0;border-radius:99px;cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--txt);
   background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
@@ -5292,8 +4141,6 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* ═══ OPERAÇÃO 100% ═══ */
 
-
-
 .opseg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
 .opseg button{min-width:42px;padding:7px 12px;border:0;border-radius:9px;background:none;color:var(--dim);cursor:pointer;
   font-family:var(--mono);font-size:12.5px;font-weight:600;-webkit-tap-highlight-color:transparent;transition:color .15s,background .15s}
@@ -5307,93 +4154,20 @@ button{-webkit-tap-highlight-color:transparent}
 .opres.dest{box-shadow:inset 0 0 0 1px var(--cyan-line),0 18px 40px -26px var(--cyan)}
 .opres.dest::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 0% 0%,var(--cyan-soft),transparent 70%)}
 
-
-
-
-
-
-
-
-
 /* gráfico */
-
-
-
-
-
 
 #opPainel .panel-h{flex-wrap:wrap;gap:10px}
 td.c-win{color:var(--green);font-weight:600}td.c-loss{color:var(--red);font-weight:600}
 
-
-
-
-
 /* navegador de dias */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* histórico por dia */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .opst{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .opst.ganho,.opst.perda{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
 .opst.prox{color:var(--cyan);background:var(--cyan-soft)}
 .opst.espera{color:var(--yellow);background:rgba(251,191,36,.1)}
 .opvazio{padding:22px 6px;color:var(--dim);font-size:13.5px;line-height:1.6}
-
 
 @media(max-width:560px){
   .opres{padding:14px 14px 13px}
@@ -5408,13 +4182,12 @@ td.c-win{color:var(--green);font-weight:600}td.c-loss{color:var(--red);font-weig
 }
 
 /* toque responde na hora no celular: sem a espera do toque duplo de zoom */
-button,a,label,select,[role=button],.tb,.nav,.sub,.jcard,.gpar,.hc{touch-action:manipulation}
+button,a,label,select,[role=button],.tb,.nav,.sub,.jcard,.gpar{touch-action:manipulation}
 /* ═══ VELOCIDADE ═══
    O navegador só desenha os cartões que estão na tela; os de baixo ficam
    reservados com o tamanho aproximado e acendem quando a rolagem chega
    neles. É o que segura a porta de entrada com centenas de janelas. */
 #gateRank .jcard{content-visibility:auto;contain-intrinsic-size:auto 250px}
-
 
 /* tabelas grandes que ficam abaixo da dobra (no celular, quase todas):
    o navegador só monta o desenho delas quando a rolagem chega perto */
@@ -5429,11 +4202,6 @@ button,a,label,select,[role=button],.tb,.nav,.sub,.jcard,.gpar,.hc{touch-action:
 @media(min-width:901px){.refchip.tfchip{display:none !important}}
 .refchip.tfchip b{font-family:var(--mono)}
 #gateMeta .tfx{font-style:normal;font-size:10.5px;font-weight:500;color:color-mix(in srgb,var(--c) 70%,#9C9585)}
-
-
-
-
-
 
 @media(max-width:860px){
   .gate-meta>:nth-child(3){display:flex !important}
@@ -5457,11 +4225,8 @@ html[data-tf="m5"] .fh{min-width:56px}
   html[data-tf="m5"] .ag-velas{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 
-
-
 /* ---------- M5: tema Ametista ---------- */
 html[data-tf="m5"] .ag-cta.urg{color:#120A26;background:linear-gradient(180deg,#C3A9FF,#8C6CF2)}
-
 
 html[data-tf="m5"] .btn.addpar:hover{color:#B497FF;background:rgba(180,151,255,.1);box-shadow:inset 0 0 0 1px rgba(180,151,255,.4)}
 
@@ -5742,19 +4507,6 @@ html[data-tf="m5"] .gtmark .glyph,html[data-tf="m5"] .bmark .glyph,html[data-tf=
 
 /* fim do cartão: melhor janela, catalogação e a ficha da leitura */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 .gpar2 .gp-cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px}
 .gpar2 .gp-cat-t{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.12em;
   text-transform:uppercase;color:#4FE3B0}
@@ -5768,10 +4520,6 @@ html[data-tf="m5"] .gtmark .glyph,html[data-tf="m5"] .bmark .glyph,html[data-tf=
 .gpar2 .gp-cat.falta .gp-cat-t{color:#F3C969}
 .gpar2 .gp-cat.falta .gp-cat-t em{background:rgba(243,201,105,.16);color:#F3C969}
 .gpar2 .gp-cat.falta .gp-cat-bar i{background:linear-gradient(90deg,#D9A23A,#F3C969);box-shadow:0 0 10px rgba(243,201,105,.45)}
-
-
-
-
 
 .gpar2 .gp-amostra{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border-radius:99px;
   align-self:center;margin-top:auto;background:rgba(255,255,255,.035);border:1px solid var(--line)}
@@ -5787,23 +4535,6 @@ html[data-tf="m5"] .gtmark .glyph,html[data-tf="m5"] .bmark .glyph,html[data-tf=
 .gpar2 .gp-amostra.lv1 .gp-ms i.on,.gpar2 .gp-amostra.lv0 .gp-ms i.on{background:#FF7A86}
 .gpar2 .gp-amostra.lv1>b,.gpar2 .gp-amostra.lv0>b{color:#FF9AA3}
 /* ═══ COMO LER CADA JANELA (fim da lista) ═══ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ═══ FIM DA TELA INICIAL ═══
    Um fecho com ornamento dourado, o convite, o botão e três selos.
@@ -5907,7 +4638,7 @@ html[data-tf="m5"] .gtmark .glyph,html[data-tf="m5"] .bmark .glyph,html[data-tf=
   body.gt-on>.rangectl{display:none}
   /* com uma camada por cima (boas-vindas, escolha M5/M15, lista de pares)
      a página de trás não rola junto */
-  html.gt-on.tut-on,html.tut-on body.gt-on,html.gt-on.tfe-on,html.tfe-on body.gt-on,
+  html.gt-on.tut-on,html.tut-on body.gt-on,
   html.gt-on.folha-on,html.folha-on body.gt-on{overflow:hidden !important}
 }
 /* referência → ciclo fecha: dois marcos ligados por um trilho */
@@ -5937,8 +4668,6 @@ html[data-tf="m5"] .gtmark .glyph,html[data-tf="m5"] .bmark .glyph,html[data-tf=
 .jcard.jc2 .j2-f .jver{margin:0;color:var(--dim);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
 .jcard.jc2.aberta .j2-f .jver svg{transform:rotate(180deg)}
 
-
-
 .jcard.jc2.destaque .j2-f .jver{color:var(--dim)}
 /* ═══ JANELAS 100% POR COR DA REFERÊNCIA ═══ */
 .cdv,.cdr{display:inline-block;width:7px;height:7px;border-radius:2px;flex:0 0 auto;text-decoration:none}
@@ -5957,13 +4686,8 @@ html[data-tf="m5"] .gtmark .glyph,html[data-tf="m5"] .bmark .glyph,html[data-tf=
 
 .jt.on{transform:none}
 
-
-
-
 .jt.on em{color:var(--txt);background:rgba(255,255,255,.1)}
 .jt.on::after{content:"";position:absolute;left:50%;bottom:-1px;width:26px;height:2px;margin-left:-13px;border-radius:2px;background:currentColor;opacity:.0}
-
-
 
 @media(max-width:700px){
   
@@ -6279,12 +5003,6 @@ html.jx-on,html.jx-on body{overflow:hidden!important}
   background:radial-gradient(120% 90% at 50% -20%,color-mix(in srgb,var(--tfc,#8B5CF6) 16%,transparent),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
   box-shadow:0 18px 40px -26px color-mix(in srgb,var(--tfc,#8B5CF6) 80%,transparent)}
 
-
-
-
-
-
-
 /* os três números */
 .op3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}
 .op3-c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;min-width:0;text-align:center}
@@ -6313,12 +5031,6 @@ html.jx-on,html.jx-on body{overflow:hidden!important}
 .opper.vazio::before{background:rgba(255,255,255,.15);box-shadow:none}
 .opper.vazio{opacity:.7}
 
-
-
-
-
-
-
 .opselo{font-size:10px;font-weight:800;letter-spacing:.04em;padding:5px 9px;border-radius:99px;white-space:nowrap;border:1px solid}
 .opselo.ok{color:#7CF0C8;background:rgba(46,230,168,.1);border-color:rgba(46,230,168,.32)}
 .opselo.pe{color:#FF9AA4;background:rgba(255,107,122,.1);border-color:rgba(255,107,122,.32)}
@@ -6326,27 +5038,7 @@ html.jx-on,html.jx-on body{overflow:hidden!important}
 .opper .op3-c b{font-size:21px}
 /* histórico por dia: cabeçalho de cada dia */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* navegador do dia */
-
-
-
-
-
-
-
 
 @media(max-width:700px){
   
@@ -6407,8 +5099,6 @@ html.jx-on,html.jx-on body{overflow:hidden!important}
 .aqi li.ok u{background:#2EE6A8;box-shadow:0 0 8px rgba(46,230,168,.6)}
 .aqi li.al u{background:#FF6B7A;box-shadow:0 0 8px rgba(255,107,122,.6)}
 
-
-
 /* linhas de horário */
 .aqh-tab,.aqc-tab{display:flex;flex-direction:column;align-items:stretch!important;gap:6px}
 .aqh-cab,.aqh{display:grid;grid-template-columns:26px 92px minmax(0,1fr) 70px 82px 82px;align-items:center;column-gap:14px}
@@ -6444,7 +5134,6 @@ html.jx-on,html.jx-on body{overflow:hidden!important}
 .dleg b{font-family:var(--mono);font-size:15px;font-weight:700}
 .dleg i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--faint);min-width:42px;text-align:right}
 
-
 /* comparação lado a lado */
 .aqc-cab,.aqc{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr) 150px;align-items:center;column-gap:14px}
 .aqc-cab{padding:0 14px 2px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -6467,39 +5156,9 @@ html.jx-on,html.jx-on body{overflow:hidden!important}
 /* composição dos resultados */
 .aqq{display:flex;flex-direction:column;gap:10px}
 
-
-
-
-
-
-
-
-
-
-
 /* dias da semana */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* blocos verde / vermelha / par / ímpar */
-
-
-
 
 .aqb .aqs{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
 @media(max-width:1100px){.aqs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -6608,12 +5267,11 @@ html[data-tf="m5"] .rpop{background:linear-gradient(180deg,#17141f,#100e16)}
 #rangePop .btn.sm{border-radius:10px;padding:8px 14px}
 /* ═══ M30 — tema Âmbar (espelha o tema do M5) ═══ */
 html[data-tf="m30"]{--tfc:#FFB547}
-.hc[data-tf="M30"]{--c:#FFB547;--c2:#B85C12;--cg:rgba(255,181,71,.6)}
-.tfe-cortina.m30,html[data-tf="m30"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#4A2A06 0%,#1F1204 46%,#030304 100%)}
+
+html[data-tf="m30"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#4A2A06 0%,#1F1204 46%,#030304 100%)}
 html[data-tf="m30"] .tf-veu b::before{content:'M30'}
 html[data-tf="m30"] .tf-veu span::before{content:'Velas de 30 minutos'}
 html[data-tf="m30"] .ag-cta.urg{color:#241504;background:linear-gradient(180deg,#FFC874,#E8892B)}
-
 
 html[data-tf="m30"] .btn.addpar:hover{color:#FFB547;background:rgba(255,181,71,.1);box-shadow:inset 0 0 0 1px rgba(255,181,71,.4)}
 
@@ -6650,12 +5308,11 @@ html[data-tf="m30"] .gtm-bt{--gk:#FFB547}
 html[data-tf="m30"] .tf-fio{background:linear-gradient(90deg,transparent,#E8892B 16%,#FFD27A 50%,#E8892B 84%,transparent);box-shadow:0 0 18px rgba(255,181,71,.6)}
 /* ═══ H1 — tema Magenta (espelha o tema do M5) ═══ */
 html[data-tf="h1"]{--tfc:#FF6EC7}
-.hc[data-tf="H1"]{--c:#FF6EC7;--c2:#9E1F6E;--cg:rgba(255,110,199,.6)}
-.tfe-cortina.h1,html[data-tf="h1"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#4A0B33 0%,#1E0615 46%,#030304 100%)}
+
+html[data-tf="h1"] .tf-veu{background:radial-gradient(90% 80% at 50% 46%,#4A0B33 0%,#1E0615 46%,#030304 100%)}
 html[data-tf="h1"] .tf-veu b::before{content:'H1'}
 html[data-tf="h1"] .tf-veu span::before{content:'Velas de 1 hora'}
 html[data-tf="h1"] .ag-cta.urg{color:#26061A;background:linear-gradient(180deg,#FF8FD3,#D63A9A)}
-
 
 html[data-tf="h1"] .btn.addpar:hover{color:#FF6EC7;background:rgba(255,110,199,.1);box-shadow:inset 0 0 0 1px rgba(255,110,199,.4)}
 
@@ -6694,56 +5351,14 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
    As cartas são as mesmas de sempre (moldura, feixe, runa, emblema, gráfico
    vivo, placa); só a medida passa a caber quatro lado a lado. Tudo dentro
    delas acompanha o tamanho da própria carta (unidades de contêiner). */
-.tfe-arena i:nth-child(4){left:-14vmax;bottom:-40vmax;width:58vmax;height:58vmax;background:radial-gradient(closest-side,rgba(255,181,71,.14),transparent 70%);will-change:auto}
-.tfe-arena i:nth-child(5){right:-16vmax;bottom:-38vmax;width:58vmax;height:58vmax;background:radial-gradient(closest-side,rgba(255,110,199,.13),transparent 70%);will-change:auto}
-.tfe-palco{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-content:center;gap:clamp(14px,2vw,30px)}
-.tfe-palco .hc{--hcH:min(72dvh,640px,calc((94vw - 3 * clamp(14px,2vw,30px)) / 2.72));
-  height:var(--hcH);width:calc(var(--hcH) * .68);max-width:none;aspect-ratio:auto;container-type:size}
 
-.hc-emblema b{font-size:clamp(48px,min(34cqh,50cqw),250px)}
-.hc-nome{font-size:clamp(17px,min(7.3cqh,13cqw),46px)}
-.hc-sub{font-size:clamp(9.5px,2.1cqh,13px)}
-.hc-placa{gap:clamp(3px,1.3cqh,8px);padding:clamp(18px,8cqh,60px) 12px clamp(10px,3.8cqh,24px)}
-.hc-placa::before{margin-bottom:clamp(3px,1.4cqh,10px)}
-.hc-sel{margin-top:clamp(4px,1.8cqh,12px);padding:clamp(7px,2cqh,12px) 14px;font-size:clamp(10.5px,2.3cqh,14px)}
-.hc[data-tf="M30"] .hc-graf svg{animation-duration:45s}
-.hc[data-tf="H1"] .hc-graf svg{animation-duration:60s}
-@media(max-width:1100px) and (min-width:761px){
-  .tfe-palco .hc-vivo{left:12px;top:44px;font-size:9.5px;padding:4px 8px 4px 7px}
-  .tfe-palco .hc-tag{right:12px;top:12px;font-size:9.5px;padding:3px 8px}
-  .tfe-palco .hc-arte::before,.tfe-palco .hc-arte::after{width:26px;height:26px}
-}
 /* celular e telas estreitas: duas por linha, mais altas que largas */
-@media(max-width:760px){
-  .tfe-palco{grid-template-columns:repeat(2,auto);gap:10px}
-  .tfe-palco .hc{--hcW:calc(50vw - 19px);width:var(--hcW);height:min(calc((100dvh - 200px) / 2),calc(var(--hcW) / .55),420px)}
-  .tfe-palco .hc-vivo{top:38px}
-  .tfe-palco .hc-sel{min-width:80%}
-}
+
 /* celular deitado: as quatro numa linha só */
-@media(max-height:520px) and (orientation:landscape){.tfe-marca-s{display:none}}
-@media(max-height:520px) and (orientation:landscape){
-  .tfe-palco{grid-template-columns:repeat(4,auto);gap:10px}
-  .tfe-palco .hc{--hcH:min(calc(100dvh - 120px),calc((94vw - 30px) / 2.72));height:var(--hcH);width:calc(var(--hcH) * .68)}
-}
+
 /* navegadores mais antigos (sem dvh e/ou sem unidades de contêiner): a mesma carta,
    medida pela janela — sem isso a altura e as fontes das cartas se perdem */
-@supports not (height:1dvh){
-  .tfe-palco .hc{--hcH:min(72vh,640px,calc((94vw - 3 * clamp(14px,2vw,30px)) / 2.72))}
-  @media(max-width:760px){.tfe-palco .hc{height:min(calc((100vh - 200px) / 2),calc(var(--hcW) / .55),420px)}}
-  @media(max-height:520px) and (orientation:landscape){.tfe-palco .hc{--hcH:min(calc(100vh - 120px),calc((94vw - 30px) / 2.72))}}
-}
-@supports not (container-type:size){
-  .tfe-palco .hc{--hcA:var(--hcH);--hcL:calc(var(--hcH) * .68)}
-  @media(max-width:760px){.tfe-palco .hc{--hcA:min(calc((100vh - 200px) / 2),calc(var(--hcW) / .55),420px);--hcL:var(--hcW)}}
-  @media(max-height:520px) and (orientation:landscape){.tfe-palco .hc{--hcA:var(--hcH);--hcL:calc(var(--hcH) * .68)}}
-  .tfe-palco .hc-emblema b{font-size:clamp(48px,min(calc(var(--hcA) * .34),calc(var(--hcL) * .5)),250px)}
-  .tfe-palco .hc-nome{font-size:clamp(17px,min(calc(var(--hcA) * .073),calc(var(--hcL) * .13)),46px)}
-  .tfe-palco .hc-sub{font-size:clamp(9.5px,calc(var(--hcA) * .021),13px)}
-  .tfe-palco .hc-placa{gap:clamp(3px,calc(var(--hcA) * .013),8px);padding:clamp(18px,calc(var(--hcA) * .08),60px) 12px clamp(10px,calc(var(--hcA) * .038),24px)}
-  .tfe-palco .hc-placa::before{margin-bottom:clamp(3px,calc(var(--hcA) * .014),10px)}
-  .tfe-palco .hc-sel{margin-top:clamp(4px,calc(var(--hcA) * .018),12px);padding:clamp(7px,calc(var(--hcA) * .02),12px) 14px;font-size:clamp(10.5px,calc(var(--hcA) * .023),14px)}
-}
+
 #regBtns.aguarda .regbtn,#btnDoji.aguarda{opacity:.45;filter:saturate(.5)}
 /* ═══ MHI — páginas (mesmo visual do Dashboard, do Histórico e da Central 100%) ═══ */
 .mhp .mh-corpo{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -6757,25 +5372,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .q-fx .q-fx-nota b{color:var(--dim);font-weight:600}
 .mh-estr button.on{color:#fff;background:color-mix(in srgb,var(--tfc) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tfc) 40%,transparent)}
 .mh-estr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .mh-hist{margin-top:0}
 .mh-hist .panel-b.tight{padding:4px 16px 18px}
@@ -6793,14 +5389,10 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .mh-dir.d{color:#C4B5FD!important}
 .hx-it.k-incerta .hx-selo{border-style:dashed;background:transparent;font-size:12px}
 
-
-
-
 .mh-aviso2{font-size:11px;color:var(--faint);margin-top:-6px}
 .mh-d1 .d2-k.t-ext{--kc:var(--green)}.mh-d1 .d2-k.t-con{--kc:var(--cyan)}.mh-d1 .d2-k.t-pou{--kc:var(--yellow)}
 .mh-selo{color:var(--t);background:color-mix(in srgb,var(--t) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 35%,transparent)}
 .mh-selo i{background:var(--t)}
-
 
 .mh-vz{gap:10px}.mh-vz .ag-cta{width:auto;padding:12px 22px;margin-top:6px}
 @media(max-width:760px){
@@ -6835,17 +5427,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .mc-st.g{color:var(--green);border-color:rgba(16,217,155,.4);background:rgba(16,217,155,.1)}
 .mc-st.r{color:#FF7D89;border-color:rgba(246,94,107,.4);background:rgba(246,94,107,.1)}
 .mc-st.f{color:var(--dim)}
-
-
-
-
-
-
-
-
-
-
-
 
 .mc h4{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
 .mc-hoje{margin-top:9px;padding:8px 10px;border-radius:10px;font-size:12px;line-height:1.4;color:var(--dim);background:rgba(255,255,255,.035);border:1px dashed rgba(255,255,255,.14)}
@@ -6884,8 +5465,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
   
   
 }
-
-
 
 /* cartão enxuto: regra e histórico */
 .mc-regra{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -6991,13 +5570,7 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 #opCtl .op-gale{margin:0 auto}
 /* ═══ faixa "opere agora": centralizada, quebra em pedaços inteiros ═══ */
 
-
-
-
-
-
 /* os quatro filtros da tela inicial: tudo no centro, mesma altura */
-
 
 /* telas bem estreitas (≈320px): letras um pouco menores para nada encostar */
 @media(max-width:350px){
@@ -7088,30 +5661,13 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .mhp .opCtlM .op-gale{margin:0 auto}
 .mhp .mh-corpo.opm{display:block}
 
-
-
 /* resumo: três blocos numa faixa só */
 
-
-
-
-
-
-
-
-
-
 /* o período: título, seletor, gráfico e cartões */
-
-
-
-
-
 
 .op1-gb:hover .hit{fill:rgba(255,255,255,.03)}
 .op1-gb.on .hit{fill:rgba(196,170,255,.08)}
 .op1-gb.on .tx{fill:var(--txt);font-weight:700}
-
 
 .op1-c{content-visibility:visible;font:inherit;color:inherit;text-align:left;cursor:pointer;padding-bottom:22px;transition:border-color .18s,box-shadow .18s,transform .18s}
 .op1-c:hover{border-color:rgba(255,255,255,.16)}
@@ -7155,26 +5711,9 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 
 /* as quatro abas (títulos) e o resumo com os números em destaque */
 
-
-
-
 .op1-ad{display:inline-flex;gap:3px}
 .op1-ad u{width:8px;height:8px;border-radius:50%}
 .op1-ad .cdg{background:#F1D58C}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ═══ Operação 100% · resumo em um cartão, gráfico proporcional e cartões limpos ═══ */
 
@@ -7296,14 +5835,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .opx-px{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
 .opx-px svg{width:14px;height:14px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round}
 
-
-
-
-
-
-
-
-
 .opx-num{max-width:640px;margin:18px auto 0}
 .op2-g.rola{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
 .opx-sec{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
@@ -7348,7 +5879,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .op4-p b{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--txt);min-width:46px;text-align:right}
 .op4-p.cem b{color:#2EE6A8}
 
-
 .op4-vz{grid-column:2/6;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;--mc:#FF8A96}
 .op4-vz u{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:var(--mc);
   background:color-mix(in srgb,var(--mc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mc) 40%,transparent)}
@@ -7389,7 +5919,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 /* abas */
 .opx-abas{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.18))}
 .opx-aba{flex-wrap:nowrap}
-
 
 .opx-aba.on{text-shadow:0 0 18px color-mix(in srgb,var(--ac) 45%,transparent)}
 /* placar */
@@ -7470,16 +5999,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 }
 /* ═══ o painel de agora: hoje · ainda restam · para amanhã ═══ */
 .opx-sit.op6{padding:0;border:0;background:none}
-
-
-
-
-
-
-
-
-
-
 
 .op6-nd{margin:10px 0 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--faint)}
 .opx-sec .op6+.op4-hd{margin-top:16px}
@@ -7586,9 +6105,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .cofre-bts{display:flex;gap:10px;justify-content:center;margin-top:16px}
 .cofre-bts .btn{min-width:140px}
 
-
-
-
 .cofre-agora{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:14px 0 12px}
 .cofre-agora span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border-radius:13px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .cofre-agora b{font-family:var(--mono);font-size:22px;font-weight:800;color:var(--txt);line-height:1}
@@ -7596,10 +6112,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 .cofre-lista{display:flex;flex-direction:column;gap:6px;max-height:min(46vh,420px);overflow-y:auto;padding-right:2px}
 .cofre-l{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .cofre-l.nv{box-shadow:inset 0 0 0 1px rgba(233,196,106,.25)}
-
-
-
-
 
 .cofre-car{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--faint);text-align:center}
 @media(max-width:420px){.cofre-l{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.cofre-l .btn{grid-column:1/-1}}
@@ -7631,9 +6143,6 @@ html[data-tf="h1"] .tf-fio{background:linear-gradient(90deg,transparent,#D63A9A 
 #tabbar .tb.nav-arr{scale:1.1;border-radius:14px}
 #tabbar.nav-ordenando{overflow:visible}
 html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
-
-
-
 
 /* ═══ MHI — cabeçalho da estratégia ═══ */
 .page>.ph.mh-hd{gap:12px;margin:6px 0 22px;position:relative;isolation:isolate}
@@ -7720,46 +6229,7 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
 .jcard.jc2 .j2-hero{padding-top:0}
 @media(max-width:380px){.idpt-par b{font-size:16px}.idpt-tf b{font-size:15px}.idpt-tf i{font-size:10px}}
 
-
-
-
-
-
-
 /* ═══ cartão da tela inicial: par e tempo, regra em figura e escada em velas ═══ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .j3-dg{--tfc:#E9C46A;display:grid;grid-template-columns:auto 18px minmax(0,1fr);align-items:stretch;gap:6px;padding:11px 10px 10px;border-radius:14px;
   background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08)}
@@ -7779,10 +6249,6 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
   
 }
 /* cabeçalho do cartão: par e tempo da entrada */
-
-
-
-
 
 .mc-tags{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
 .mc .mc-tags .mc-selo{align-self:center}
@@ -7872,34 +6338,6 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
    para operar: a hora de entrar, de onde vem e até onde vai, o win, quantos
    ciclos sustentam e onde eles fecharam. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .jcard.jc2{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:16px 18px 13px;border-radius:20px;text-align:center;
   background:linear-gradient(180deg,#15181f,#0f1116);border:1px solid rgba(255,255,255,.08);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -32px #000}
@@ -7982,24 +6420,6 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
    A marca e a conta numa faixa; logo abaixo, seis cartões separados, cada
    um com ícone na sua cor, o rótulo, o valor e um detalhe que explica. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #gateMeta .k-tf{--c:var(--tfc,#22D3EE)}
 #gateMeta .k-ativo{--c:#5BA8FF}
 #gateMeta .k-ciclos{--c:#F2B84B}
@@ -8014,7 +6434,6 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
   
 }
 
-
 /* ═══ CABEÇALHO DA TELA INICIAL — uma linha só ═══
    Marca + tempo gráfico (com o botão que troca M5 ⇄ M15), o período do
    catálogo, os gales para tocar direto, e a conta. */
@@ -8025,28 +6444,9 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
 .gtmark>div b{font-size:19px!important;letter-spacing:.02em}
 .gtmark>div em{font-size:11px!important;letter-spacing:.03em!important;text-transform:none!important;color:#9AA6B8!important}
 
-
-
-
-
-
-
-
 #gateMeta.gbar{display:flex!important;align-items:center;justify-content:center;gap:14px;flex:1 1 auto;min-width:0;
   margin:0;padding:0;border:0!important;background:none!important;box-shadow:none!important;overflow:visible;width:auto;max-width:none;grid-column:auto}
 #gateMeta.gbar::before,#gateMeta.gbar::after{display:none}
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media(max-width:900px){
   .gate-in>.gate-top{flex-wrap:wrap;row-gap:12px;padding-left:14px;padding-right:14px}
@@ -8069,8 +6469,6 @@ html.arrastando-menu,html.arrastando-menu *{cursor:grabbing!important;-webkit-us
 .gtm-bt:focus-visible{outline:2px solid var(--tfc,#22D3EE);outline-offset:2px}
 .gtm-n{display:flex;align-items:center;gap:9px}
 .gtm-n b{font-size:20px!important;font-weight:700;letter-spacing:.02em;color:#F4F6FA;white-space:nowrap;line-height:1}
-
-
 
 .gtm-pop{position:absolute;top:calc(100% + 12px);left:0;z-index:60;width:300px;max-width:calc(100vw - 28px);padding:8px;border-radius:18px;
   background:#121520 linear-gradient(180deg,#171b27,#0f121a);border:1px solid rgba(255,255,255,.1);
@@ -8433,9 +6831,6 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
 #histPn .hxf-nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px}
 #histPn .hxf-nav .field>label{display:none}
 
-
-
-
 #histPn .hxf-nav .daynav{height:44px;padding:4px;gap:4px;border-radius:15px;align-items:stretch;
   background:linear-gradient(180deg,rgba(139,92,246,.22),rgba(139,92,246,.10));border:1px solid rgba(167,139,250,.38);box-shadow:0 10px 30px -16px rgba(139,92,246,.7),inset 0 1px 0 rgba(255,255,255,.08)}
 #histPn .hxf-nav .daynav .dbtn{width:36px;border-radius:11px;display:grid;place-items:center;color:#D9CCFF;background:rgba(10,8,20,.35);border:1px solid rgba(255,255,255,.08)}
@@ -8487,12 +6882,6 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
 .hx2-ac b{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.05em;line-height:1}
 .hx2-ac b small{font-size:.5em;margin-left:1px;opacity:.8}
 .hx2-ac i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
-
-
-
-
-
-
 
 .hx2 .hx-tudo{align-self:center;display:inline-flex;align-items:center;gap:7px}
 .hx2 .hx-tudo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -8582,16 +6971,7 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
   border:1px solid color-mix(in srgb,var(--pc) 34%,rgba(255,255,255,.06));box-shadow:0 18px 40px -28px color-mix(in srgb,var(--pc) 60%,#000),inset 0 1px 0 rgba(255,255,255,.05)}
 .jpar::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--pc);box-shadow:0 0 14px var(--pc)}
 
-
-
-
-
-
-
-
-
 .jpar.vz{opacity:.75}
-
 
 @media(max-width:700px){
   .jpar{padding:12px 12px 12px 16px;gap:10px;justify-content:center}
@@ -8601,13 +6981,6 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
   
   
 }
-
-
-
-
-
-
-
 
 .jpar{scroll-margin-top:calc(var(--hx-top,0px) + 90px)}
 
@@ -8680,7 +7053,6 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
 .hxd-nv i b{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--txt)}
 .hxd-nv i.z{opacity:.38}
 
-
 .hxd-a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;height:50px;padding:0 10px;border-radius:14px;
   background:color-mix(in srgb,var(--a) 9%,rgba(0,0,0,.25));border:1px solid color-mix(in srgb,var(--a) 28%,transparent)}
 .hxd-a b{font-family:var(--mono);font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--a)}
@@ -8748,20 +7120,6 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
   border:1px solid rgba(167,139,250,.24);box-shadow:0 18px 40px -28px rgba(139,92,246,.8),inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .2s,box-shadow .2s}
 .hxs-in:focus-within{border-color:rgba(167,139,250,.6);box-shadow:0 0 0 4px rgba(139,92,246,.14),0 18px 40px -26px rgba(139,92,246,.9)}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .hxs-info{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;font-size:11.5px;color:var(--faint);text-align:center}
 .hxs-info b{font-family:var(--mono);font-weight:700;color:var(--txt)}
 .hxs-info>i{font-style:normal;opacity:.5}
@@ -8782,24 +7140,7 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
 .hxs{padding:16px 16px 4px;gap:9px}
 .hxs-in{width:auto;max-width:100%;height:auto;min-height:0;padding:7px 8px 7px 7px;gap:12px;border-radius:16px}
 
-
-
-
-
-
-
-
-
-
-
-
 @keyframes hxsPisca{50%{opacity:0}}
-
-
-
-
-
-
 
 .hxs-info{font-size:11px}
 @media(max-width:780px){
@@ -8810,11 +7151,6 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
   
   
 }
-
-
-
-
-
 
 @media(max-width:380px){.hxs-in{justify-content:center}}
 
@@ -8827,47 +7163,10 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
   
 }
 
-
-
-
 /* ═══ HISTÓRICO · relógio da busca ═══ */
-
-
-
-
-
-
-
-
-
-
 
 .hxr{display:flex;justify-content:center;width:100%}
 .hxr[hidden]{display:none}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ═══ MHI · os dias com a cara do Histórico ═══ */
 .mhd-lista{max-width:none;gap:10px}
@@ -9399,7 +7698,7 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .gate-hero h1{margin:0!important;font-weight:700!important;letter-spacing:-.04em!important;
   background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--tfc,#22D3EE) 35%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
 #gateSub{display:none!important}   /* sem a linha de chips embaixo do título */
-/* o título mora na barra de cima, no centro: "TERMINAL M5" em cima, "Suas paridades." embaixo */
+/* o título mora na barra de cima, no centro: "TERMINAL" em cima e, embaixo, o seletor M5 · M15 · M30 · H1 */
 .gate-in>.gate-top{position:relative}
 .gate-in>.gate-top>#gateMeta{display:none!important}
 .gate-in>.gate-top>.gate-hero.gh-bar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important;
@@ -9407,10 +7706,30 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .gate-top>.gate-hero.gh-bar .gh-ey{font-size:9.5px;letter-spacing:.32em;gap:9px}
 .gate-top>.gate-hero.gh-bar .gh-ey i{width:22px}
 .gate-top>.gate-hero.gh-bar h1{font-size:27px!important;line-height:1.05!important;letter-spacing:-.035em!important}
+.gate-hero .sr-tit{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* o seletor de tempo gráfico: cada um na sua cor, o atual aceso */
+.gh-tfs{display:inline-grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:15px;pointer-events:auto;
+  background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 16px 36px -24px #000}
+.gh-tfs button{--c:#22D3EE;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:76px;padding:9px 14px;border-radius:11px;
+  border:1px solid transparent;background:transparent;color:#8E97A8;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.05em;line-height:1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease}
+.gh-tfs button.t-m5{--c:#B497FF}.gh-tfs button.t-m15{--c:#22D3EE}.gh-tfs button.t-m30{--c:#FFB547}.gh-tfs button.t-h1{--c:#FF6EC7}
+.gh-tfs button i{width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.5;box-shadow:0 0 8px var(--c);transition:opacity .15s ease}
+.gh-tfs button:hover{color:#EEF1F6;background:rgba(255,255,255,.045)}
+.gh-tfs button:hover i{opacity:.9}
+.gh-tfs button:focus-visible{outline:2px solid color-mix(in srgb,var(--c) 70%,transparent);outline-offset:1px}
+.gh-tfs button.on{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,#11131a),color-mix(in srgb,var(--c) 12%,#0b0c11));
+  border-color:color-mix(in srgb,var(--c) 62%,transparent);box-shadow:0 10px 26px -14px var(--c),inset 0 1px 0 rgba(255,255,255,.08);
+  text-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
+.gh-tfs button.on i{opacity:1}
+.gh-tfs.chama{animation:ghchama .9s ease}
+@keyframes ghchama{30%{box-shadow:0 0 0 3px color-mix(in srgb,var(--tfc,#22D3EE) 45%,transparent),0 16px 36px -24px #000}}
 @media(max-width:900px){
   .gate-in>.gate-top{flex-wrap:wrap!important;row-gap:12px!important}
   .gate-in>.gate-top>.gate-hero.gh-bar{position:static;transform:none;order:3;flex:0 0 100%;padding:4px 0 2px}
   .gate-top>.gate-hero.gh-bar h1{font-size:25px!important}
+  .gh-tfs{width:100%;max-width:380px}
+  .gh-tfs button{min-width:0;padding:10px 6px;font-size:14px}
 }
 .gh-ch{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:99px;font-size:11.5px;color:var(--dim);
   background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
@@ -9419,10 +7738,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .gh-ch.g b{font-family:var(--sans);color:color-mix(in srgb,var(--tfc,#22D3EE) 65%,#fff)}
 /* o painel das janelas: o seletor de gale mora aqui, logo acima dos quadros,
    da mesma largura deles; os números em selos */
-
-
-
-
 
 /* ═══ AS ESTRATÉGIAS NA TELA INICIAL ═══ */
 #gateRank .gest{margin:0 auto;width:100%;max-width:820px;display:flex;justify-content:center}
@@ -9693,8 +8008,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .tu-b.vt:disabled{opacity:.3;cursor:default}
 .tu-b.av{color:#06080c;background:linear-gradient(180deg,color-mix(in srgb,var(--se) 85%,#fff),var(--se));border:0;box-shadow:0 10px 26px -12px var(--se)}
 
-
-
 @media(max-width:560px){
   .tu-p h3{font-size:19px}
   .tu-art{min-height:190px;padding:16px 8px}
@@ -9725,8 +8038,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 #gateMeta.gbar:empty{visibility:hidden}
 @media(max-width:900px){#gateMeta.gbar:empty{display:none!important}}
 
-
-
 /* ═══ o cartão do sinal: um bilhete, tudo à vista e alinhado ═══
    No computador cada sinal é uma faixa: a hora (e o par), a regra CALL/PUT,
    a escada REF → ENTRADA → gales, os números e a distribuição, e o detalhe. */
@@ -9734,7 +8045,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 /* tablet: o mesmo bilhete em duas faixas */
 
 /* celular: a hora e a regra lado a lado, o resto embaixo, sem nada escondido */
-
 
 /* a faixa que abre os horários 100%: um cabeçalho de seção */
 #gateDrawer .gdbtn{position:relative;display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:14px 18px!important;border-radius:18px!important;
@@ -9829,9 +8139,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 
 /* ═══ TELA INICIAL · o horário para operar agora, em destaque ═══ */
 
-
-
-
 #gateRank .jcard.jc2.destaque{position:relative;
   background:radial-gradient(60% 120% at 12% 50%,rgba(233,196,106,.16),transparent 65%),radial-gradient(50% 80% at 90% 0%,rgba(233,196,106,.08),transparent 70%),
     linear-gradient(180deg,rgba(34,28,16,.96),rgba(16,14,12,.96))!important;
@@ -9846,8 +8153,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 #gateRank .jcard.jc2.destaque .j2-f .j2-bt{background:linear-gradient(180deg,rgba(233,196,106,.28),rgba(233,196,106,.1))!important;border-color:rgba(233,196,106,.6)!important;color:#F5D78A!important}
 #gateRank .jcard.jc2.destaque .j2-lead{font-size:10px;padding:4px 10px;animation:jdLead 1.6s ease-in-out infinite}
 @keyframes jdLead{0%,100%{box-shadow:0 0 10px -4px rgba(233,196,106,.8)}50%{box-shadow:0 0 18px -2px rgba(233,196,106,1)}}
-
-
 
 /* o destaque: fundo preto profundo e só o neon dourado na borda */
 #gateRank .jcard.jc2.destaque{background:linear-gradient(180deg,#07070A,#040406)!important;border:1.5px solid #E9C46A!important}
@@ -10164,13 +8469,8 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .lb-vt{font-size:10.5px!important;font-weight:700;color:var(--dim)!important;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.05)}
 .lb-vt.up{color:#3EF0B4!important;background:rgba(62,240,180,.1)}
 
-
 /* os controles */
 .lb-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:12px 18px;margin:18px 0 14px}
-
-
-
-
 
 .lb-como{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:14px;cursor:pointer;font-size:12.5px;font-weight:700;color:#F6E2A8;
   background:rgba(233,196,106,.07);border:1px solid rgba(233,196,106,.32)}
@@ -10195,10 +8495,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .lb-fam-ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--se);
   background:color-mix(in srgb,var(--se) 12%,transparent);border:1px solid color-mix(in srgb,var(--se) 40%,transparent);box-shadow:0 0 24px -10px var(--se)}
 .lb-fam-ico svg{width:24px;height:24px}
-
-
-
-
 
 /* velas desenhadas */
 .lbv{display:inline-flex;flex-direction:column;align-items:center;gap:5px;position:relative}
@@ -10230,18 +8526,11 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .lb-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--se) 60%,transparent);box-shadow:0 24px 44px -30px var(--se)}
 .lb-card.ag{border-color:#3EF0B4;box-shadow:0 0 0 1px rgba(62,240,180,.5),0 0 30px -10px rgba(62,240,180,.8)}
 
-
-
 .lb-tier{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid}
 .lb-tier.t-elite{color:#F6E2A8;border-color:rgba(233,196,106,.55);background:rgba(233,196,106,.14);box-shadow:0 0 14px -6px #E9C46A}
 .lb-tier.t-forte{color:#3EF0B4;border-color:rgba(62,240,180,.45);background:rgba(62,240,180,.1)}
 .lb-tier.t-boa{color:#7DD3FC;border-color:rgba(125,211,252,.4);background:rgba(125,211,252,.08)}
 .lb-tier.t-teste{color:var(--dim);border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
-
-
-
-
-
 
 .lb-freq{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--dim);padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.1)}
 .lb-freq svg{width:13px;height:13px}
@@ -10275,9 +8564,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .lb-relogio{display:inline-flex;flex-direction:column;align-items:center;gap:6px;align-self:center;color:var(--se)}
 .lb-relogio svg{width:34px;height:34px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--se) 60%,transparent))}
 .lb-relogio b{font-family:var(--mono);font-size:13px;font-weight:800;color:#fff}
-
-
-
 
 .lb-gl{display:flex;gap:6px;align-self:center}
 .lb-gl span{min-width:34px;padding:6px 0;border-radius:9px;font-family:var(--mono);font-size:11.5px;font-weight:800;color:#06080c;background:var(--rc);text-align:center}
@@ -10452,13 +8738,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 
 /* a estratégia explicada em três passos */
 
-
-
-
-
-
-
-
 .lb-p3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:p3}
 .lb-p3{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 14px;border-radius:18px;text-align:center;
   background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07)}
@@ -10502,20 +8781,7 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 
 /* os dois modos do laboratório */
 
-
-
-
-
-
-
-
-
-
-
-
 .lb-freq.g{color:#FDBA74;border-color:rgba(253,186,116,.4);background:rgba(253,186,116,.08)}
-
-
 
 /* ═══ LABORATÓRIO · desenhos ═══ */
 .lbv.sm i{width:10px;height:18px;margin:4px 0}
@@ -10546,17 +8812,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .lb-fi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:18px;margin:6px 0 16px;padding:18px 20px;border-radius:24px;
   background:radial-gradient(60% 120% at 100% 50%,color-mix(in srgb,var(--se) 12%,transparent),transparent 70%),linear-gradient(180deg,#12141a,#0a0b0e);
   border:1px solid color-mix(in srgb,var(--se) 38%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-
-
-
-
-
-
-
-
-
-
-
 
 /* a faixa do cartão */
 .lb-fx{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0;padding:10px 10px 8px;border-radius:14px;background:#07080b;border:1px solid rgba(255,255,255,.06)}
@@ -10629,7 +8884,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
   .lb-mp-l{gap:7px;padding:6px 8px}
 }
 
-
 /* aviso de horas sem catalogar */
 .falta-bar{display:flex;align-items:center;gap:12px;margin:0 auto 16px;max-width:860px;padding:12px 14px;border-radius:16px;
   background:linear-gradient(135deg,rgba(255,181,71,.10),rgba(255,181,71,.03));border:1px solid rgba(255,181,71,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
@@ -10638,9 +8892,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .falta-bar>span b{color:#FFD28A}
 .falta-bar>.btn{flex:none;white-space:nowrap}
 @media(max-width:600px){.falta-bar{flex-wrap:wrap;padding:12px}.falta-bar>span{flex-basis:calc(100% - 40px);font-size:12px}.falta-bar>.btn{width:100%}}
-
-
-
 
 /* editor de par: os pares que já existem nos outros tempos */
 .par-sug{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(34,211,238,.05);border:1px dashed rgba(34,211,238,.28)}
@@ -10657,8 +8908,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
   border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -36px rgba(0,0,0,.9)}
 :is(#labApp,#confApp) .lb-painel::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,196,106,.6),transparent)}
 /* 1 · o modo: um interruptor de duas metades */
-
-
 
 /* 2 · os números: três colunas na mesma faixa, separadas por um fio */
 :is(#labApp,#confApp) .lb-painel .lb-hero.h3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:8px 0 0;padding:6px 0}
@@ -10752,7 +9001,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 #labApp .lb-gl-b{height:16px;max-width:22px;border-radius:4px}
 #labApp .lb-gl-b i{border-radius:4px 4px 2px 2px;box-shadow:none}
 #labApp .lb-gl-c u{font-size:8.5px}
-
 
 /* ═══════════════════════════════════════════════
    PARES · TELA CHEIA (lista, novo par e edição)
@@ -10978,9 +9226,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 
 /* ---- refino: tipos, sessão e o resumo em cápsulas ---- */
 
-
-
-
 #ovlPar .sess{flex-direction:column;align-items:stretch;gap:14px;padding:18px}
 #ovlPar .pe-sess{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:10px}
 #ovlPar .pe-sp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px;border-radius:16px;background:#07080b;border:1px solid var(--ln)}
@@ -11187,20 +9432,6 @@ svg .cf{fill:currentColor;fill-opacity:.55}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 50px -34px rgba(0,0,0,.95)}
 :is(#labApp,#confApp) .lb-painel::before{display:none}
 /* modo: duas teclas iguais às abas do Desempenho */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* números: três colunas no mesmo cartão */
 :is(#labApp,#confApp) .lb-painel .lb-hero.h3{margin:12px auto 0;max-width:900px;padding:4px 0;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.05)}
@@ -12057,30 +10288,8 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 </style>
 </head>
 <body>
-<!-- ═══════════ TEMPO GRÁFICO · TELA DE ESCOLHA ═══════════ -->
+<!-- ═══════════ TEMPO GRÁFICO · VÉU DA TROCA ═══════════ -->
 <div class="tf-veu" aria-hidden="true"><b></b><span></span></div>
-<div class="tfe" id="tfe" role="dialog" aria-modal="true" aria-labelledby="tfeTit">
-  <div class="tfe-arena" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="tfe-grao" aria-hidden="true"></div>
-  <div class="tfe-in">
-    <header class="tfe-top">
-      <div class="tfe-marca"><span class="tfe-glifo" aria-hidden="true"></span>
-        <div><b>M15 FX</b><em><span class="tfe-pro">Analytics Pro</span><span class="tfe-marca-s">Terminal de leitura de velas</span></em></div></div>
-      <div class="tfe-cab">
-        <span class="tfe-eyebrow" id="tfeEyebrow" aria-hidden="true"><i></i><span>Estratégia</span><i></i></span>
-        <h1 class="tfe-tit" id="tfeTit">Escolha o seu <b>tempo gráfico</b></h1>
-      </div>
-      <div class="tfe-relo" aria-label="Hora atual"><span class="tfe-relo-dot" aria-hidden="true"></span>
-        <div class="tfe-relo-tx"><p class="tfe-data" id="tfeData"></p><small id="tfeDia"></small></div></div>
-    </header>
-    <div class="tfe-palco" id="tfePlacas" role="group" aria-label="Tempo gráfico"></div>
-    <footer class="tfe-pe">
-      <span id="tfePe"></span>
-      <button class="tfe-fechar" id="tfeFechar" type="button" hidden></button>
-    </footer>
-  </div>
-  <div class="tfe-cortina" id="tfeCortina" aria-hidden="true"><b id="tfeCortTf"></b><span id="tfeCortSub"></span></div>
-</div>
 <!-- ═══════════ PORTA DE ENTRADA ═══════════ -->
 <div class="gate" id="gate">
   <div class="escudo" id="gateEscudo" aria-hidden="true"></div>
@@ -12106,8 +10315,14 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
       </div>
       <div class="gate-meta gbar" id="gateMeta" role="group" aria-label="Período e gale"></div>
       <div class="gate-hero gh-bar">
-        <span class="gh-ey"><i></i>Terminal <b id="gateTF"></b><i></i></span>
-        <h1>Suas paridades.</h1>
+        <span class="gh-ey"><i></i>Terminal<i></i></span>
+        <h1 class="sr-tit">Suas paridades</h1>
+        <div class="gh-tfs" id="gateTfs" role="group" aria-label="Tempo gráfico">
+          <button type="button" data-tfir="M5" class="t-m5" aria-label="M5, velas de 5 minutos"><i aria-hidden="true"></i>M5</button>
+          <button type="button" data-tfir="M15" class="t-m15" aria-label="M15, velas de 15 minutos"><i aria-hidden="true"></i>M15</button>
+          <button type="button" data-tfir="M30" class="t-m30" aria-label="M30, velas de 30 minutos"><i aria-hidden="true"></i>M30</button>
+          <button type="button" data-tfir="H1" class="t-h1" aria-label="H1, velas de 1 hora"><i aria-hidden="true"></i>H1</button>
+        </div>
         <p id="gateSub" hidden></p>
       </div>
       <div class="gate-dir">
@@ -12523,17 +10738,14 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 
   </section>
 
-
   <!-- ═══════════ LOSS ═══════════ -->
   <section class="page" id="p-loss">
     <div class="ph"><div><h1>Protocolo de Loss</h1><p>Depois de um Loss, qual a melhor hora de voltar a operar — sempre no mesmo dia e com o mercado aberto</p></div><div class="phslot"></div></div>
-
 
     <div class="lbar" id="lossSlot"></div>
 
     <div class="pane on" id="l-mesmo"><div id="lossMesmo"></div></div>
   </section>
-
 
   <!-- ═══════════ VELAS ═══════════ -->
   <section class="page" id="p-velas">
@@ -12696,7 +10908,6 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
     <p class="lux-pe">Acesso restrito · uso pessoal e autorizado</p>
   </div>
 </div></div>
-
 
 <!-- ═══════════ BOAS-VINDAS (aparece uma vez por conta) ═══════════ -->
 <div class="tut bk" id="tut" role="dialog" aria-modal="true" aria-labelledby="bkTit" hidden>
@@ -13915,7 +12126,6 @@ function nextEmptyHora(c,date,q){const mk=date!=null?mascaraQ(date,q):null;for(l
    a última escolhida e serve de padrão para um par novo. */
 function refAtual(){return 0;}   /* não há mais referência escolhida: as telas leem todas, em sequência */
 
-
 function resultCiclo(date,hour){return cicloDe(date,hour,refAtual()).result;}
 
 /* rótulo "HH:MM" da j-ésima vela do ciclo que abre na hora informada */
@@ -14253,10 +12463,7 @@ function confidence(n,win){
 
 /* ---------- análises derivadas ---------- */
 
-
 /* depois de k Loss contíguos, o que aconteceu na hora seguinte */
-
-
 
 const PLANOS=[
   {k:'d0h1', lab:'No mesmo dia, 1 hora depois',       curto:'Hoje +1h',      dd:0, dh:1},
@@ -14264,8 +12471,6 @@ const PLANOS=[
   {k:'d1hm', lab:'No dia seguinte, 1 hora antes',     curto:'Amanhã −1h',    dd:1, dh:-1},
   {k:'d1h1', lab:'No dia seguinte, 1 hora depois',    curto:'Amanhã +1h',    dd:1, dh:1}
 ];
-
-
 
 /* ─────────── leituras de um horário ───────────
    Tudo aqui olha SÓ para as horas daquele horário do dia.            */
@@ -14363,8 +12568,6 @@ function projecaoCiclo(date,hour){
   return {t:t,falhas:falhas,nx:nx,possiveis:possiveis,
     conf:confidence(t.n,t.win),q:qualityOf(bucket).score};
 }
-
-
 
 function hoursWithQuality(list){
   return byHour(list).filter(h=>h.n>0).map(h=>{
@@ -18160,7 +16363,6 @@ const LSIT={
 };
 /* primeira hora aberta no cronograma a partir de uma hora fechada */
 
-
 /* ═══ o motor do pós-Loss — é ele que alimenta a área de Loss, a gaveta dos
    horários e o aviso do Dashboard, para todo o site falar o mesmo número ═══ */
 function lossesDe(list,dia){
@@ -19159,7 +17361,6 @@ $('#parEdit').addEventListener('click',e=>{
 
 /* ---------- matriz semanal: 7 dias × 24 horas ---------- */
 /* devolve {ini,fim} se as horas formam uma faixa contínua (pode virar o dia) */
-
 
 /* o resumo da semana em cápsulas: o dia em destaque e o horário em números */
 function peChips(txt){
@@ -20464,7 +18665,6 @@ $('#cOut').onclick=()=>{
     ()=>{FB.auth.signOut();toast('Você saiu da conta.');});
 };
 
-
 /* ═══════════ BOAS-VINDAS ═══════════
    Aparece uma única vez por conta: logo depois da liberação (ou no primeiro
    login de uma conta autorizada). A marca de "já visto" fica no aparelho e na
@@ -20473,7 +18673,7 @@ $('#cOut').onclick=()=>{
 const TUT_CHAVE=uid=>'m15.tutorial.'+uid;
 let _tutDemo=0,_tutTimers=[],_tutGrant=0;
 /* boas-vindas revistas pelo perfil: ao tocar em Começar, a apresentação
-   termina na escolha do tempo gráfico (os dois cartões M5 e M15) */
+   termina no terminal */
 let _tutReplay=false;
 const BK_TITULO='VIP.';
 function bkPoeira(){
@@ -22924,7 +21124,7 @@ const GICO={
   esc:'<path d="M4 19h4v-4h4v-4h4V7h4"/>'
 };
 GICO.tf='<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>';
-/* o tempo gráfico em uso — tocar abre a tela de escolha */
+/* o tempo gráfico em uso: tocar leva ao seletor de Suas paridades */
 function gateTfChip(){
   return '<button class="gchip gchipb c-tf" data-tftroca title="Trocar o tempo gráfico">'+gIco('tf')+
     '<span class="gtx"><small>Tempo gráfico</small><b>'+TF+'<em class="tfx">'+MVCURTO+'</em></b></span></button>';
@@ -26231,8 +24431,6 @@ document.addEventListener('keydown',e=>{
     const i=ops.indexOf(document.activeElement);ops[(i+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length].focus();}
 },true);
 
-
-
 /* ---------- cor por sinal (usada em variações) ---------- */
 const simCor=v=>v>0?'var(--green)':v<0?'var(--red)':'var(--dim)';
 
@@ -26309,9 +24507,11 @@ function aplicarMarcaTF(){
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tftroca]');
-  if(t&&window.TFE){e.preventDefault();e.stopPropagation();window.TFE.abrir();}
+  if(t){e.preventDefault();e.stopPropagation();
+    if(!gateAberto)abrirGate();
+    const sg=document.getElementById('gateTfs');
+    if(sg){sg.classList.remove('chama');void sg.offsetWidth;sg.classList.add('chama');}}
 },true);
-
 
 /* No celular a mesa do Registro vai do topo dela até a barra de abas:
    a tela inteira é da catalogação. */
@@ -26472,14 +24672,14 @@ function marcarSegs(){
   });
   document.querySelectorAll('#galeSeg [data-gsel]').forEach(b=>{const on=+b.dataset.gsel===e;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
     if(!b.style.getPropertyValue('--gb'))b.style.setProperty('--gb',corGale(+b.dataset.gsel));});
-  document.querySelectorAll('#tfSeg [data-tfir]').forEach(b=>{const on=b.dataset.tfir===TF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  document.querySelectorAll('#tfSeg [data-tfir],#gateTfs [data-tfir]').forEach(b=>{const on=b.dataset.tfir===TF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pgesc]');if(!b)return;
   const v=+b.dataset.pgesc;if(v===escAtual())return;
   aposPintar(b,()=>{if(trocarEsc(v)){render();marcarSegs();}});
 });
-/* troca o tempo gráfico direto, sem a tela de escolha: o outro terminal
+/* troca o tempo gráfico pelo seletor: o outro terminal
    abre já na mesma aba em que você está (o Registro abre onde a
    catalogação daquele tempo parou) */
 function irParaTF(tf){
@@ -26495,7 +24695,7 @@ function irParaTF(tf){
   try{location.replace(location.pathname+location.search);}catch(e){location.reload();}
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('#tfSeg [data-tfir]');
+  const t=e.target.closest('#tfSeg [data-tfir],#gateTfs [data-tfir]');
   if(t){e.preventDefault();if(t.dataset.tfir!==TF){t.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));
     requestAnimationFrame(()=>setTimeout(()=>irParaTF(t.dataset.tfir),0));}return;}
   const g=e.target.closest('#galeSeg [data-gsel]');
@@ -26549,7 +24749,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)guardarEsta
 function arrancarApp(){
   if(window.__appLigado)return;
   window.__appLigado=true;
-  /* veio da tela de escolha do tempo gráfico: começa na tela inicial, não onde estava */
+  /* abriu o aplicativo agora: começa em Suas paridades, não onde estava */
   let inicio=!window.TF_ESCOLHIDO;
   try{if(sessionStorage.getItem('fx.tf.inicio')){inicio=true;sessionStorage.removeItem('fx.tf.inicio');}}catch(e){}
   const est=inicio?null:lerEstado();
@@ -26559,222 +24759,18 @@ function arrancarApp(){
   if(memoryOnly)toast('Sem armazenamento local nesta janela: os dados valem só nesta sessão e na nuvem.');
 }
 window.arrancarApp=arrancarApp;
-/* sem escolha nesta sessão, quem liga o terminal é a tela de tempo gráfico */
-if(window.TF_ESCOLHIDO)arrancarApp();
+/* o terminal liga direto, já no tempo gráfico da sessão */
+arrancarApp();
 </script>
 <script>
-/* ═══════════════════════════════════════════════════════════
-   TELA DE ESCOLHA DO TEMPO GRÁFICO
-   Abre uma vez por sessão, antes do terminal. Escolher o tempo gráfico já
-   carregado liga o terminal na hora; escolher o outro recarrega a página
-   já nele (cada um com os seus dados).
-   ═══════════════════════════════════════════════════════════ */
+/* ═══ VÉU DA TROCA DE TEMPO GRÁFICO ═══
+   Voltou de uma troca feita no seletor M5 · M15 · M30 · H1: o véu na cor do
+   tempo gráfico se desfaz sobre o terminal. */
 (function(){
-  const H=document.documentElement,R=document.getElementById('tfe');
-  if(!R)return;
-  const $t=id=>document.getElementById(id);
-  const p2=n=>String(n).padStart(2,'0');
-  const TFS={
-    M5:{mv:5,nv:6,num:'5',sub:'Velas de 5 min<span> · 6 por quadrante</span>',quad:'Velas de 5 minutos',vel:16},
-    M15:{mv:15,nv:4,num:'15',sub:'Velas de 15 min<span> · 4 por hora</span>',quad:'Velas de 15 minutos',vel:30},
-    M30:{mv:30,nv:4,num:'30',sub:'Velas de 30 min<span> · 4 por quadrante</span>',quad:'Velas de 30 minutos',vel:45},
-    H1:{mv:60,nv:4,num:'60',sub:'Velas de 1 hora<span> · 4 por quadrante</span>',quad:'Velas de 1 hora',vel:60}
-  };
-  const reduz=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  /* o gráfico que corre no pé da carta: velas com cara de mercado, repetidas
-     duas vezes para o laço não ter emenda */
-  function grafico(seed){
-    let x=0,y=50,s=seed,h='';
-    const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
-    const velas=[];
-    for(let i=0;i<26;i++){
-      const o=y,c=Math.max(14,Math.min(86,y+(rnd()-.48)*26)),a=Math.min(o,c)-rnd()*10,b=Math.max(o,c)+rnd()*10;
-      velas.push([o,c,a,b]);y=c;
-    }
-    for(let rep=0;rep<2;rep++)velas.forEach(v=>{
-      const top=Math.min(v[0],v[1]),alt=Math.max(3,Math.abs(v[1]-v[0]));
-      h+='<line x1="'+(x+5)+'" x2="'+(x+5)+'" y1="'+v[2].toFixed(1)+'" y2="'+v[3].toFixed(1)+'"/>'+
-        '<rect class="'+(v[1]<v[0]?'g':'r')+'" x="'+x+'" y="'+top.toFixed(1)+'" width="10" height="'+alt.toFixed(1)+'" rx="2"/>';
-      x+=16;
-    });
-    return '<svg viewBox="0 0 '+x+' 100" preserveAspectRatio="none" aria-hidden="true">'+h+'</svg>';
-  }
-  const _graf={M5:grafico(7),M15:grafico(31),M30:grafico(53),H1:grafico(97)};
-  const RUNA='<svg class="r1" viewBox="0 0 100 100" aria-hidden="true">'+
-    '<circle cx="50" cy="50" r="46" stroke-width="1" stroke-dasharray="1 5" opacity=".9"/>'+
-    '<circle cx="50" cy="50" r="40" stroke-width="1" stroke-dasharray="18 6 2 6" opacity=".55"/></svg>'+
-    '<svg class="r2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" stroke-width="1" stroke-dasharray="40 12" opacity=".4"/></svg>';
-
-  function vivoTxt(tf){
-    const t=TFS[tf],d=new Date(),min=d.getHours()*60+d.getMinutes();
-    const ini=Math.floor(min/t.mv)*t.mv,seg=(ini+t.mv-min)*60-d.getSeconds();
-    return p2(Math.floor(ini/60))+':'+p2(ini%60)+' · '+p2(Math.floor(seg/60))+':'+p2(seg%60);
-  }
-  let modoTroca=false,saindo=false,modoApres=false;
-  function ultimo(){try{return localStorage.getItem('fx.tf.ultimo');}catch(e){return null;}}
-  function carta(tf,o){
-    const t=TFS[tf],uso=modoTroca&&!modoApres&&tf===window.TF_MODO;
-    const tag=uso?'<span class="hc-tag uso">em uso</span>':((!modoTroca||modoApres)&&ultimo()===tf)?'<span class="hc-tag">último usado</span>':'';
-    const cta=uso?'Continuar':'Escolher';
-    return '<button class="hc" type="button" data-tf="'+tf+'" style="--o:'+o+'" aria-label="'+cta+' '+tf+'. '+t.quad+'.">'+
-      '<span class="hc-moldura"><span class="hc-arte">'+
-        '<span class="hc-hex"></span><span class="hc-raios"></span>'+
-        '<span class="hc-feixe"></span>'+
-        '<span class="hc-runa">'+RUNA+'</span>'+
-        '<span class="hc-graf">'+_graf[tf]+'</span>'+
-        '<span class="hc-emblema"><b data-n="'+t.num+'">'+t.num+'</b></span>'+
-        '<span class="hc-brilho"></span>'+
-        tag+'<span class="hc-vivo" data-v="'+tf+'">'+vivoTxt(tf)+'</span>'+
-        '<span class="hc-placa"><b class="hc-nome">'+tf+'</b><em class="hc-sub">'+t.sub+'</em><span class="hc-sel">'+cta+'</span></span>'+
-      '</span></span>'+
-      '<span class="hc-chao"></span>'+
-    '</button>';
-  }
-  function montar(){
-    $t('tfePlacas').innerHTML=carta('M5',0)+carta('M15',1)+carta('M30',2)+carta('H1',3);
-    $t('tfePlacas').classList.remove('vai');
-    const f=$t('tfeFechar');
-    if(modoTroca&&!modoApres){
-      f.hidden=false;f.textContent='Voltar ao '+window.TF_MODO;
-      $t('tfeTit').innerHTML='Trocar o <b>tempo gráfico</b>';
-      $t('tfePe').innerHTML=tfeSelos(true);
-      const eb=$t('tfeEyebrow');if(eb)eb.querySelector('span').textContent='Em uso: '+window.TF_MODO;
-    }else{
-      f.hidden=true;
-      $t('tfeTit').innerHTML='Escolha o seu <b>tempo gráfico</b>';
-      $t('tfePe').innerHTML=tfeSelos(false);
-      const eb=$t('tfeEyebrow');if(eb)eb.querySelector('span').textContent='Estratégia';
-    }
-    ligarInclinar();relogio();
-  }
-  /* o rodapé: três selos discretos (no celular, só os dois primeiros) */
-  function tfeSelos(troca){
-    const ic=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-    return '<span class="tfe-selo">'+ic('<rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')+'Catálogos separados</span>'+
-      '<span class="tfe-selo">'+ic('<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/>')+'Sincronizado na nuvem</span>'+
-      '<span class="tfe-selo tfe-kb"><kbd>5</kbd> M5 <kbd>1</kbd> M15 <kbd>3</kbd> M30 <kbd>6</kbd> H1'+(troca?' <kbd>Esc</kbd> volta':'')+'</span>';
-  }
-  const _DS=['dom','seg','ter','qua','qui','sex','sáb'],_MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  function relogio(){
-    const d=new Date(),dt=$t('tfeData');
-    if(dt)dt.textContent=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
-    const dd=$t('tfeDia');if(dd)dd.textContent=_DS[d.getDay()]+', '+d.getDate()+' '+_MS[d.getMonth()];
-    for(const tf in TFS){const v=R.querySelector('[data-v="'+tf+'"]');if(v)v.textContent=vivoTxt(tf);}
-  }
-  let _tick=0;
-  function ligarRelogio(){clearInterval(_tick);_tick=setInterval(()=>{if(H.classList.contains('tfe-on')&&!document.hidden)relogio();},1000);}
-
-  /* a carta acompanha o ponteiro, como se estivesse na mão */
-  function ligarInclinar(){
-    if(reduz()||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-    R.querySelectorAll('.hc').forEach(c=>{
-      let raf=0,px=0,py=0;
-      const aplicar=()=>{raf=0;const r=c.getBoundingClientRect();
-        const mx=Math.max(-1,Math.min(1,(px-r.left)/r.width*2-1)),my=Math.max(-1,Math.min(1,(py-r.top)/r.height*2-1));
-        c.style.setProperty('--ry',(mx*9).toFixed(2)+'deg');c.style.setProperty('--rx',(-my*7).toFixed(2)+'deg');
-        c.style.setProperty('--mx',mx.toFixed(3));c.style.setProperty('--my',my.toFixed(3));};
-      c.addEventListener('pointerenter',()=>c.classList.add('vira'));
-      c.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(aplicar);});
-      c.addEventListener('pointerleave',()=>{c.classList.remove('vira');['--rx','--ry','--mx','--my'].forEach(v=>c.style.removeProperty(v));});
-    });
-  }
-  function entrada(){
-    R.classList.remove('entra');void R.offsetWidth;
-    if(reduz())return;
-    R.classList.add('entra');
-    setTimeout(()=>R.classList.remove('entra'),800);
-  }
-  /* apres: a mesma abertura da primeira visita (depois das boas-vindas) */
-  function abrir(apres){
-    if(saindo)return;
-    modoTroca=!!window.__appLigado;modoApres=apres===true;
-    R.classList.remove('some');$t('tfeCortina').className='tfe-cortina';
-    montar();H.classList.add('tfe-on');entrada();ligarRelogio();
-  }
-  function fechar(){
-    R.classList.add('some');
-    setTimeout(()=>{H.classList.remove('tfe-on');R.classList.remove('some','parado');
-      $t('tfeCortina').className='tfe-cortina';$t('tfePlacas').classList.remove('vai');saindo=false;clearInterval(_tick);},130);
-  }
-  /* O terminal do tempo gráfico que já está carregado liga por trás da
-     tela de escolha, assim que as cartas terminam de entrar. Quando você
-     escolhe esse tempo gráfico, ele já está pronto: a tela só se abre. */
-  function preLigar(){
-    if(window.__appLigado||saindo)return;
-    try{if(window.arrancarApp)window.arrancarApp();}catch(e){console.error(e);}
-  }
-  function agendarPreLigar(){
-    setTimeout(()=>{
-      if(window.requestIdleCallback)requestIdleCallback(preLigar,{timeout:600});else preLigar();
-    },reduz()?0:650);
-  }
-  function escolher(tf){
-    if(saindo)return;saindo=true;
-    try{sessionStorage.setItem('fx.tf',tf);localStorage.setItem('fx.tf.ultimo',tf);}catch(e){}
-    const mesmo=tf===window.TF_MODO;
-    /* escolhido na tela de abertura: o outro terminal abre na tela inicial
-       (o mesmo já liga do zero, também na tela inicial) */
-    if(!modoTroca&&!mesmo)try{sessionStorage.setItem('fx.tf.inicio','1');}catch(e){}
-    if(mesmo&&modoTroca){fechar();return;}
-    const palco=$t('tfePlacas'),c=$t('tfeCortina'),p=palco.querySelector('.hc[data-tf="'+tf+'"]');
-    R.classList.remove('entra');
-    R.classList.add('parado');          /* as cartas param: o processador fica todo para abrir o terminal */
-    if(p)p.classList.add('escolhida');
-    palco.classList.add('vai');
-    const r=reduz();
-    if(mesmo){
-      /* já carregado: liga (se ainda não ligou) e abre na hora */
-      if(!window.__appLigado){try{window.arrancarApp();}catch(e){console.error(e);}}
-      requestAnimationFrame(fechar);
-      return;
-    }
-    /* o outro tempo gráfico: a cortina cobre e a página volta já nele.
-       Navegar para o mesmo endereço aproveita o cache do navegador, sem
-       a consulta extra ao servidor que o "recarregar" faz. */
-    $t('tfeCortTf').textContent=tf;$t('tfeCortSub').textContent=TFS[tf].quad;
-    c.className='tfe-cortina '+tf.toLowerCase();
-    requestAnimationFrame(()=>c.classList.add('on'));
-    setTimeout(()=>{
-      try{sessionStorage.setItem('fx.tf.veu','1');}catch(e){}
-      try{location.replace(location.pathname+location.search);}catch(e){location.reload();}
-    },r?20:130);
-  }
-  R.addEventListener('click',e=>{
-    const p=e.target.closest('.hc');if(p){escolher(p.dataset.tf);return;}
-    if(e.target.closest('#tfeFechar'))escolher(window.TF_MODO);
-  });
-  /* teclado: com a tela aberta, as teclas não chegam ao terminal por baixo */
-  document.addEventListener('keydown',e=>{
-    if(!H.classList.contains('tfe-on'))return;
-    e.stopPropagation();   /* o terminal pode estar ligado por trás: nenhuma tecla chega até ele */
-    const k=e.key;
-    if(k==='5'){e.preventDefault();e.stopPropagation();escolher('M5');}
-    else if(k==='1'){e.preventDefault();e.stopPropagation();escolher('M15');}
-    else if(k==='3'){e.preventDefault();e.stopPropagation();escolher('M30');}
-    else if(k==='6'||k==='h'||k==='H'){e.preventDefault();e.stopPropagation();escolher('H1');}
-    else if(k==='Escape'){e.stopPropagation();if(modoTroca)escolher(window.TF_MODO);}
-    else if(k==='ArrowLeft'||k==='ArrowRight'){
-      e.preventDefault();e.stopPropagation();
-      const ps=[...R.querySelectorAll('.hc')],i=ps.indexOf(document.activeElement);
-      const n=i<0?(k==='ArrowRight'?1:0):(i+(k==='ArrowRight'?1:-1)+ps.length)%ps.length;ps[n]&&ps[n].focus();
-    }
-    else if(k==='Tab'){
-      const f=[...R.querySelectorAll('.hc,#tfeFechar:not([hidden])')];if(!f.length)return;
-      const i=f.indexOf(document.activeElement);
-      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}
-      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
-    }
-  },true);
-
-  window.TFE={abrir:abrir};
-  /* começo da sessão: a tela já está aberta (a classe vem do topo da página) */
-  if(H.classList.contains('tfe-on')){modoTroca=false;montar();entrada();ligarRelogio();agendarPreLigar();}
-  /* voltou de uma troca: o véu na cor do tempo gráfico se desfaz sobre o terminal */
-  if(H.classList.contains('tf-veu')){
-    const v=document.querySelector('.tf-veu');
-    requestAnimationFrame(()=>{if(v)v.classList.add('sai');setTimeout(()=>{H.classList.remove('tf-veu');if(v)v.classList.remove('sai');},190);});
-  }
+  const H=document.documentElement;
+  if(!H.classList.contains('tf-veu'))return;
+  const v=document.querySelector('.tf-veu');
+  requestAnimationFrame(()=>{if(v)v.classList.add('sai');setTimeout(()=>{H.classList.remove('tf-veu');if(v)v.classList.remove('sai');},190);});
 })();
 </script>
 </body>
