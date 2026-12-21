@@ -9866,6 +9866,8 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 #gateRank .sg-k.nx b{color:#F6E2A8;text-shadow:0 0 20px rgba(233,196,106,.3)}
 #gateRank .sg-k em{font-style:normal;font-size:11.5px;font-weight:700;color:#8e95a1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gateRank .sg-sec{display:flex;flex-direction:column;align-items:center;gap:13px;width:100%}
+#gateRank .sg-dica{margin:6px 0 0;font-size:11.5px;font-weight:700;color:#7c838f;letter-spacing:.01em}
+#gateRank .sg-dica b{color:var(--ouro);font-family:var(--mono)}
 #gateRank .sg-todas{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(380px,100%);height:54px;padding:0 22px;border-radius:18px;cursor:pointer;font:inherit;
   color:#e6e9ef;background:linear-gradient(180deg,#0c0c0f,#000);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .15s,box-shadow .15s}
 #gateRank .sg-todas b{font-size:15.5px;font-weight:900;letter-spacing:-.01em}
@@ -14914,7 +14916,7 @@ function renderHistMHI(si){
   const sig=[HSTR,fr,q,HDE,HATE,$('#histOrder').value,esc].join('|');
   if(sig!==histSig){histSig=sig;histMax=HIST_PASSO;}
   const vazio='<div class="hx-vazio"><b>'+(lim||fr||q?'Nenhuma operação neste filtro':'Nenhuma operação ainda')+'</b><span>'+
-    (lim?'Use as setas para ir ao período anterior, ou volte para a visão Tudo.':'Cada quadrante de 3 velas com uma cor em minoria vira uma operação aqui, com entrada e gales.')+'</span></div>';
+    (lim?'Use as setas para ir ao período anterior, ou volte para a visão Tudo.':'Cada quadrante de 3 velas vira uma operação aqui, com entrada e gales.')+'</span></div>';
   hxListaDias({list:list,dataDe:x=>x.d,tally:dl=>tally(dl.map(y=>({result:chR(y.rc)}))),linha:x=>MHIUI.linhaOp(MHI.operacao(d.O,si,x.j,esc),x.rc,N),
     horaDe:x=>x.hh,resDe:x=>chR(x.rc),
     velasDe:x=>{const op=MHI.operacao(d.O,si,x.j,esc);if(!op)return '';
@@ -19343,15 +19345,14 @@ function gateItensEst(f){
   return {itens:out,nJan:R.nJan};
 }
 /* a cor que decide HOJE: no fluxo, a referência; no MHI, a direção do
-   quadrante (G = CALL, R = PUT, D = doji: a 1ª cor da entrada decide e os
-   gales vão na cor oposta, N = MHI sem sinal: empate ou 3 iguais).
+   quadrante (G = CALL, R = PUT; D = quadrante só de dojis, sem sinal).
    null enquanto não dá para saber. */
 function gateCorHoje(x){
   if(!x.prox)return null;
   if(!gEhMhi(x.src)){const v=velaEm(x.prox.date,x.hour,x.k);return v&&v.cor||null;}
   const an=x.prox.an||[];if(an.length<MJ)return null;
   const cs=an.map(p=>gCorSlot(p[0],p[1]));if(cs.some(c=>!c))return null;
-  const r=MHI.regra(cs);if(r.estado!=='sinal')return r.dojis?'D':'N';
+  const r=MHI.regra(cs);if(r.estado!=='sinal')return 'N';      /* só dojis: sem sinal */
   const dir=x.src==='mhit'?r.tradicional:r.inversa;return dir==='CALL'?'G':'R';
 }
 const thOp=a=>a.map(x=>'<th>'+x+'</th>').join('');
@@ -20224,11 +20225,14 @@ function cicloDe(date,hour,k){
    Cada par e cada tempo gráfico têm a sua própria linha: as velas de um
    nunca entram na janela de outro.
 
-   Regra da janela (dojis não contam):
+   Regra da janela (dojis não contam na contagem das cores):
      · alguma vela faltando              → lacuna (incerto)
-     · sem verde ou sem vermelha         → sem minoria (sem sinal)
-     · verdes = vermelhas                → empate (sem sinal)
-     · senão                             → sinal: minoria e maioria
+     · só dojis                          → sem sinal
+     · uma cor aparece menos que a outra → a minoria é ela (3 da mesma cor:
+                                           a minoria é a cor que não saiu)
+     · empate (1 verde, 1 vermelha, doji)→ a minoria é a cor CONTRÁRIA da
+                                           1ª vela colorida do quadrante
+   Tradicional entra na minoria; Inversa, na maioria (sempre o oposto).
    A entrada é a vela seguinte da linha (Etapa 2 resolve entrada e gales).
    ═══════════════════════════════════════════════════════════ */
 /* o MHI lê sempre 3 velas (em todos os tempos gráficos), em sequência: cada vela é uma entrada.
@@ -20239,23 +20243,26 @@ const MHI=(function(){
   const ESTN=['sinal','empate','sem_minoria','lacuna'];
   const RXD=/^\d{4}-\d{2}-\d{2}$/;
 
-  /* a regra, pura: recebe as cores da janela ('G','R','D' ou vazio) */
-  function classificar(g,r,d,f){
+  /* a regra, pura: recebe a contagem das cores da janela e a 1ª vela colorida
+     ('G' ou 'R'), que só decide no empate */
+  function classificar(g,r,d,f,prim){
     const o={verdes:g,vermelhas:r,dojis:d,lacunas:f,estado:'',minoria:null,maioria:null,tradicional:null,inversa:null};
     if(f>0)o.estado='lacuna';
-    else if(!g||!r)o.estado='sem_minoria';
-    else if(g===r)o.estado='empate';
+    else if(!g&&!r)o.estado='sem_minoria';        /* só dojis: não há cor para ler */
     else{
-      o.estado='sinal';o.minoria=g<r?'G':'R';o.maioria=g<r?'R':'G';
+      /* a minoria é a cor que aparece menos (3 iguais: a que não saiu);
+         no empate, a contrária da 1ª vela colorida do quadrante */
+      const mn=g!==r?(g<r?'G':'R'):(prim==='G'?'R':'G');
+      o.estado='sinal';o.empate=g===r;o.minoria=mn;o.maioria=mn==='G'?'R':'G';
       o.tradicional=o.minoria==='G'?'CALL':'PUT';      /* segue a minoria */
       o.inversa=o.maioria==='G'?'CALL':'PUT';          /* segue a maioria */
     }
     return o;
   }
   function regra(cores){
-    let g=0,r=0,d=0,f=0;cores=cores||[];
-    for(let j=0;j<MJ;j++){const c=cores[j];if(c==='G')g++;else if(c==='R')r++;else if(c==='D')d++;else f++;}
-    return classificar(g,r,d,f);
+    let g=0,r=0,d=0,f=0,prim=null;cores=cores||[];
+    for(let j=0;j<MJ;j++){const c=cores[j];if(c==='G')g++;else if(c==='R')r++;else if(c==='D')d++;else f++;if(!prim&&(c==='G'||c==='R'))prim=c;}
+    return classificar(g,r,d,f,prim);
   }
 
   /* quais velas do dia estão abertas, por dia da semana: posição s = q*NV+i
@@ -20370,25 +20377,31 @@ const MHI=(function(){
     const S=serie(nome,opt);if(!S)return null;
     const qm=_qC.get(S);if(qm)return qm;
     const n=S.n,nw=n>=MJ?n-MJ+1:0,cor=S.cor,tm=S.tm;
-    const est=new Uint8Array(nw),gv=new Uint8Array(nw),rv=new Uint8Array(nw),dv=new Uint8Array(nw),cz=new Uint8Array(nw);
+    const est=new Uint8Array(nw),gv=new Uint8Array(nw),rv=new Uint8Array(nw),dv=new Uint8Array(nw),cz=new Uint8Array(nw),mq=new Uint8Array(nw);
     const cnt=[0,0,0,0];let pulos=0;
     for(let w=0;w<nw;w++){
       if(w===0){for(let k=0;k<MJ;k++)cnt[cor[k]]++;for(let k=1;k<MJ;k++)if(tm[k]-tm[k-1]!==MV)pulos++;}
       else{cnt[cor[w-1]]--;if(tm[w]-tm[w-1]!==MV)pulos--;
         const e=w+MJ-1;cnt[cor[e]]++;if(tm[e]-tm[e-1]!==MV)pulos++;}
       const f=cnt[0],g=cnt[1],r=cnt[2];
-      est[w]=f>0?3:(!g||!r)?2:g===r?1:0;
+      /* 0 = sinal · 2 = só dojis · 3 = lacuna (1 = empate não existe mais: o empate tem regra) */
+      est[w]=f>0?3:(!g&&!r)?2:0;
+      if(est[w]===0){
+        /* a minoria (a cor do Tradicional): 1 verde · 2 vermelha */
+        if(g!==r)mq[w]=g<r?1:2;
+        else{let p=0;for(let k=w;k<w+MJ;k++){const c=cor[k];if(c===1||c===2){p=c;break;}}mq[w]=p===1?2:1;}
+      }
       gv[w]=g;rv[w]=r;dv[w]=cnt[3];cz[w]=pulos>0?1:0;
     }
     const cont={sinal:0,empate:0,sem_minoria:0,lacuna:0};
     for(let w=0;w<nw;w++)cont[ESTN[est[w]]]++;
-    const Q={S:S,n:nw,est:est,g:gv,r:rv,dj:dv,cz:cz,contagem:cont};
+    const Q={S:S,n:nw,est:est,g:gv,r:rv,dj:dv,cz:cz,mq:mq,contagem:cont};
     _qC.set(S,Q);return Q;
   }
   /* uma janela por extenso — é o que a Etapa 2 e as telas vão ler */
   function quadrante(Q,w){
     if(!Q||w<0||w>=Q.n)return null;
-    const S=Q.S,o=classificar(Q.g[w],Q.r[w],Q.dj[w],MJ-Q.g[w]-Q.r[w]-Q.dj[w]);
+    const S=Q.S,o=classificar(Q.g[w],Q.r[w],Q.dj[w],MJ-Q.g[w]-Q.r[w]-Q.dj[w],Q.mq[w]===1?'R':Q.mq[w]===2?'G':null);
     o.idx=w;o.atravessaFechamento=!!Q.cz[w];
     o.velas=[];for(let k=w;k<w+MJ;k++)o.velas.push(vela(S,k));
     o.inicio=o.velas[0];o.fim=o.velas[MJ-1];
@@ -20437,10 +20450,10 @@ const MHI=(function(){
      Tradicional e Inversa são calculadas na mesma volta, sobre o mesmo
      quadrante, cada uma com o seu resultado. Sinais sobrepostos são
      operações independentes.
-     QUADRANTE COM DOJI (sem minoria por causa do doji): a 1ª vela colorida
-     da entrada é a tentativa perdida e decide a cor; os gales seguintes
-     precisam fechar na cor OPOSTA a ela. Igual no Tradicional e na Inversa.
-     Sem gale não sobra tentativa: fica fora das contas (R_ANUL). */
+     QUADRANTE COM DOJI: o doji não conta na contagem. Com minoria, entra nela;
+     no empate (1 verde, 1 vermelha e o doji), entra na cor contrária da 1ª
+     vela colorida do quadrante. Entrada e gales seguem a mesma direção, como
+     em qualquer sinal. Só o quadrante todo em doji fica sem entrada. */
   const NG=6;                                     /* G0 … G5 */
   const R_LOSS=6,R_PEND=7,R_INC=8,R_ANUL=9;
   const RESN=['win','win','win','win','win','win','loss','pendente','incerta','anulada'];
@@ -20453,7 +20466,7 @@ const MHI=(function(){
     const Q=quadrantes(nome,opt);if(!Q)return null;
     const om=_oC.get(Q);if(om)return om;
     const S=Q.S,cor=S.cor,n=S.n,tm=S.tm;
-    const ws=[];for(let w=0;w<Q.n;w++)if(Q.est[w]===0||(Q.est[w]!==3&&Q.dj[w]))ws.push(w);
+    const ws=[];for(let w=0;w<Q.n;w++)if(Q.est[w]===0)ws.push(w);
     const m=ws.length;
     const O={Q:Q,n:m,w:Int32Array.from(ws),dj:new Uint8Array(m),dec:new Uint8Array(m),
       dir:[new Uint8Array(m),new Uint8Array(m)],      /* 1 = CALL (verde) · 2 = PUT (vermelha) · 0 = doji, ainda sem a 1ª cor */
@@ -20462,23 +20475,7 @@ const MHI=(function(){
       czK:new Uint8Array(m)};    /* nível em que a operação atravessa um fechamento (6 = não atravessa) */
     for(let j=0;j<m;j++){
       const w=ws[j],base=w+MJ-1;
-      if(Q.est[w]!==0){
-        /* doji no quadrante: a 1ª cor da entrada decide, os gales vão na cor oposta */
-        let st=NG,sk=0,h=NG,cz=NG,tg=0,dc=NG;O.dj[j]=1;
-        for(let k=0;k<NG;k++){
-          const e=base+1+k;
-          if(e>=n){st=k;sk=2;break;}
-          if(cz===NG&&tm[e]-tm[e-1]!==MV)cz=k;
-          const c=cor[e];
-          if(!c){st=k;sk=1;break;}
-          if(!tg){if(c!==3){tg=c===1?2:1;dc=k;}continue;}
-          if(c===tg){h=k;break;}
-        }
-        O.dir[0][j]=tg;O.dir[1][j]=tg;O.dec[j]=dc;
-        O.hit[0][j]=h;O.hit[1][j]=h;O.stop[j]=st;O.stopK[j]=sk;O.czK[j]=cz;
-        continue;
-      }
-      const minoria=Q.g[w]<Q.r[w]?1:2;
+      const minoria=Q.mq[w];
       O.dir[0][j]=minoria;O.dir[1][j]=minoria===1?2:1;
       let st=NG,sk=0,h0=NG,h1=NG,cz=NG;
       for(let k=0;k<NG;k++){
@@ -20842,7 +20839,7 @@ const MHIUI=(function(){
     const es=[[now.date,x.s]];let b=[now.date,x.s];for(let k=1;k<=esc;k++){b=andar(sl,b[0],b[1],1);if(!b)break;es.push(b);}
     const cs=qi.map(p=>corEm(p[0],p[1])),completo=qi.length===MJ&&cs.every(Boolean);
     const r=completo?MHI.regra(cs):null,dirHoje=r&&r.estado==='sinal'?(s===0?r.tradicional:r.inversa):null;
-    const djHoje=!!(r&&r.dojis);      /* doji no quadrante: a 1ª cor da entrada decide, os gales vão na oposta */
+    const djHoje=false;      /* doji no quadrante já tem direção (minoria ou contra a 1ª vela); só dojis = sem entrada */
     /* situação de hoje */
     let st,stc='p',alvo='';
     const hj=c.hoje[g.hora];
@@ -20851,7 +20848,7 @@ const MHIUI=(function(){
       if(hj){const op=c.Ohoje?MHI.operacao(c.Ohoje,s,hj.j,esc):null;
         st='hoje: '+(op?op.direcao+' · ':'')+(hj.rc<=5?'WIN '+RESS[NIVK[hj.rc]]:hj.rc===6?'LOSS':hj.rc===7?'em andamento':'vela faltando');
         stc=hj.rc<=5?'g':hj.rc===6?'r':'v';}
-      else if(completo){st='hoje: sem entrada ('+(r.estado==='empate'?'empate':'sem minoria')+')';stc='f';}
+      else if(completo){st='hoje: sem entrada (só dojis)';stc='f';}
       else{st='já passou · falta catalogar';stc='f';}
     }else if(x.s===now.s){st=completo?(dirHoje?'entre agora · '+dirHoje:djHoje?'doji no quadrante · a 1ª cor decide':'agora: sem entrada'):'agora · catalogue o quadrante';stc='v';}
     else{
@@ -20880,7 +20877,8 @@ const MHIUI=(function(){
     const como='<div class="mc-regra">'+
       '<div class="mc-rx c">'+exQ(s===0?exR:exG,'G')+'<div class="mc-rc c"><b>▲ CALL</b><span>'+cor1+' verde</span></div></div>'+
       '<div class="mc-rx p">'+exQ(s===0?exG:exR,'R')+'<div class="mc-rc p"><b>▼ PUT</b><span>'+cor1+' vermelha</span></div></div>'+
-      '<em>doji no quadrante: a 1ª cor da entrada decide, os gales vão na cor oposta · empate não entra</em></div>'+tl+
+      '<em>'+(s===0?'3 da mesma cor: a minoria é a cor que não saiu · empate com doji: contra a 1ª vela do quadrante'
+        :'3 da mesma cor: a maioria é ela · empate com doji: a favor da 1ª vela do quadrante')+'</em></div>'+tl+
       (completo&&!fora?'<div class="mc-hoje '+(dirHoje?dirHoje==='CALL'?'c':'p':'n')+'"><span>hoje</span>'+
         '<b>'+r.verdes+'V '+r.vermelhas+'R'+(r.dojis?' '+r.dojis+'D':'')+'</b><span class="mc-hs">→</span><b class="mc-hd2">'+(dirHoje?(dirHoje==='CALL'?'▲ CALL':'▼ PUT'):djHoje?'◆ 1ª cor decide':'sem entrada')+'</b></div>':'');
     /* por que: o histórico por nível */
@@ -20943,7 +20941,7 @@ const MHIUI=(function(){
       }
       h+=linhaOp(MHI.operacao(d.O,s,x.j,esc),x.rc,N);
     });
-    const vazio='<div class="hx-vazio"><b>Nenhuma operação '+(f.res||f.hh?'neste filtro':'neste período')+'</b><span>Cada quadrante com uma cor em minoria vira uma operação aqui, com entrada e gales.</span></div>';
+    const vazio='<div class="hx-vazio"><b>Nenhuma operação '+(f.res||f.hh?'neste filtro':'neste período')+'</b><span>Cada quadrante de 3 velas vira uma operação aqui, com entrada e gales.</span></div>';
     return '<div class="panel mh-hist" id="mhHist'+i+'"><div class="panel-b">'+hero+'</div><div class="panel-b tight tw">'+
       '<p class="hx-nota">Cada linha é uma <b>operação</b>: as '+MJ+' velas do quadrante, a entrada e os gales até o '+(esc?'G'+esc:'G0')+'. A cor em '+(s===0?'minoria':'maioria')+' dá a direção.</p>'+
       '<div class="hx-lista">'+(cut.length?h:vazio)+'</div>'+
@@ -21421,9 +21419,9 @@ function j5RegraMhi(tipo,si){
   if(so)return '<div class="j4-regra um so-dir" role="img" aria-label="'+(so==='G'?'Verde em '+lei+': CALL':'Vermelha em '+lei+': PUT')+'">'+
     '<div class="j4-ins '+(so==='G'?'c':'p')+'"><b class="j4-dir"><i>'+(so==='G'?'▲':'▼')+'</i>'+(so==='G'?'CALL':'PUT')+'</b></div></div>';
   return '<div class="j4-regra j5-regra'+(so?' um':'')+'" role="img" aria-label="'+
-      (so?(so==='G'?'Verde em '+lei+': CALL':'Vermelha em '+lei+': PUT'):'Verde em '+lei+': CALL. Vermelha em '+lei+': PUT')+'. Sem '+lei+' não entra. Doji no quadrante: a 1ª cor da entrada decide e os gales vão na cor oposta.">'+
+      (so?(so==='G'?'Verde em '+lei+': CALL':'Vermelha em '+lei+': PUT'):'Verde em '+lei+': CALL. Vermelha em '+lei+': PUT')+'. '+(si===0?'Três da mesma cor: entra na cor que não saiu. Empate com doji: contra a 1ª vela do quadrante.':'Três da mesma cor: entra nela. Empate com doji: a favor da 1ª vela do quadrante.')+'">'+
     (so?lado(so):lado('G')+lado('R'))+
-    '<span class="j4-doji" aria-hidden="true"><span class="j5-tri mini">'+j3Vela('G',80)+j3Vela('G',80)+j3Vela('G',80)+'</span><s>sem '+lei+' não entra · doji: a 1ª cor decide</s></span></div>';
+    '<span class="j4-doji" aria-hidden="true"><span class="j5-tri mini">'+j3Vela('G',80)+j3Vela('G',80)+j3Vela('G',80)+'</span><s>'+(si===0?'3 iguais: entra na cor que não saiu':'3 iguais: entra na mesma cor')+' · empate com doji: '+(si===0?'contra':'a favor da')+' 1ª vela</s></span></div>';
 }
 /* a escada já pintada, no desenho de cada estratégia: o que se lê antes
    (a referência no fluxo; as 3 velas do quadrante no MHI) → entrada → gales,
@@ -23393,9 +23391,14 @@ function relogioDaFila(){
    (estratégia, gale e cor da entrada); embaixo, um bilhete por
    horário, na ordem do relógio. O horário atual leva a borda de ouro.
    ═══════════════════════════════════════════════════════════════ */
-let SGSEL=(()=>{try{return localStorage.getItem('fx.sg.sel')||'tod';}catch(e){return 'tod';}})();
+/* a escolha das estratégias: null = todas; senão, o conjunto das marcadas
+   (uma, duas ou quantas quiser). Fica guardada no aparelho. */
+let SGSET=(()=>{try{const v=localStorage.getItem('fx.sg.sel')||'tod';return v==='tod'?null:new Set(v.split(',').filter(Boolean));}catch(e){return null;}})();
+function sgGuardar(){try{localStorage.setItem('fx.sg.sel',SGSET?[...SGSET].join(','):'tod');}catch(e){}}
 try{const c=localStorage.getItem('fx.sg.cor');if(['todas','ambas','verde','vermelha'].indexOf(c)>=0)GRKTIPO=c;else GRKTIPO='todas';}catch(e){GRKTIPO='todas';}
 const SG_EST=['flt','fli','mhit','mhii'];
+/* todas as estratégias que têm botão: Fluxo, MHI e as do Laboratório */
+function sgTodasK(){return SG_EST.concat(LAB.FAM.filter(F=>F.grupo==='lab').map(F=>'lb:'+F.id));}
 const SG_GRUPO={est:'Estratégias',lab:'Laboratório'};
 const SG_GCOR={est:'#2EE6A8',lab:'#E9C46A'};
 const SG_SETA='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
@@ -23602,9 +23605,9 @@ function renderRanking(){
   const C=sgColetar(),todos=C.itens;
   if(['todas','ambas','verde','vermelha'].indexOf(GRKTIPO)<0)GRKTIPO='todas';
   /* a seleção pode ter ficado sem sentido (estratégia que não existe mais) */
-  const selOk=s=>s==='tod'||SG_EST.indexOf(s)>=0||(/^lb:/.test(s)&&LAB.FM[s.slice(3)]);
-  if(!selOk(SGSEL))SGSEL='tod';
-  const naSel=it=>SGSEL==='tod'||SGSEL===it.grp||SGSEL===it.sel;
+  const selOk=s=>SG_EST.indexOf(s)>=0||(/^lb:/.test(s)&&LAB.FM[s.slice(3)]);
+  if(SGSET){[...SGSET].forEach(k=>{if(!selOk(k))SGSET.delete(k);});if(!SGSET.size||SGSET.size>=sgTodasK().length)SGSET=null;}
+  const naSel=it=>!SGSET||SGSET.has(it.sel);
   const naCor=it=>GRKTIPO==='todas'||it.ec===GRKTIPO;
   /* contagens: cada botão diz quantos horários 100% ele mostra */
   const nSel={};const conta=k=>{nSel[k]=(nSel[k]||0)+1;};
@@ -23617,7 +23620,8 @@ function renderRanking(){
   {const rs=$('#gateDrawerRs');if(rs)rs.innerHTML='<span><b>'+lista.length+'</b> horários 100%</span><span>'+pEsc(A().name)+'</span><span>'+escNome()+'</span>';}
   /* ---------- o painel de comando ---------- */
   const num=k=>nSel[k]||0;
-  const chip=(k,nome,cor,ico)=>'<button type="button" class="sg-ch'+(SGSEL===k?' on':'')+(num(k)?'':' z')+'" data-sg="'+k+'" style="--se:'+cor+'" aria-pressed="'+(SGSEL===k)+'">'+
+  const marc=k=>!!SGSET&&SGSET.has(k);
+  const chip=(k,nome,cor,ico)=>'<button type="button" class="sg-ch'+(marc(k)?' on':'')+(num(k)?'':' z')+'" data-sg="'+k+'" style="--se:'+cor+'" aria-pressed="'+marc(k)+'">'+
     '<span class="sg-ch-i">'+ico+'</span><span class="sg-ch-t">'+nome+'</span><i>'+(C.carregando&&k.indexOf(':')>0?'…':num(k))+'</i></button>';
   const prox=ok[0];
   const nEst=new Set(ok.map(x=>x.sel)).size;
@@ -23630,8 +23634,9 @@ function renderRanking(){
       '<h3>Horários <b>100%</b></h3>'+
       '<p class="sg-sub"><span class="sg-pill par"><i style="background:'+corParCss(D.active)+'"></i>'+pEsc(A().name)+'</span><span class="sg-pill tf">'+TF+'</span><span class="sg-pill gl" style="--gb:'+corGale(esc)+'">'+escNome()+'</span></p></div>'+
     '<div class="sg-est1">'+
-      '<div class="sg-e1h"><span class="sg-rot"><i></i>Escolha a estratégia<i></i></span><h4>Estratégias</h4></div>'+
-      '<button type="button" class="sg-todas'+(SGSEL==='tod'?' on':'')+'" data-sg="tod" aria-pressed="'+(SGSEL==='tod')+'">'+
+      '<div class="sg-e1h"><span class="sg-rot"><i></i>Escolha a estratégia<i></i></span><h4>Estratégias</h4>'+
+        '<p class="sg-dica">'+(SGSET?'<b>'+SGSET.size+'</b> marcada'+(SGSET.size>1?'s':'')+' · toque para marcar ou desmarcar':'Toque para marcar uma ou várias')+'</p></div>'+
+      '<button type="button" class="sg-todas'+(!SGSET?' on':'')+'" data-sg="tod" aria-pressed="'+(!SGSET)+'">'+
         '<span class="sg-ch-i">'+estIco('tod')+'</span><b>Todas as estratégias</b><i>'+num('tod')+'</i></button>'+
       '<div class="sg-e1g">'+
         SG_EST.map(f=>chip(f,GEST_NOME[f],GEST_COR[f],estIco(f))).join('')+
@@ -23647,7 +23652,7 @@ function renderRanking(){
       '</div></div>'+
     '</div>'+
     '<div class="sg-kp">'+
-      '<span class="sg-k"><i>horários 100%</i><b class="ouro">'+ok.length+'</b><em>'+(SGSEL==='tod'?'todas as estratégias':'nesta seleção')+'</em></span>'+
+      '<span class="sg-k"><i>horários 100%</i><b class="ouro">'+ok.length+'</b><em>'+(!SGSET?'todas as estratégias':'nas marcadas')+'</em></span>'+
       '<span class="sg-k nx"><i>próxima entrada</i><b>'+(prox?prox.ent:'--')+'</b><em>'+(prox?prox.st.txt+' · '+pEsc(prox.nome):'nenhuma ainda')+'</em></span>'+
       '<span class="sg-k"><i>estratégias</i><b>'+nEst+'</b><em>com horário 100%</em></span>'+
     '</div>'+
@@ -23679,7 +23684,13 @@ function renderRanking(){
 /* os botões da área */
 document.addEventListener('click',e=>{
   const s=e.target.closest&&e.target.closest('#gateRank [data-sg]');
-  if(s){const v=s.dataset.sg;if(v!==SGSEL){SGSEL=v;try{localStorage.setItem('fx.sg.sel',v);}catch(x){}vibrar(8);renderRanking();}return;}
+  if(s){const v=s.dataset.sg;
+    /* "Todas" marca tudo; com todas valendo, tocar numa estratégia mostra só ela;
+       depois cada toque marca ou desmarca. Sem nenhuma marcada (ou com todas), volta a "Todas". */
+    if(v==='tod'){if(!SGSET)return;SGSET=null;}
+    else if(!SGSET)SGSET=new Set([v]);
+    else{if(SGSET.has(v))SGSET.delete(v);else SGSET.add(v);if(!SGSET.size||SGSET.size>=sgTodasK().length)SGSET=null;}
+    sgGuardar();vibrar(8);renderRanking();return;}
   const lb=e.target.closest&&e.target.closest('#gateRank [data-sglab],#gateRank [data-sgcf]');
   if(lb){vibrar(8);const cf=!!lb.dataset.sgcf,id=cf?lb.dataset.sgcf:lb.dataset.sglab,ver=!!e.target.closest('.sg-ver');
     try{if(cf){_cfR=CFL.analisar(D.active,escAtual());cfAbrir(id);}else{_lbR=LAB.analisar(D.active,escAtual());lbAbrir(id);}}catch(x){}
