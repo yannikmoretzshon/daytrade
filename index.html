@@ -9912,11 +9912,36 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 #gateRank .sg-lb:focus-visible{outline:2px solid #F6DFA0;outline-offset:3px}
 #gateRank .sg-lb:disabled{opacity:.25;cursor:default;box-shadow:none}
 @media(prefers-reduced-motion:reduce){#gateRank .sg-lim h3 b.pul{animation:none}}
+/* cartão com Loss: o quadro dos losses */
+#gateRank .sg-lx{display:flex;align-items:stretch;justify-content:center;width:100%;max-width:600px;margin:2px auto 0;border-radius:14px;overflow:hidden;
+  background:#000;border:1px solid rgba(255,92,108,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+#gateRank .sg-lx>span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;min-width:0;text-align:center}
+#gateRank .sg-lx>span+span{border-left:1px solid rgba(255,255,255,.07)}
+#gateRank .sg-lx i{font-style:normal;font-size:8.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#7c838f;white-space:nowrap}
+#gateRank .sg-lx b{font-family:var(--mono);font-size:13px;font-weight:800;line-height:1.1;white-space:nowrap;color:#fff}
+#gateRank .sg-lx b em{font-style:normal;margin:0 4px;color:#5b616c}
+#gateRank .sg-lx .u b{color:#FF8A95}
+#gateRank .sg-lx .c b{color:#F6DFA0}
+#gateRank .sg-lx .m b{color:#3EF0B4}
+#gateRank .sg-lx .d b{color:#FFB3BA}
+@media(max-width:759.98px){#gateRank .sg-lx{display:grid;grid-template-columns:1fr 1fr}
+  #gateRank .sg-lx>span+span{border-left:0}#gateRank .sg-lx>span:nth-child(even){border-left:1px solid rgba(255,255,255,.07)}
+  #gateRank .sg-lx>span:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}
+  #gateRank .sg-lx b{font-size:12.5px}}
+#gateRank .lb-gl-c.ls em{color:#FF8A95}
+#gateRank .lb-gl-c.ls u{color:#FF5C6C}
+@media(max-width:400px){#gateRank .sg-lx{padding:10px 8px}#gateRank .sg-lx-g{gap:5px}#gateRank .sg-lx-g i{font-size:7.5px;letter-spacing:.08em}#gateRank .sg-lx-g b{font-size:16px}#gateRank .sg-lx-g em{font-size:9px}}
 /* cartão com Loss: o acerto exato na cor da taxa */
-#gateRank .sg-cic.cl b{background:linear-gradient(180deg,#fff 30%,var(--tx) 150%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--tx) 30%,transparent))}
-#gateRank .sg-cic.cl em{color:#c3c8d1}
-#gateRank .sg-cic.cl em strong{color:var(--tx);font-weight:900}
-#gateRank .sg-cic.cl s{text-decoration:none;color:#FF8A95}
+#gateRank .sg-cic.cl .sg-fl{color:#aab1bd}
+#gateRank .sg-cic.cl b{display:inline-flex;align-items:baseline;background:linear-gradient(180deg,#fff 0%,var(--tx) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--tx) 40%,transparent));font-variant-numeric:tabular-nums}
+#gateRank .sg-cic.cl b small{font-size:.5em;margin-left:2px;letter-spacing:0}
+#gateRank .sg-cic.cl em{color:#c3c8d1;font-weight:700}
+#gateRank .sg-cic.cl em strong{color:#fff;font-weight:900;font-family:var(--mono)}
+#gateRank .sg-cp{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:3px}
+#gateRank .sg-cp u{text-decoration:none;font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+#gateRank .sg-cp u.g{color:var(--gb);background:color-mix(in srgb,var(--gb) 12%,#000);border:1px solid color-mix(in srgb,var(--gb) 45%,transparent)}
+#gateRank .sg-cp u.l{color:#FFB3BA;background:rgba(255,92,108,.12);border:1px solid rgba(255,92,108,.45)}
 #gateRank .sg-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:800;color:#e6e9ef;background:#000;border:1px solid rgba(255,255,255,.1)}
 #gateRank .sg-pill i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
 #gateRank .sg-pill.tf{font-family:var(--mono);color:#22D3EE;border-color:rgba(34,211,238,.35)}
@@ -10027,6 +10052,7 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 #gateRank .sg-selo u{width:6px;height:13px}
 #gateRank .sg-tr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 0;max-width:100%}
 #gateRank .sg-fio{width:12px;height:1px;background:rgba(255,255,255,.16)}
+#gateRank .sg-fio.qb{visibility:hidden}
 #gateRank .sg-fio.e{background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(233,196,106,.8))}
 #gateRank .sg-n{display:grid;grid-template-rows:16px 26px 18px 16px;justify-items:center;align-items:center;width:84px;height:94px;box-sizing:border-box;padding:8px 4px;border-radius:15px;
   background:linear-gradient(180deg,#08080a,#000);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -10373,6 +10399,25 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
   #gateRank .sg-duo .sg-gale small{font-size:9.5px;white-space:nowrap}
 }
 @media(max-width:340px){#gateRank .sg-est1 .sg-e1g .sg-ch{column-gap:6px;padding-left:5px;padding-right:5px}#gateRank .sg-est1 .sg-e1g .sg-ch-t{font-size:10.5px;letter-spacing:-.01em}}
+/* o desenho da estratégia em destaque */
+@media(min-width:760px){
+  #gateRank .sg-tr{gap:10px 0}
+  #gateRank .sg-n{grid-template-rows:18px 32px 22px 16px;width:98px;height:112px;padding:10px 5px;border-radius:17px}
+  #gateRank .sg-n em{font-size:9.5px}
+  #gateRank .sg-n b{font-size:18px}
+  #gateRank .sg-n.q b{font-size:12.5px}
+  #gateRank .sg-n u{font-size:10.5px}
+  #gateRank .sg-vl{width:11px;height:28px;border-radius:4px}
+  #gateRank .sg-vl.D{width:20px}
+  #gateRank .sg-tri{gap:4px}#gateRank .sg-tri i{width:9px;height:24px;border-radius:3px}
+  #gateRank .sg-fio{width:16px}
+}
+@media(min-width:1100px){
+  #gateRank .sg-n{grid-template-rows:20px 34px 24px 18px;width:108px;height:122px;border-radius:18px}
+  #gateRank .sg-n b{font-size:19.5px}#gateRank .sg-n.q b{font-size:13px}#gateRank .sg-n em{font-size:10px}#gateRank .sg-n u{font-size:11px}
+  #gateRank .sg-vl{width:12px;height:30px}#gateRank .sg-tri i{width:10px;height:26px}#gateRank .sg-fio{width:18px}
+}
+@media(max-width:759.98px){#gateRank .sg-n b{font-size:16px}#gateRank .sg-vl{height:26px;width:10px}#gateRank .sg-tri i{height:22px;width:8px}}
 </style>
 </head>
 <body>
@@ -23685,13 +23730,42 @@ function sgPreparar(){
   (window.requestIdleCallback||((f)=>setTimeout(f,60)))(vai,{timeout:900});
 }
 /* Direto, G1… até o gale escolhido: quantas vezes ganhou em cada um */
-function sgBarras(n){
+function sgBarras(n,loss){
+  /* com Loss (acerto mínimo abaixo de 100%): a última coluna é o Loss, em vermelho */
+  const comL=loss>0;if(comL)n=n.concat([loss]);
   const mx=Math.max(1,...n),tot=n.reduce((a,b)=>a+b,0)||1;
   const pc=n.map(v=>Math.floor(v*100/tot));{let r=100-pc.reduce((a,b)=>a+b,0);
     n.map((v,k)=>[v*100/tot-pc[k],k]).sort((a,b)=>b[0]-a[0]).forEach(([f,k])=>{if(r>0&&f>0){pc[k]++;r--;}});}
-  return '<span class="lb-c-gl"><span class="lb-gl-t">onde ganhou</span><span class="lb-gl-r" style="--cols:'+n.length+'">'+
-    n.map((v,k)=>'<span class="lb-gl-c'+(v?'':' z')+'" style="--gc:'+LB_GLCOR[k]+'"><em>'+v+'</em><span class="lb-gl-b"><i style="height:'+(v?Math.max(8,Math.round(v/mx*100)):0)+'%"></i></span><u>'+(k?'G'+k:'Direto')+'</u><small class="lb-gl-p">'+pc[k]+'%</small></span>').join('')+
+  const ehL=k=>comL&&k===n.length-1;
+  return '<span class="lb-c-gl"><span class="lb-gl-t">'+(comL?'como terminou':'onde ganhou')+'</span><span class="lb-gl-r" style="--cols:'+n.length+'">'+
+    n.map((v,k)=>'<span class="lb-gl-c'+(v?'':' z')+(ehL(k)?' ls':'')+'" style="--gc:'+(ehL(k)?'#FF5C6C':LB_GLCOR[k])+'"><em>'+v+'</em><span class="lb-gl-b"><i style="height:'+(v?Math.max(8,Math.round(v/mx*100)):0)+'%"></i></span><u>'+(ehL(k)?'Loss':k?'G'+k:'Direto')+'</u><small class="lb-gl-p">'+pc[k]+'%</small></span>').join('')+
   '</span></span>';
+}
+function sgLossPad(p){
+  try{const c=p._c,S=_lbR&&_lbR.S;if(!c||!S)return null;
+    const seq=[];for(let q=0;q<c.n;q++){const j=c.ix[q];seq.push({d:S.datas[S.dt[c.h.e[j]]],l:c.h.rc[j]===R_LOSS_LB});}
+    return sgLossInfo(seq);}catch(e){return null;}
+}
+/* os losses de um horário, pela ordem das entradas: seq = [{d:data, l:true/false}] */
+function sgLossInfo(seq){
+  const n=seq.length,ls=[];let run=0,max=0;
+  seq.forEach((x,i)=>{if(x.l){ls.push(i);run=0;}else{run++;if(run>max)max=run;}});
+  if(!ls.length)return null;
+  const ult=ls[ls.length-1];
+  return {n:n,nl:ls.length,cada:n/ls.length,desde:n-1-ult,dataUlt:seq[ult].d,maxSem:max,datas:ls.slice(-4).reverse().map(i=>seq[i].d)};
+}
+const sgDM=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
+/* o quadro dos losses no cartão: último, de quantas em quantas, maior sequência sem Loss e as datas */
+function sgLossBox(L,unid,esc){
+  if(!L)return '';
+  const cada=L.cada>=10?String(Math.round(L.cada)):(Math.round(L.cada*10)/10).toFixed(1).replace('.',',').replace(',0','');
+  const tip=L.nl+' loss'+(L.nl>1?'es':'')+' em '+L.n+' '+unid+' · no acaso, 1 a cada '+Math.pow(2,esc+1);
+  return '<div class="sg-lx" role="group" aria-label="Os losses deste horário" title="'+tip+'">'+
+    '<span class="u"><i>Último loss</i><b>'+(L.desde===0?'na última':'há '+L.desde)+'</b></span>'+
+    '<span class="c"><i>Frequência</i><b>1 a cada '+cada+'</b></span>'+
+    '<span class="m"><i>Recorde</i><b>'+L.maxSem+' sem loss</b></span>'+
+    '<span class="d"><i>Datas</i><b>'+L.datas.slice(0,2).map(sgDM).join('<em>·</em>')+'</b></span>'+
+  '</div>';
 }
 function sgNivPad(p,esc){
   const n=Array(esc+1).fill(0),c=p._c;
@@ -23708,6 +23782,11 @@ function sgDeEst(x,ag){
   const f=x.src,mhi=gEhMhi(f),pr=x.prox,tipo=x.cor?x.cor.tipo:'ambas',esc=escAtual();
   const C=tipo==='verde'?x.cor.G:tipo==='vermelha'?x.cor.R:null;
   const tN=C?C.n:x.n,tL=C?C.loss:(x.loss||0);
+  /* com Loss: a sequência dos resultados daquele horário (na cor do cartão) */
+  let LI=null;
+  if(tL){try{const so=tipo==='verde'?'G':tipo==='vermelha'?'R':null;
+    const J=((opDadosDe(f).jan||{})[x.hour+'|'+x.k]||[]).filter(o=>!so||o.cor===so).slice().sort((a,b)=>a.ini-b.ini);
+    LI=sgLossInfo(J.map(o=>({d:o.date,l:o.result==='loss'})));}catch(e){}}
   const niv=[];for(let e=0;e<=esc;e++){const k=NIVK[e];niv.push(C?(C.niv[k]||0):(x[k]||0));}
   /* o filtro é pela cor da ENTRADA: no fluxo inverso, referência verde é entrada vermelha */
   const ec=tipo==='ambas'?'ambas':f==='fli'?(tipo==='verde'?'vermelha':'verde'):tipo;
@@ -23732,14 +23811,14 @@ function sgDeEst(x,ag){
     const an=(pr&&pr.an)||[];
     const cs=an.map(p=>{let c=null;try{c=gCorSlot(p[0],p[1]);}catch(e){}return c;});
     nodes.push({k:'ref q',rot:'Quadrante',hora:an.length?rotVq((an[0][1]/NV)|0,an[0][1]%NV)+'–'+rotVq((an[an.length-1][1]/NV)|0,an[an.length-1][1]%NV):'—',
-      tri:an.length?cs:null,sub:rh==='N'?'sem sinal':rh==='D'?'doji':dirHoje?'fechou':(x.cor&&tipo!=='ambas'?'precisa '+(tipo==='verde'?'CALL':'PUT'):'3 velas')});
+      tri:an.length?cs:null,sub:rh==='N'?'sem sinal':rh==='D'?'doji':dirHoje?'fechou':(x.cor&&tipo!=='ambas'?'só '+(tipo==='verde'?'CALL':'PUT'):'3 velas')});
     const sl=MHI.slotsDoPar(A());let p=[pr?pr.date:todayISO(),x.hour*NV+x.k];
     nodes.push({k:'ent',rot:'Entrada',hora:rotVq(x.hour,x.k),dir:dirHoje,sub:dirHoje?(dirHoje==='G'?'▲ CALL':'▼ PUT'):rh==='D'?'1ª cor decide':regraCurta});
     for(let g=1;g<=esc;g++){p=p&&gSlotProx(sl,p[0],p[1]);if(!p)break;
       nodes.push({k:'gal',rot:'G'+g,hora:rotVq((p[1]/NV)|0,p[1]%NV),rc:CORES[NIVK[g]],dir:dirHoje,sub:rh==='D'?'cor oposta':dirHoje?(dirHoje==='G'?'▲ CALL':'▼ PUT'):'repete'});}
   }else{
     nodes.push({k:'ref',rot:'Referência',hora:rotPasso(x.hour,x.k),cor:rh,
-      sub:rh?sgCorTxt(rh):(tipo!=='ambas'?'precisa '+(tipo==='verde'?'verde':'vermelha'):'veja a cor')});
+      sub:rh?sgCorTxt(rh):(tipo!=='ambas'?'só '+(tipo==='verde'?'verde':'vermelha'):'veja a cor')});
     nodes.push({k:'ent',rot:'Entrada',hora:rotPasso(x.hour,x.k+1),dir:dirHoje,sub:dirHoje?(dirHoje==='G'?'▲ CALL':'▼ PUT'):rh==='D'?'1ª cor decide':regraCurta});
     for(let g=1;g<=esc;g++)nodes.push({k:'gal',rot:'G'+g,hora:rotPasso(x.hour,x.k+1+g),rc:CORES[NIVK[g]],dir:dirHoje,
       sub:rh==='D'?'cor oposta':dirHoje?(dirHoje==='G'?'▲ CALL':'▼ PUT'):'repete'});
@@ -23752,7 +23831,7 @@ function sgDeEst(x,ag){
   const aviso=!bloq&&rh==='D'?'◆ Doji: a 1ª vela da entrada decide, os gales vão na cor oposta':'';
   const regra={flt:['fav','Mesma cor da referência'],fli:['con','Cor contrária da referência'],mhit:['con','Cor da minoria do quadrante'],mhii:['fav','Cor da maioria do quadrante']}[f];
   return {grp:'est',sel:f,nome:GEST_NOME[f],cor:GEST_COR[f],ico:estIco(f),tier:null,ent:nodes[1].hora,st:st,ec:ec,mhi:mhi,
-    regra:'<span class="pc-dir '+regra[0]+'">'+regra[1]+'</span>',nodes:nodes,n:tN,loss:tL,rate:tN?100*(tN-tL)/tN:0,unid:mhi?'operações':'ciclos',niv:niv,bloq:bloq,aviso:aviso,
+    regra:'<span class="pc-dir '+regra[0]+'">'+regra[1]+'</span>',nodes:nodes,n:tN,loss:tL,li:LI,rate:tN?100*(tN-tL)/tN:0,unid:mhi?'operações':'ciclos',niv:niv,bloq:bloq,aviso:aviso,
     attr:'data-jest="'+f+'" data-jh="'+x.hour+'|'+x.k+'" data-tipo="'+tipo+'" data-par="'+pEsc(D.active)+'"'};
 }
 /* ---------- Laboratório e Confluência: os padrões 100% ---------- */
@@ -23769,7 +23848,7 @@ function sgDePad(p,px,conf){
   else L.forEach((x,i)=>{const rq=C.cs[i]||0,c=sgCorN(x.cor);
     const outroDia=!conf&&x.date&&px.date&&x.date!==px.date;
     nodes.push({k:'ref',rot:conf&&x.tf?x.tf:outroDia?lbDia(x.date):(L.length>1?'Ref '+(i+1):'Referência'),hora:x.hora,cor:c,
-      sub:c?sgCorTxt(c):rq?'precisa '+(rq===1?'verde':'vermelha'):'veja a cor'});});
+      sub:c?sgCorTxt(c):rq?'só '+(rq===1?'verde':'vermelha'):'veja a cor'});});
   const cur=p.f==='alt'?(p.v==='s'?'segue':'quebra'):p.f==='xmj'||p.f==='maj'?(p.v==='s'?'a favor':'contra'):(p.v==='s'?'mesma cor':'cor oposta');
   const fixa=(p.f==='fix'||gat)?(p.v==='C'?1:2):0;
   const dd=dir||fixa,sd=dd?(dd===1?'▲ CALL':'▼ PUT'):est==='doji'?'1ª cor decide':cur;
@@ -23782,7 +23861,7 @@ function sgDePad(p,px,conf){
   const aviso=est==='doji'?'◆ Doji na referência: a 1ª vela da entrada decide, os gales vão na cor oposta':
     (est==='aguarda'&&px.espera)?'Aguarde a vela das '+px.espera.hora+' fechar':(est==='falta'&&px.espera)?'Catalogue a vela das '+px.espera.hora:'';
   return {grp:conf?'conf':'lab',sel:(conf?'cf:':'lb:')+p.f,nome:F.nome,cor:F.cor,ico:conf?CF_ICO[p.f]:LB_ICO[p.f],tier:p.tier,
-    ent:p.ent,st:st,ec:ec,mhi:false,fixo:p.f==='fix'?(p.v==='C'?'verde':'vermelha'):null,regra:pcRegra(p,C),nodes:nodes,n:p.n,loss:p.loss||0,rate:p.n?100*(p.n-(p.loss||0))/p.n:0,unid:'entradas',niv:sgNivPad(p,esc),bloq:bloq,aviso:aviso,
+    ent:p.ent,st:st,ec:ec,mhi:false,fixo:p.f==='fix'?(p.v==='C'?'verde':'vermelha'):null,regra:pcRegra(p,C),nodes:nodes,n:p.n,loss:p.loss||0,li:p.loss?sgLossPad(p):null,rate:p.n?100*(p.n-(p.loss||0))/p.n:0,unid:'entradas',niv:sgNivPad(p,esc),bloq:bloq,aviso:aviso,
     attr:(conf?'data-sgcf':'data-sglab')+'="'+p.id+'"'};
 }
 /* todos os horários 100% de todas as estratégias */
@@ -23859,15 +23938,19 @@ function sgCard(it,lead){
       '<i class="sg-ey">entrar às</i><b class="sg-hora">'+it.ent+'</b>'+
       '<span class="sg-qdo '+st.cls+'">'+st.txt+'</span>'+
       (st.dia&&st.dia!==st.txt?'<span class="sg-dia">'+st.dia+'</span>':'')+
-      (it.loss?'<div class="sg-cic cl" style="--tx:'+opCorTaxa(it.rate,it.n)+'"><span class="sg-fl">'+it.unid+' <s>· '+it.loss+' Loss</s></span><b>'+it.n+'</b><em><strong>'+sgPctTxt(it.rate)+'</strong> · '+escNome()+'</em></div>'
+      (it.loss?'<div class="sg-cic cl" style="--tx:'+opCorTaxa(it.rate,it.n)+';--gb:'+corGale(escAtual())+'"><span class="sg-fl">acerto</span>'+
+          '<b>'+sgPctTxt(it.rate).replace('%','<small>%</small>')+'</b>'+
+          '<em><strong>'+(it.n-it.loss)+'</strong> de '+it.n+' '+it.unid+'</em>'+
+          '<span class="sg-cp"><u class="g">'+escNome()+'</u><u class="l">'+it.loss+' Loss</u></span></div>'
         :'<div class="sg-cic"><span class="sg-fl">'+it.unid+' sem Loss</span><b>'+it.n+'</b><em>100% · '+escNome()+'</em></div>')+
     '</div>'+
     '<div class="sg-corpo">'+
       sgTrilho(it.nodes)+
       (it.bloq?'<p class="sg-msg bq">'+it.bloq+'</p>':it.aviso?'<p class="sg-msg">'+it.aviso+'</p>':'')+
+      (it.loss?sgLossBox(it.li,it.unid,escAtual()):'')+
     '</div>'+
     '<div class="sg-num">'+
-      sgBarras(it.niv)+
+      sgBarras(it.niv,it.loss)+
     '</div>'+
     '<span class="sg-ver j2-det" role="button" aria-label="Ver resultados">'+SG_SETA+'<span>Ver <br>resultados</span></span>'+
   '</article>';
@@ -24027,7 +24110,23 @@ document.addEventListener('click',e=>{
       if(Math.abs(d)>3&&n++<12){if(usaG)sc.scrollTop+=d;else window.scrollBy(0,d);requestAnimationFrame(vai);}};vai();}}
 });
 let _rkPend=null;
+/* o fio entre as peças do caminho some quando a peça seguinte desce para a outra linha
+   (é medido quando o cartão chega perto da tela, e de novo se a tela mudar de tamanho) */
+let _sgFioIO=null,_sgFioT=0;
+function sgFiosCartao(c){
+  c.querySelectorAll('.sg-tr>.sg-fio').forEach(f=>{const a=f.previousElementSibling,b=f.nextElementSibling;
+    f.classList.toggle('qb',!!(a&&b&&Math.abs(b.offsetTop-a.offsetTop)>4));});
+}
+function sgFiosObservar(box){
+  if(!box)return;
+  if(!('IntersectionObserver' in window)){box.querySelectorAll('.sg-c').forEach(sgFiosCartao);return;}
+  if(!_sgFioIO)_sgFioIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sgFiosCartao(e.target);_sgFioIO.unobserve(e.target);}}),{rootMargin:'400px 0px'});
+  box.querySelectorAll('.sg-c:not([data-fo])').forEach(c=>{c.dataset.fo='1';_sgFioIO.observe(c);});
+}
+window.addEventListener('resize',()=>{clearTimeout(_sgFioT);_sgFioT=setTimeout(()=>{const box=$('#gateRank');if(!box)return;
+  box.querySelectorAll('.sg-c[data-fo]').forEach(c=>c.removeAttribute('data-fo'));if(_sgFioIO)_sgFioIO.disconnect();sgFiosObservar(box);},200);});
 function despejarRanking(box){
+  sgFiosObservar(box);
   const resto=_rkResto;_rkResto=[];
   const tok=box._tok=(box._tok|0)+1;
   if(!resto.length){_rkPend=null;return;}
@@ -24035,7 +24134,7 @@ function despejarRanking(box){
   const passo=()=>{
     const p=_rkPend;if(!p||p.box._tok!==tok)return;      /* a lista foi refeita nesse meio-tempo */
     const fim=$('#rkFim');if(!fim){_rkPend=null;return;}
-    fim.insertAdjacentHTML('beforebegin',p.resto.slice(p.i,p.i+40).join(''));p.i+=40;
+    fim.insertAdjacentHTML('beforebegin',p.resto.slice(p.i,p.i+40).join(''));p.i+=40;sgFiosObservar(p.box);
     if(p.i<p.resto.length)setTimeout(passo,0);else _rkPend=null;
   };
   requestAnimationFrame(()=>setTimeout(passo,0));
@@ -24043,7 +24142,7 @@ function despejarRanking(box){
 /* completa a lista na hora (usado ao abrir o detalhe de um cartão do fim e nos testes) */
 window.__despejarRanking=function(){
   const p=_rkPend;if(!p)return;_rkPend=null;
-  const fim=$('#rkFim');if(fim&&p.box._tok===p.tok)fim.insertAdjacentHTML('beforebegin',p.resto.slice(p.i).join(''));
+  const fim=$('#rkFim');if(fim&&p.box._tok===p.tok){fim.insertAdjacentHTML('beforebegin',p.resto.slice(p.i).join(''));sgFiosObservar(p.box);}
 };
 /* o resumo em texto ("Com a referência :00 você tem…") saiu da tela
    inicial a pedido: o espaço fica vazio e escondido */
