@@ -24925,7 +24925,9 @@ function gateCardPar(nome){
   /* a referência que entra na chave é a do próprio par: trocar a leitura do
      par em uso não obriga a refazer o retrato dos outros */
   const aP=D.assets[nome],refP=(aP&&aP.ref!=null)?aP.ref:(D.ref|0);
-  let fontes=null;if(!HZG){try{fontes=hzFontes();}catch(e){fontes=TOD_FONTES.slice();}}
+  /* as mesmas estratégias nos dois modos: em Geral sem exigir acerto, com o filtro só nos horários com o acerto mínimo.
+     Assim o filtro é sempre uma parte do Geral (mesma régua, menos horários). */
+  let fontes;try{fontes=hzFontes();}catch(e){fontes=TOD_FONTES.slice();}
   const ck=_dverAll+'|'+(_dverPar[nome]|0)+'|'+refP+'|'+escAtual()+'|'+todayISO()+'|'+qAgora()+'|'+hzK()+'|'+(fontes?fontes.join(','):'');
   const memo=_cardPar[nome];
   const info=(memo&&memo.k===ck)?memo.v:(_cardPar[nome]={k:ck,v:comPar(nome,()=>{
