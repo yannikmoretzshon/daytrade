@@ -57,7 +57,7 @@
   var s=null,u=null,veu=null;
   try{s=sessionStorage.getItem('fx.tf');veu=sessionStorage.getItem('fx.tf.veu');sessionStorage.removeItem('fx.tf.veu');}catch(e){}
   try{u=localStorage.getItem('fx.tf.ultimo');}catch(e){}
-  var OK={M5:1,M15:1,M30:1,H1:1};
+  var OK={M5:1,M15:1};   /* M30 e H1 saíram da plataforma (o catálogo deles fica guardado) */
   if(s&&!OK[s])s=null;
   var tf=OK[s||u]?(s||u):'M15';
   /* Abrir o aplicativo (ou recarregar a página) entra direto no último tempo
@@ -7750,7 +7750,7 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .gate-top>.gate-hero.gh-bar h1{font-size:27px!important;line-height:1.05!important;letter-spacing:-.035em!important}
 .gate-hero .sr-tit{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* o seletor de tempo gráfico: cada um na sua cor, o atual aceso */
-.gh-tfs{display:inline-grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:15px;pointer-events:auto;
+.gh-tfs{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:15px;pointer-events:auto;
   background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 16px 36px -24px #000}
 .gh-tfs button{--c:#22D3EE;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:76px;padding:9px 14px;border-radius:11px;
   border:1px solid transparent;background:transparent;color:#8E97A8;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.05em;line-height:1;
@@ -10888,10 +10888,6 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
             <span class="gtm-tx"><b>M5 FX</b><em>velas de 5 min · quadrante de 30 min</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
           <button type="button" role="menuitemradio" data-tfgo="M15" class="gtm-op m15"><span class="gtm-dot"></span>
             <span class="gtm-tx"><b>M15 FX</b><em>velas de 15 min · quadrante de 1 hora</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
-          <button type="button" role="menuitemradio" data-tfgo="M30" class="gtm-op m30"><span class="gtm-dot"></span>
-            <span class="gtm-tx"><b>M30 FX</b><em>velas de 30 min · quadrante de 2 horas</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
-          <button type="button" role="menuitemradio" data-tfgo="H1" class="gtm-op h1"><span class="gtm-dot"></span>
-            <span class="gtm-tx"><b>H1 FX</b><em>velas de 1 hora · quadrante de 4 horas</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
         </div>
       </div>
       <div class="gate-meta gbar" id="gateMeta" role="group" aria-label="Período e gale"></div>
@@ -10901,8 +10897,6 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
         <div class="gh-tfs" id="gateTfs" role="group" aria-label="Tempo gráfico">
           <button type="button" data-tfir="M5" class="t-m5" aria-label="M5, velas de 5 minutos"><i aria-hidden="true"></i>M5</button>
           <button type="button" data-tfir="M15" class="t-m15" aria-label="M15, velas de 15 minutos"><i aria-hidden="true"></i>M15</button>
-          <button type="button" data-tfir="M30" class="t-m30" aria-label="M30, velas de 30 minutos"><i aria-hidden="true"></i>M30</button>
-          <button type="button" data-tfir="H1" class="t-h1" aria-label="H1, velas de 1 hora"><i aria-hidden="true"></i>H1</button>
         </div>
         <p id="gateSub" hidden></p>
       </div>
@@ -10983,10 +10977,6 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
         <span class="gtm-tx"><b>M5 FX</b><em>velas de 5 min · quadrante de 30 min</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
       <button type="button" role="menuitemradio" data-sbtf="M15" class="gtm-op m15"><span class="gtm-dot"></span>
         <span class="gtm-tx"><b>M15 FX</b><em>velas de 15 min · quadrante de 1 hora</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
-      <button type="button" role="menuitemradio" data-sbtf="M30" class="gtm-op m30"><span class="gtm-dot"></span>
-        <span class="gtm-tx"><b>M30 FX</b><em>velas de 30 min · quadrante de 2 horas</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
-      <button type="button" role="menuitemradio" data-sbtf="H1" class="gtm-op h1"><span class="gtm-dot"></span>
-        <span class="gtm-tx"><b>H1 FX</b><em>velas de 1 hora · quadrante de 4 horas</em></span><i class="gtm-ok" aria-hidden="true"></i></button>
     </div>
   </div>
 
@@ -11039,7 +11029,7 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
       <i class="gic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5z"/></svg></i>
       <b id="hzChipV">100%</b></button>
     <div class="tfseg" id="tfSeg" role="group" aria-label="Tempo gráfico">
-      <button type="button" data-tfir="M5" aria-label="Velas de 5 minutos">M5</button><button type="button" data-tfir="M15" aria-label="Velas de 15 minutos">M15</button><button type="button" data-tfir="M30" aria-label="Velas de 30 minutos">M30</button><button type="button" data-tfir="H1" aria-label="Velas de 1 hora">H1</button></div>
+      <button type="button" data-tfir="M5" aria-label="Velas de 5 minutos">M5</button><button type="button" data-tfir="M15" aria-label="Velas de 15 minutos">M15</button></div>
     <div class="galeseg" id="galeSeg" role="group" aria-label="Até que gale a estratégia vai">
       <button type="button" data-gsel="0">Direto</button><button type="button" data-gsel="1">G1</button><button type="button" data-gsel="2">G2</button><button type="button" data-gsel="3">G3</button><button type="button" data-gsel="4">G4</button><button type="button" data-gsel="5">G5</button></div>
     <div class="top-right">
@@ -18011,7 +18001,7 @@ $('#parNovo').onclick=()=>abrirEditor(null);
 const nomePar=n=>String(n||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function paresOutrosTempos(){
   const o={};
-  ['M5','M15','M30','H1'].forEach(t=>{if(t===TF)return;
+  ['M5','M15'].forEach(t=>{if(t===TF)return;
     try{const raw=localStorage.getItem('ciclo'+TFCFG[t].key+'.v1');if(!raw)return;const st=storeDec(raw);
       Object.keys((st&&st.assets)||{}).forEach(k=>{const a=st.assets[k];if(!a||a.semente)return;(o[k]||(o[k]=[])).push(t);});}catch(e){}});
   return o;
@@ -22549,7 +22539,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const ov=document.g
    inventado: uma vela que não foi catalogada simplesmente não está no mapa.
    ═══════════════════════════════════════════════════════════════════ */
 const XTF=(function(){
-  const TFS=['M5','M15','M30','H1'];
+  const TFS=['M5','M15'];
   const COD={G:1,R:2,D:3};
   const qoff=t=>TFCFG[t].mv>=30?60:0;
   const diaN=d=>{const p=d.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])/864e5;};
