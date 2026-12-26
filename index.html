@@ -10757,55 +10757,13 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
   .lm-pv .lm-k i{grid-area:i}.lm-pv .lm-k em{grid-area:e}.lm-pv .lm-k b{grid-area:b;font-size:24px}
   .lm-c-px .lm-pt b{font-size:34px}.lm-c-px .lm-prox{gap:16px}.lm-c-px .lm-pt{padding-right:16px}}
 @media(min-width:781px){.mh-estr-in.mh-lb{max-width:820px;margin-left:auto;margin-right:auto}}
-/* todas as estratégias num bloco só: 5 por linha na tela larga; abaixo disso 4, 3 ou 2 por linha,
-   com a primeira ocupando a linha inteira quando o total não fecha as linhas */
-@media(min-width:1240px){#gateRank .sg-e1g.sg-all .sg-ch{flex-basis:calc((100% - 40px)/5)}}
-@media(min-width:1000px) and (max-width:1239.98px){#gateRank .sg-e1g.sg-all .sg-ch{flex-basis:calc((100% - 30px)/4)}}
-@media(min-width:760px) and (max-width:999.98px){#gateRank .sg-e1g.sg-all .sg-ch{flex-basis:calc((100% - 20px)/3)}}
-@media(max-width:1239.98px){#gateRank .sg-e1g.sg-all.impar .sg-ch:first-child{flex-basis:100%}}
+#gateRank .sg-e1l{align-self:center;margin:4px 0 -4px}
+@media(min-width:760px){
+  #gateRank .sg-e1g.sg-gfm .sg-ch,#gateRank .sg-e1g.lab.c4 .sg-ch{flex-basis:calc((100% - 30px)/4)}
+  #gateRank .sg-e1g.lab.c3 .sg-ch{flex-basis:calc((100% - 20px)/3)}
+}
+@media(max-width:759.98px){#gateRank .sg-e1g.lab.impar .sg-ch:first-child{flex-basis:100%}}
 @media(max-width:420px){#gateRank .sg-todas{gap:9px;padding:0 14px;width:100%}#gateRank .sg-todas b{font-size:14px;white-space:nowrap}}
-.vxhh-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;max-width:100%}
-.vxhh-lim{display:inline-flex;align-items:center;gap:2px;height:48px;padding:0 6px;border-radius:16px;background:linear-gradient(180deg,#111015,#060608);border:1px solid rgba(167,139,250,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.vxhh-lim button{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:10px;cursor:pointer;color:#C4AAFF;background:transparent;border:1px solid transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.vxhh-lim button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-@media(hover:hover){.vxhh-lim button:not(:disabled):hover{background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.4);color:#fff}}
-.vxhh-lim button:active:not(:disabled){transform:scale(.92)}
-.vxhh-lim button:disabled{opacity:.28;cursor:default}
-.vxhh-lim b{min-width:50px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.vxhh-lim b.pul{animation:sgPul .2s ease-out}
-.vxhh-vz{margin:6px auto;padding:18px;text-align:center;font-size:13px;font-weight:700;color:#aeb4bf}.vxhh-vz b{color:#fff}
-@media(max-width:759.98px){.vxhh-top{width:100%;gap:8px}.vxhh-top .vxhh-b.t{flex:1 1 auto;width:auto;padding:0 12px 0 8px;gap:8px}
-  .vxhh-lim{height:48px;padding:0 3px}.vxhh-lim button{width:30px}.vxhh-lim b{min-width:44px;font-size:14px}}
-.vxhh-top .vxhh-b.t b{white-space:nowrap}
-@media(max-width:420px){.vxhh-top .vxhh-b.t{padding:0 12px}.vxhh-top .vxhh-b.t u{display:none}.vxhh-top .vxhh-b.t b{font-size:13.5px}.vxhh-top .vxhh-b.t i{font-size:11.5px;padding:3px 7px}
-  .vxhh-lim{padding:0 2px}.vxhh-lim button{width:28px}.vxhh-lim b{min-width:42px;font-size:13.5px}}
-/* ===== Ranking: o selo da posição ===== */
-.rk{--c1:#2a2a31;--c2:#0b0b0e;--bd:rgba(255,255,255,.16);--tx:#c3c8d1;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:1px;
-  min-width:40px;height:40px;padding:0 9px;border-radius:13px;flex:0 0 auto;font-family:var(--mono);
-  background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -10px #000}
-.rk i{font-style:normal;font-size:11px;font-weight:900;color:var(--tx);opacity:.7;margin-right:1px}
-.rk b{font-size:16px;font-weight:900;line-height:1;color:var(--tx);letter-spacing:-.03em}
-.rk-top{--c1:#2a2416;--c2:#0c0a06;--bd:rgba(233,196,106,.45);--tx:#F6DFA0}
-.rk-ouro,.rk-prata,.rk-bronze{min-width:44px;height:44px;padding:0;border-radius:50%;flex-direction:column;gap:0;border-width:1.5px}
-.rk-ouro i,.rk-prata i,.rk-bronze i{opacity:1;margin:0;line-height:0}
-.rk-ouro i svg,.rk-prata i svg,.rk-bronze i svg{width:14px;height:12px;fill:currentColor;stroke:none}
-.rk-ouro b,.rk-prata b,.rk-bronze b{font-size:17px;margin-top:1px}
-.rk-ouro{--c1:#FFF1B8;--c2:#B8860B;--bd:#FFE7A0;--tx:#2a1c00;box-shadow:0 0 0 3px rgba(233,196,106,.18),0 0 22px rgba(233,196,106,.55),inset 0 1px 0 rgba(255,255,255,.7)}
-.rk-prata{--c1:#F4F6FA;--c2:#8E96A3;--bd:#E6EAF0;--tx:#1d2128;box-shadow:0 0 0 3px rgba(220,226,235,.14),0 0 18px rgba(220,226,235,.35),inset 0 1px 0 rgba(255,255,255,.7)}
-.rk-bronze{--c1:#F3C3A0;--c2:#9A5A2E;--bd:#F1B58C;--tx:#2a1408;box-shadow:0 0 0 3px rgba(222,148,98,.15),0 0 18px rgba(222,148,98,.4),inset 0 1px 0 rgba(255,255,255,.6)}
-.rk-ouro i,.rk-prata i,.rk-bronze i{color:var(--tx)}
-#gateRank .sg2 .sg-rk{position:absolute;top:16px;left:18px;margin:0}
-@media(max-width:760px){#gateRank .sg2 .sg-top{padding-left:62px;padding-right:62px}#gateRank .sg2 .sg-rk{top:14px;left:12px}
-  #gateRank .sg2 .sg-tier{position:absolute;top:16px;right:12px}}
-@media(max-width:420px){#gateRank .sg2 .sg-top{padding-left:56px;padding-right:56px}#gateRank .sg2 .sg-tier{font-size:9px;padding:3px 6px}}
-.vx-rkw{display:inline-flex;align-items:center;gap:10px}
-.vx-rk{margin-right:2px}
-.vx-rk.rk{min-width:36px;height:36px;border-radius:11px}.vx-rk.rk b{font-size:14.5px}
-.vx-rk.rk-ouro,.vx-rk.rk-prata,.vx-rk.rk-bronze{min-width:40px;height:40px;border-radius:50%}
-.vxhh-ctl{display:inline-flex;align-items:center;gap:8px}
-.vxhh-top-n b{display:inline-flex;align-items:baseline;gap:4px;min-width:66px;justify-content:center}
-.vxhh-top-n b small{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#C4AAFF;font-family:inherit}
-@media(max-width:759.98px){.vxhh-top{flex-wrap:wrap}.vxhh-top .vxhh-b.t{flex:1 1 100%}.vxhh-ctl{width:100%;justify-content:center}.vxhh-ctl .vxhh-lim{flex:1 1 0;justify-content:space-between}}
 /* ===== Telas de detalhe: título e dado (Ver resultados e Losses) ===== */
 .lx-ovl{background:radial-gradient(80% 38% at 50% 0%,color-mix(in srgb,var(--se,#E9C46A) 10%,transparent),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(233,196,106,.05),transparent 70%),#040405}
 .vr{position:relative;max-width:1180px;margin:0 auto;padding:44px 28px 52px;color:#e6e9ef;text-align:left}
@@ -11058,7 +11016,8 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
       <span class="ro-lock" title="Modo visualização: só o host adiciona e edita pares"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>visualização</span>
       <button class="btn sm addpar" id="btnPares" title="Adicionar par" aria-label="Adicionar par">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      
+      <button class="hzchip-m" id="hzChipM" type="button" title="O filtro de horários da plataforma: toque para alternar com Geral" aria-label="Filtro de horários">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5z"/></svg><b class="hzc-v">100%</b></button>
     </div>
     <button class="refchip" id="refChip" title="Trocar a vela de referência">
       <i class="gic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></i>
@@ -11066,7 +11025,9 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
     <button class="refchip escchip" id="escChip" title="Até que gale a estratégia vai">
       <i class="gic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></i>
       <span>Escopo</span><b id="escChipV">Até o Gale 5</b><i class="tc-lad" id="escLad" aria-hidden="true"></i></button>
-    
+    <button class="hzchip" id="hzChip" type="button" title="O filtro de horários da plataforma: toque para alternar com Geral">
+      <i class="gic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5z"/></svg></i>
+      <b id="hzChipV">100%</b></button>
     <div class="tfseg" id="tfSeg" role="group" aria-label="Tempo gráfico">
       <button type="button" data-tfir="M5" aria-label="Velas de 5 minutos">M5</button><button type="button" data-tfir="M15" aria-label="Velas de 15 minutos">M15</button></div>
     <div class="galeseg" id="galeSeg" role="group" aria-label="Até que gale a estratégia vai">
@@ -12949,8 +12910,7 @@ let FILTER={from:'',to:''};
    em cada dia, só conta o ciclo do horário que já estava com SGLIM% ou mais de
    acerto ATÉ AQUELE DIA (sem olhar o futuro). Em 100% é a régua de sempre das
    estratégias. "Geral" (HZG) mostra todos os ciclos, sem filtro. */
-var HZG=false;  /* como era antes do filtro: as estratégias trabalham com os horários 100%, o Histórico e os cartões dos pares mostram tudo */
-const HZ_HIST=false;   /* o filtro não recorta mais o Histórico nem os cartões dos pares */
+var HZG=(()=>{try{return localStorage.getItem('fx.hz.geral')==='1';}catch(e){return false;}})();
 function hzLim(){return HZG?0:(SGLIM>=50&&SGLIM<=100?SGLIM:100);}
 function hzK(){return HZG?'G':'L'+hzLim();}
 /* os textos: "100%", "90%+" ou nada (Geral) */
@@ -12969,7 +12929,7 @@ function records(){
   let out=allRecords().filter(r=>inFilter(r.date));
   /* com o filtro de horários: só os ciclos que a estratégia do fluxo (tradicional
      ou inverso, conforme a leitura) operaria naquele dia */
-  if(HZ_HIST&&!HZG){const ok=hzCiclosFluxo();out=out.filter(r=>ok.has(r.date+'|'+r.q+'|'+r.k));}
+  if(!HZG){const ok=hzCiclosFluxo();out=out.filter(r=>ok.has(r.date+'|'+r.q+'|'+r.k));}
   _cRec=out;_cRecK=chave;return _cRec;
 }
 /* os ciclos que o filtro deixa passar no fluxo em leitura: data|hora|vela */
@@ -15770,22 +15730,6 @@ let HVX=(()=>{try{return localStorage.getItem('fx.h.vx')==='hora'?'hora':'data';
 const HVX_ABERTOS=new Set();const HVX_PASSO=24;let histHMax=HVX_PASSO;let _hxVx=null;
 /* Por horário: a hora escolhida ('tod' = todas). Sem escolha guardada, abre na hora de agora. */
 let HVXH=(()=>{try{const v=localStorage.getItem('fx.h.vxh');return v==='tod'||/^\d\d$/.test(v||'')?v:null;}catch(e){return null;}})();
-/* Por horário: o acerto mínimo dos horários que aparecem (de 0% = todos a 100%, guardado) */
-const HX_LMIN=0;
-let HXLIM=(()=>{try{const v=parseInt(localStorage.getItem('fx.h.lim'),10);return v>=HX_LMIN&&v<=100?v:100;}catch(e){return 100;}})();
-const HX_MENOS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',HX_MAIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>';
-/* o Top: quantos dos melhores horários aparecem (0 = todos) */
-const HX_TOPS=[0,5,10,20,30,50,100];
-let HXTOP=(()=>{try{const v=parseInt(localStorage.getItem('fx.h.top'),10);return HX_TOPS.indexOf(v)>=0?v:0;}catch(e){return 0;}})();
-function hxTopCtl(){
-  return '<div class="vxhh-lim vxhh-top-n" role="group" aria-label="Ranking: quantos dos melhores">'+
-  '<button type="button" data-hxtop="-1" aria-label="Menos horários"'+(HXTOP===HX_TOPS[1]?' disabled':'')+'>'+HX_MENOS+'</button>'+
-  '<b><small>'+(HXTOP?'Top':'')+'</small>'+(HXTOP?HXTOP:'Todos')+'</b>'+
-  '<button type="button" data-hxtop="1" aria-label="Mais horários"'+(HXTOP===0?' disabled':'')+'>'+HX_MAIS+'</button></div>';}
-function hxLimCtl(){return '<div class="vxhh-lim" role="group" aria-label="Acerto mínimo dos horários">'+
-  '<button type="button" data-hxlim="-1" aria-label="Diminuir 1%"'+(HXLIM<=HX_LMIN?' disabled':'')+'>'+HX_MENOS+'</button>'+
-  '<b id="hxLimV" aria-live="polite">'+HXLIM+'%</b>'+
-  '<button type="button" data-hxlim="1" aria-label="Aumentar 1%"'+(HXLIM>=100?' disabled':'')+'>'+HX_MAIS+'</button></div>';}
 /* os botões das horas: a hora e o acerto dela */
 const VXHH_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 function vxHorasBarra(horas,porH,sel,o){
@@ -15794,11 +15738,11 @@ function vxHorasBarra(horas,porH,sel,o){
       (k==='tod'?'<u>'+VXHH_ICO+'</u>':'')+'<b>'+rot+'</b><i>'+(tt.n?f1(tt.rate).replace('.',','):'—')+'</i><s></s></button>';};
   const todos=[];horas.forEach(h=>porH.get(h).forEach(L=>todos.push(...L)));
   /* a linha de baixo: o que está na tela */
-  const nh=sel==='tod'?horas.reduce((a,h)=>a+porH.get(h).length,0):(porH.get(sel)||[]).length;
+  const nh=sel==='tod'?horas.reduce((a,h)=>a+porH.get(h).length,0):porH.get(sel).length;
   const faixa=sel==='tod'?'<b>'+horas.length+'</b> horas':'das <b>'+sel+':00</b> às <b>'+sel+':59</b>';
   return '<div class="vxhh" role="group" aria-label="Escolha a hora">'+
     '<span class="vxhh-rot"><i></i>Escolha a hora<i></i></span>'+
-    '<div class="vxhh-top">'+bt('tod','Todas as horas',todos)+'<div class="vxhh-ctl">'+hxLimCtl()+hxTopCtl()+'</div></div>'+
+    bt('tod','Todas as horas',todos)+
     '<div class="vxhh-g">'+horas.map(h=>{const L=[];porH.get(h).forEach(x=>L.push(...x));return bt(h,h+'h',L);}).join('')+'</div>'+
     '<p class="vxhh-sel">'+faixa+'<em></em><b>'+nh+'</b> '+(nh===1?'horário':'horários')+'</p>'+
   '</div>';
@@ -15808,30 +15752,22 @@ function hxListaDias(o){
   const esc=$('#histVx');if(esc){const h=vxEscolha(HVX,'data-hvx');if(esc._h!==h){esc.innerHTML=h;esc._h=h;}}
   if(HVX==='hora'){
     if(histSig!==_hxDSig){_hxDSig=histSig;histDMax=HX_DPASSO;}
-    const gT0=new Map();o.list.forEach(x=>{const h=o.horaDe(x);let a=gT0.get(h);if(!a){a=[];gT0.set(h,a);}a.push(x);});
-    /* só os horários com o acerto mínimo escolhido (100% = os que nunca perderam) */
-    const gT1=new Map();gT0.forEach((L,h)=>{const t=o.tally(L);if(t.n&&t.rate>=HXLIM-1e-9)gT1.set(h,L);});
-    /* o ranking de todos os horários que passaram no filtro; com um Top escolhido, só os melhores ficam */
-    const rkH=[...gT1.keys()],escR=Math.max(0,RESK.length-2);
-    const rkP=rkPosicoes(rkH.map(h=>{const niv=new Array(escR+1).fill(0);let n=0,l=0;
-      gT1.get(h).forEach(x=>{const r=o.resDe(x),j=RESK.indexOf(r);if(j<0)return;n++;if(r==='loss')l++;else niv[j]++;});return {n:n,w:n-l,niv:niv,t:h};}),escR);
-    const RANK=new Map();rkH.forEach((h,i)=>RANK.set(h,rkP[i]));
-    const gT=new Map();rkH.forEach(h=>{if(!HXTOP||RANK.get(h)<=HXTOP)gT.set(h,gT1.get(h));});
+    const gT=new Map();o.list.forEach(x=>{const h=o.horaDe(x);let a=gT.get(h);if(!a){a=[];gT.set(h,a);}a.push(x);});
     /* as horas que existem e os horários de cada uma (22h = 22:00, 22:15, 22:30, 22:45) */
     const porH=new Map();[...gT.keys()].sort().forEach(h=>{const H=h.slice(0,2);let a=porH.get(H);if(!a){a=[];porH.set(H,a);}a.push(gT.get(h));});
     const horas=[...porH.keys()].sort();
     let sel=HVXH||p2(new Date().getHours());
     if(sel!=='tod'&&!porH.has(sel))sel=horas.find(H=>H>sel)||horas[0]||'tod';
     const g=new Map();[...gT.keys()].forEach(h=>{if(sel==='tod'||h.slice(0,2)===sel)g.set(h,gT.get(h));});
-    const lst=[].concat(...g.values());
+    const lst=sel==='tod'?o.list:[].concat(...g.values());
     const nd=new Set(lst.map(o.dataDe)).size;
-    const barra=gT0.size?vxHorasBarra(horas,porH,sel,o):'';
-    _hxVx={grupos:g,rank:RANK,porRank:!!HXTOP,tally:o.tally,un:o.un,resDe:o.resDe,dataDe:o.dataDe,meio:o.velasDe,abertos:HVX_ABERTOS,max:histHMax,cor:t=>corTaxa(t.rate),fx:o.fx,
+    const barra=horas.length>1?vxHorasBarra(horas,porH,sel,o):'';
+    _hxVx={grupos:g,tally:o.tally,un:o.un,resDe:o.resDe,dataDe:o.dataDe,meio:o.velasDe,abertos:HVX_ABERTOS,max:histHMax,cor:t=>corTaxa(t.rate),fx:o.fx,
       sub:o.refDe?(h=>'ref '+o.refDe(h)+' · '):null};
     const r=vxCartoes(_hxVx);
     hxBuscaInfo(nd,lst.length,o.un,r.total);
     setHTML($('#tblHist'),barra+
-      '<div class="hx-lista hxd-lista vx-lista">'+(r.total?r.html:gT0.size?'<p class="vxhh-vz">Nenhum horário com <b>'+HXLIM+'%</b> ou mais. Toque no <b>−</b> para ver mais horários.</p>':o.vazio)+'</div>'+
+      '<div class="hx-lista hxd-lista vx-lista">'+(r.total?r.html:o.vazio)+'</div>'+
       (r.total>r.mostra?'<div class="histmais"><button class="btn sm" id="histMais">Mostrar mais '+Math.min(HVX_PASSO,r.total-r.mostra)+' horários</button>'+
         '<span class="hint">'+r.mostra+' de '+r.total+' horários</span></div>':'')+
       '<div class="hlegenda hx-leg">'+o.legenda+'</div>');
@@ -15915,16 +15851,14 @@ function vxVelas(cs,alvo,rot){
 /* os cartões dos horários. o = {grupos: Map(hora -> itens), tally, un, resDe, dataDe, meio, abertos, max, cor, sub} */
 function vxCartoes(o){
   const horas=[...o.grupos.keys()].sort();
-  if(o.rank&&o.porRank)horas.sort((a,b)=>(o.rank.get(a)||1e9)-(o.rank.get(b)||1e9));   /* com um Top: do 1º para baixo */
   let max=o.max;o.abertos.forEach(h=>{const i=horas.indexOf(h);if(i>=max)max=i+1;});   /* um horário aberto sempre aparece */
   const mostra=horas.slice(0,max);
   const html=mostra.map(h=>{
     const L=o.grupos.get(h),tt=o.tally(L),ab=o.abertos.has(h);
     const nd=new Set(L.map(o.dataDe)).size;
     return '<section class="hxd vxh'+(ab?' on':'')+'" data-vx="'+h+'">'+
-      '<button type="button" class="hxd-h'+(o.rank&&o.rank.get(h)?' crk':'')+'" data-vxhora="'+h+'" aria-expanded="'+ab+'">'+
-        (o.rank&&o.rank.get(h)?'<span class="vx-rkw">'+rkSelo(o.rank.get(h),'vx-rk'):'')+
-        '<span class="vxh-b"><b>'+h+'</b><i>entrada</i></span>'+(o.rank&&o.rank.get(h)?'</span>':'')+
+      '<button type="button" class="hxd-h" data-vxhora="'+h+'" aria-expanded="'+ab+'">'+
+        '<span class="vxh-b"><b>'+h+'</b><i>entrada</i></span>'+
         '<span class="hxd-t"><b>Às '+h+'</b><small>'+(o.sub?o.sub(h,L):'')+nd+' dia'+(nd===1?'':'s')+'</small></span>'+
         hxdPlacar(tt,L.length,o.un)+
         '<span class="hxd-a" style="--a:'+(tt.n?o.cor(tt):'var(--faint)')+'"><b>'+(tt.n?f1(tt.rate).replace('.',','):'—')+'</b><i>acerto</i></span>'+
@@ -15948,26 +15882,7 @@ function vxEscolha(v,attr){
     '<button type="button" role="tab" class="'+(v===k?'on':'')+'" '+attr+'="'+k+'" aria-selected="'+(v===k)+'"><u>'+ic[k]+'</u><span>'+t+'</span></button>').join('')+'</div>';
 }
 /* abrir e fechar um dia */
-let _hxLimT=0,_hxLimR=0;
-function hxLimPasso(d){const v=Math.max(HX_LMIN,Math.min(100,HXLIM+d));if(v===HXLIM)return false;HXLIM=v;try{localStorage.setItem('fx.h.lim',String(v));}catch(e){}
-  const b=document.getElementById('hxLimV');if(b){b.textContent=v+'%';b.classList.remove('pul');void b.offsetWidth;b.classList.add('pul');}
-  document.querySelectorAll('[data-hxlim]').forEach(x=>{x.disabled=+x.dataset.hxlim<0?v<=HX_LMIN:v>=100;});vibrar(5);return true;}
-function hxLimFim(){clearInterval(_hxLimT);clearTimeout(_hxLimT);_hxLimT=0;clearTimeout(_hxLimR);_hxLimR=setTimeout(()=>{histHMax=HVX_PASSO;renderHist();},160);}
-$('#tblHist').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hxlim]');if(!b||b.disabled)return;e.preventDefault();
-  const d=+b.dataset.hxlim;clearTimeout(_hxLimR);hxLimPasso(d);
-  _hxLimT=setTimeout(()=>{_hxLimT=setInterval(()=>{if(!hxLimPasso(d))clearInterval(_hxLimT);},70);},380);
-  const solta=()=>{hxLimFim();removeEventListener('pointerup',solta);removeEventListener('pointercancel',solta);};
-  addEventListener('pointerup',solta);addEventListener('pointercancel',solta);});
-$('#tblHist').addEventListener('keydown',e=>{const b=e.target.closest('[data-hxlim]');if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();if(hxLimPasso(+b.dataset.hxlim))hxLimFim();});
 $('#tblHist').addEventListener('click',e=>{
-  if(e.target.closest('[data-hxlim]'))return;
-  const tp=e.target.closest('[data-hxtop]');
-  if(tp){if(tp.disabled)return;const i=HX_TOPS.indexOf(HXTOP),d=+tp.dataset.hxtop;
-    /* a ordem do −: Todos → 100 → 50 → … → 5; o + volta até Todos */
-    const seq=[0].concat(HX_TOPS.slice(1).reverse());   /* [0,100,50,30,20,10,5] */
-    const j=seq.indexOf(HXTOP),nj=Math.max(0,Math.min(seq.length-1,j+(d<0?1:-1)));
-    if(nj===j)return;HXTOP=seq[nj];try{localStorage.setItem('fx.h.top',String(HXTOP));}catch(z){}
-    histHMax=HVX_PASSO;vibrar(5);renderHist();return;}
   const hh=e.target.closest('[data-vxhh]');
   if(hh){const k=hh.dataset.vxhh;if(hh.classList.contains('on'))return;HVXH=k;try{localStorage.setItem('fx.h.vxh',k);}catch(z){}
     histHMax=HVX_PASSO;vibrar(6);renderHist();return;}
@@ -21602,7 +21517,7 @@ const MHIUI=(function(){
     const r=MHI.filtradas(D.active,s,{de:'',ate:'',esc:escAtual()});
     let it=r.itens||[];
     /* com o filtro de horários: só as operações que o MHI faria naquele dia */
-    if(HZ_HIST&&!HZG&&(s===0||s===1)){const v=mhiOpDados(s),ok=new Set(v.ops.map(o=>o.date+'|'+LAB.rotS(o.hour*NV+o.k)));
+    if(!HZG&&(s===0||s===1)){const v=mhiOpDados(s),ok=new Set(v.ops.map(o=>o.date+'|'+LAB.rotS(o.hour*NV+o.k)));
       it=it.filter(x=>ok.has(x.d+'|'+x.hh));}
     const d={O:r.O,itens:it};
     _mem['o'+i]={k:k,d:d};return d;
@@ -24308,7 +24223,7 @@ try{const c=localStorage.getItem('fx.sg.cor');if(['todas','ambas','verde','verme
 const SG_EST=['flt','fli','mhit','mhii'];
 /* o acerto mínimo dos horários (o − e o +): 100 = sem nenhum Loss, 99 = 99% para cima… */
 const SG_LMIN=50;
-var SGLIM=100;  /* a tela inicial mostra só os horários 100% */
+var SGLIM=(()=>{try{const v=parseInt(localStorage.getItem('fx.sg.lim'),10);return v>=SG_LMIN&&v<=100?v:100;}catch(e){return 100;}})();
 const sgLimTxt=()=>SGLIM>=100?'100%':SGLIM+'%+';
 /* o acerto exato, sem nunca arredondar para cima (99,96 fica 99,9) */
 const sgPctTxt=r=>{const v=Math.floor(r*10+1e-7)/10;return (v%1?v.toFixed(1).replace('.',','):String(v))+'%';};
@@ -24465,30 +24380,6 @@ const sgCorTxt=c=>c==='G'?'verde':c==='R'?'vermelha':c==='D'?'doji':'';
 const sgCorN=c=>c===1?'G':c===2?'R':c===3?'D':null;
 function sgDia(d){const h=todayISO();return !d?'':d===h?'hoje':d===addDays(h,1)?'amanhã':lbDia(d);}
 const sgEmT=m=>m<60?'em '+m+' min':m<1440?'em '+Math.floor(m/60)+'h'+(m%60?' '+p2(m%60):''):'em '+Math.floor(m/1440)+'d '+Math.floor((m%1440)/60)+'h';
-/* ═══ RANKING DOS HORÁRIOS ═══
-   A ordem: 1) a menor chance de ser sorte (quantas vitórias, em quantas entradas, se cada vela fosse cara ou coroa
-   até o gale escolhido); 2) menos vezes ganhando só no último gale; 3) mais vitórias diretas; 4) ganhando em gales
-   mais rasos (média); 5) mais entradas; 6) o horário mais cedo. */
-function rkLogSorte(n,w,esc){
-  if(!n)return 0;const q=1/Math.pow(2,esc+1),lp=Math.log(1-q),lq=Math.log(q);
-  if(w>=n)return n*lp;
-  let lc=0;for(let k=1;k<=w;k++)lc+=Math.log((n-k+1)/k);      /* ln C(n,w) */
-  const t=[];let c=lc;for(let k=w;k<=n;k++){t.push(c+k*lp+(n-k)*lq);c+=Math.log((n-k)/(k+1));}
-  const m=Math.max(...t);return m+Math.log(t.reduce((a,x)=>a+Math.exp(x-m),0));
-}
-/* itens: [{n, w, niv:[vitórias no direto, G1, …, G(esc)]}] → a posição de cada um (1 = melhor) */
-function rkPosicoes(itens,esc){
-  const k=itens.map((x,i)=>{const n=x.n||0,w=x.w==null?n:x.w,niv=x.niv||[];let pf=0;niv.forEach((v,j)=>{pf+=j*(v||0);});
-    return {i:i,ls:rkLogSorte(n,w,esc),ult:n?(niv[esc]||0)/n:1,dir:n?(niv[0]||0)/n:0,pf:w?pf/w:esc,n:n,t:x.t||''};});
-  k.sort((a,b)=>(a.ls-b.ls)||(a.ult-b.ult)||(b.dir-a.dir)||(a.pf-b.pf)||(b.n-a.n)||(a.t<b.t?-1:a.t>b.t?1:0)||(a.i-b.i));
-  const pos=new Array(itens.length);k.forEach((x,j)=>{pos[x.i]=j+1;});return pos;
-}
-const RK_COROA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z"/></svg>';
-function rkSelo(r,cls){
-  const m=r===1?'ouro':r===2?'prata':r===3?'bronze':r<=10?'top':'';
-  return '<span class="rk'+(m?' rk-'+m:'')+(cls?' '+cls:'')+'" title="'+r+'º no ranking" aria-label="'+r+'º no ranking">'+
-    (r<=3?'<i>'+RK_COROA+'</i>':'<i>#</i>')+'<b>'+r+'</b></span>';
-}
 /* ---------- Fluxo e MHI: os horários das telas de estratégia, no formato do bilhete ---------- */
 function sgDeEst(x,ag){
   const f=x.src,mhi=gEhMhi(f),pr=x.prox,tipo=x.cor?x.cor.tipo:'ambas',esc=escAtual();
@@ -24642,7 +24533,6 @@ function sgCard(it,lead){
   return '<article class="sg-c sg2'+(lead?' lead':'')+(st.cls==='ag'?' ag':'')+(it.bloq?' bloq':'')+'" style="--se:'+it.cor+'" '+it.attr+' data-ec="'+it.ec+'" data-t="'+Math.round(st.key)+'" role="button" tabindex="0" '+
       'aria-label="'+pEsc(it.nome)+': entrar às '+it.ent+'">'+
     '<header class="sg-top">'+
-      (it.rank?rkSelo(it.rank,'sg-rk'):'')+
       '<div class="sg-id"><span class="sg-nome">'+it.ico+'<b>'+it.nome+'</b></span></div>'+
       (it.tier?'<span class="lb-tier sg-tier t-'+it.tier+'">'+LB_TIER[it.tier]+'</span>':'')+
       '<div class="sg-rg">'+it.regra+
@@ -24751,7 +24641,6 @@ function renderRanking(){
   todos.forEach(it=>{if(!naSel(it))return;nCor.todas++;nCor[it.ec]++;});
   const lista=todos.filter(it=>naSel(it)&&naCor(it));
   lista.sort((a,b)=>(!!a.bloq-!!b.bloq)||(a.st.key-b.st.key)||(a.ent<b.ent?-1:a.ent>b.ent?1:0)||(a.nome<b.nome?-1:1));
-  {const pos=rkPosicoes(lista.map(it=>({n:it.n,w:it.n-(it.loss||0),niv:it.niv,t:it.ent+'|'+it.nome})),escAtual());lista.forEach((it,i)=>{it.rank=pos[i];});}
   const ok=lista.filter(x=>!x.bloq);
   {const rs=$('#gateDrawerRs');if(rs)rs.innerHTML='<span><b>'+lista.length+'</b> horários '+sgLimTxt()+'</span><span>'+pEsc(A().name)+'</span><span>'+escNome()+'</span>';}
   /* ---------- o painel de comando ---------- */
@@ -24767,16 +24656,17 @@ function renderRanking(){
     '<span class="sg-cb-d">'+dots+'</span><b>'+rot+'</b><em><strong>'+nCor[t]+'</strong> horário'+(nCor[t]===1?'':'s')+'</em></button>';
   const cab='<section class="sg-cab">'+
     '<div class="sg-tt"><span class="sg-ey"><i></i>Sinais de hoje<i></i></span>'+
-      '<h3>Horários <b>100%</b></h3>'+
+      sgLimCtl()+sgHzCtl()+
       '<p class="sg-sub"><span class="sg-pill par"><i style="background:'+corParCss(D.active)+'"></i>'+pEsc(A().name)+'</span><span class="sg-pill tf">'+TF+'</span><span class="sg-pill gl" style="--gb:'+corGale(esc)+'">'+escNome()+'</span></p></div>'+
     '<div class="sg-est1">'+
       '<div class="sg-e1h"><span class="sg-rot"><i></i>Escolha a estratégia<i></i></span><h4>Estratégias</h4>'+
         '<p class="sg-dica">'+(SGSET?'<b>'+SGSET.size+'</b> marcada'+(SGSET.size>1?'s':'')+' · toque para marcar ou desmarcar':'Toque para marcar uma ou várias')+'</p></div>'+
       '<button type="button" class="sg-todas'+(!SGSET?' on':'')+'" data-sg="tod" aria-pressed="'+(!SGSET)+'">'+
         '<span class="sg-ch-i">'+estIco('tod')+'</span><b>Todas as estratégias</b><i>'+num('tod')+'</i></button>'+
-      (()=>{const LF=LAB.FAM.filter(F=>F.grupo==='lab'),nT=SG_EST.length+LF.length;
-        return '<div class="sg-e1g sg-all'+(nT%2?' impar':'')+'">'+SG_EST.map(f=>chip(f,GEST_NOME[f],GEST_COR[f],estIco(f))).join('')+
-          LF.map(F=>chip('lb:'+F.id,F.nome,F.cor,LB_ICO[F.id])).join('')+'</div>';})()+
+      '<div class="sg-e1g sg-gfm">'+SG_EST.map(f=>chip(f,GEST_NOME[f],GEST_COR[f],estIco(f))).join('')+'</div>'+
+      (()=>{const LF=LAB.FAM.filter(F=>F.grupo==='lab'),nL=LF.length;
+        return '<span class="sg-rot sg-e1l"><i></i>Laboratório<i></i></span>'+
+          '<div class="sg-e1g lab '+(nL%3===0?'c3':'c4')+(nL%2?' impar':'')+'">'+LF.map(F=>chip('lb:'+F.id,F.nome,F.cor,LB_ICO[F.id])).join('')+'</div>';})()+
       '</div>'+
     '<div class="sg-duo">'+
       '<div class="sg-sec"><span class="sg-rot"><i></i>Gale<i></i></span><div class="sg-gale" role="group" aria-label="Até que gale">'+galeBts+'</div></div>'+
@@ -25027,7 +24917,7 @@ function gateCardPar(nome){
   const aP=D.assets[nome],refP=(aP&&aP.ref!=null)?aP.ref:(D.ref|0);
   /* as mesmas estratégias nos dois modos: em Geral sem exigir acerto, com o filtro só nos horários com o acerto mínimo.
      Assim o filtro é sempre uma parte do Geral (mesma régua, menos horários). */
-  let fontes=null;if(HZ_HIST&&!HZG){try{fontes=hzFontes();}catch(e){fontes=TOD_FONTES.slice();}}
+  let fontes;try{fontes=hzFontes();}catch(e){fontes=TOD_FONTES.slice();}
   const ck=_dverAll+'|'+(_dverPar[nome]|0)+'|'+refP+'|'+escAtual()+'|'+todayISO()+'|'+qAgora()+'|'+hzK()+'|'+(fontes?fontes.join(','):'');
   const memo=_cardPar[nome];
   const info=(memo&&memo.k===ck)?memo.v:(_cardPar[nome]={k:ck,v:comPar(nome,()=>{
@@ -25067,7 +24957,7 @@ function gateCardPar(nome){
       '<span class="gp-q"><span class="gp-qa">'+anel+'<b style="color:'+(q!=null?qColor(q):'var(--faint)')+'">'+(q!=null?q:'—')+'</b></span>'+
         '<span class="gp-qt"><i>qualidade geral</i><em'+(q!=null?' style="color:'+qColor(q)+'"':'')+'>'+(q!=null?qLabel(q):'sem leitura')+'</em></span></span>'+
     '</span>'+
-    '<span class="gp-tit">'+(HZ_HIST&&!HZG?'Horários '+sgLimTxt():'No total')+'</span>'+
+    '<span class="gp-tit">'+(HZG?'No total':'Horários '+sgLimTxt())+'</span>'+
     '<span class="gp3-k">'+
       bloco('dias',String(info.diasCat||0),info.diasCat?'desde '+fmtShort(info.desde):'nenhum ainda','','dd')+
       bloco('ciclos',String(t.n),t.n?t.win+' com win':'nenhum ciclo','','cc')+
