@@ -6964,7 +6964,7 @@ html[data-tf="m5"] .gtm-bt{--gk:#B497FF}
 @media(max-width:780px){
   .h-estr{width:100%}
   .h-estr .mh-estr-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-  .h-estr .mh-estr-in [data-hestr="tod"],.h-estr .mh-lb.impar [data-hestr="lb-fix"]{grid-column:1/-1}
+  .h-estr .mh-estr-in [data-hestr="tod"],.h-estr .mh-lb [data-hestr="lb-fix"]{grid-column:1/-1}
   .h-estr button{padding:9px 6px;font-size:11.5px}
   #histPn.hx-mhi .histbar{grid-template-columns:1fr}
 }
@@ -7699,7 +7699,7 @@ svg .cf{fill:currentColor;fill-opacity:.55}
 .op1-src.s-flt{--sc:#2EE6A8}.op1-src.s-fli{--sc:#22D3EE}.op1-src.s-mhit{--sc:#C4AAFF}.op1-src.s-mhii{--sc:#FFB547}
 .op1-src.s-lb-fix{--sc:#F0ABFC}.op1-src.s-lb-sal{--sc:#7DD3FC}.op1-src.s-lb-sl3{--sc:#2DD4BF}.op1-src.s-lb-esp{--sc:#FDE047}.op1-src.s-lb-eco{--sc:#A5B4FC}.op1-src.s-lb-sem{--sc:#F472B6}.op1-src.s-lb-abd{--sc:#E5E7EB}.op1-src.s-lb-ant{--sc:#FCA5A5}.op1-src.s-lb-hor{--sc:#FCD34D}
 .vxr .op1-src{margin:0 6px 0 0}
-@media(max-width:780px){.mhp .h-estr .mh-estr-in [data-mhgo="tod"]{grid-column:1/-1}.mhp .h-estr .mh-lb.impar [data-mhgo="lb-fix"]{grid-column:1/-1}}
+@media(max-width:780px){.mhp .h-estr .mh-estr-in [data-mhgo="tod"]{grid-column:1/-1}.mhp .h-estr .mh-lb [data-mhgo="lb-fix"]{grid-column:1/-1}}
 .mh-estr2{flex-direction:column;align-items:center;gap:6px}
 @media(max-width:780px){.op1-h:has(.op1-src) .op1-tp{display:none}.op1-h .op1-src{margin-left:2px}}
 
@@ -10779,8 +10779,6 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 .vxhh-top .vxhh-b.t b{white-space:nowrap}
 @media(max-width:420px){.vxhh-top .vxhh-b.t{padding:0 12px}.vxhh-top .vxhh-b.t u{display:none}.vxhh-top .vxhh-b.t b{font-size:13.5px}.vxhh-top .vxhh-b.t i{font-size:11.5px;padding:3px 7px}
   .vxhh-lim{padding:0 2px}.vxhh-lim button{width:28px}.vxhh-lim b{min-width:42px;font-size:13.5px}}
-@media(min-width:1000px){#gateRank .sg-e1g.sg-all.q4 .sg-ch{flex-basis:calc((100% - 30px)/4)}}
-@media(min-width:760px) and (max-width:999.98px){#gateRank .sg-e1g.sg-all.q4 .sg-ch{flex-basis:calc((100% - 10px)/2)}}
 /* ===== Ranking: o selo da posição ===== */
 .rk{--c1:#2a2a31;--c2:#0b0b0e;--bd:rgba(255,255,255,.16);--tx:#c3c8d1;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:1px;
   min-width:40px;height:40px;padding:0 9px;border-radius:13px;flex:0 0 auto;font-family:var(--mono);
@@ -12951,8 +12949,6 @@ let FILTER={from:'',to:''};
    em cada dia, só conta o ciclo do horário que já estava com SGLIM% ou mais de
    acerto ATÉ AQUELE DIA (sem olhar o futuro). Em 100% é a régua de sempre das
    estratégias. "Geral" (HZG) mostra todos os ciclos, sem filtro. */
-/* estratégias tiradas da plataforma (a pedido): MHI Tradicional, MHI Inversa, Eco de ontem, Eco da semana e Vela anterior */
-const EST_FORA=new Set(['mhit','mhii','lb-eco','lb-sem','lb-ant']);
 var HZG=false;  /* como era antes do filtro: as estratégias trabalham com os horários 100%, o Histórico e os cartões dos pares mostram tudo */
 const HZ_HIST=false;   /* o filtro não recorta mais o Histórico nem os cartões dos pares */
 function hzLim(){return HZG?0:(SGLIM>=50&&SGLIM<=100?SGLIM:100);}
@@ -13610,7 +13606,6 @@ function go(v){
   if(v==='mhi100t')v='mhit';else if(v==='mhi100i')v='mhii';   /* as páginas 100% agora são a central de cada MHI */
   if(v==='conf'||v==='lab')v='tod';    /* Confluência e Laboratório saíram do menu (as do Laboratório são abas de "Todas"): quem estava neles volta em "Todas as estratégias" */
   if(v==='lb-hor'&&TF==='H1')v='tod';
-  if(EST_FORA.has(v))v='tod';    /* estratégia tirada da plataforma */
   if(!document.querySelector('#p-'+v))v='dash';
   if(v==='loss'||v==='sinais'||v==='velas')v='flt';   /* áreas retiradas do site */
   if(VIEW===v){window.scrollTo({top:0,behavior:'instant'});return;}
@@ -14163,7 +14158,7 @@ setInterval(()=>{
    todos os horários 100% do dia, das quatro, em ordem, por período.
    Os números saem do mesmo motor da tela inicial (gateItensEst). */
 let DBF='tod',_dbChave='';
-const DB_EST=['flt','fli','mhit','mhii'].filter(f=>!EST_FORA.has(f));
+const DB_EST=['flt','fli','mhit','mhii'];
 function dbEnt(x){return gEhMhi(x.src)?rotVq(x.hour,x.k):rotPasso(x.hour,x.k+1);}
 function dbQuando(x,ag){
   if(!x.prox)return {k:1e12,txt:'fora do cronograma',cls:'ps'};
@@ -15435,8 +15430,8 @@ function hxCor(k){return CORES[k]||(k==='open'?'#8E9AAD':k==='anulada'?'#B9A3F0'
    contrária), MHI Tradicional e MHI Inversa (operações do quadrante de 3
    velas). A escolha fica logo abaixo do título; período, filtros e resumo
    valem para as quatro. */
-const HLB=['lb-fix','lb-sal','lb-sl3','lb-esp','lb-eco','lb-sem','lb-abd','lb-ant','lb-hor'].filter(v=>!(v==='lb-hor'&&TF==='H1')&&!EST_FORA.has(v));
-let HSTR=(()=>{try{const v=localStorage.getItem('fx.h.estr');return ['tod','ft','fi'].concat(HLB).indexOf(v)>=0?v:'ft';}catch(e){return 'ft';}})();
+const HLB=['lb-fix','lb-sal','lb-sl3','lb-esp','lb-eco','lb-sem','lb-abd','lb-ant','lb-hor'].filter(v=>!(v==='lb-hor'&&TF==='H1'));
+let HSTR=(()=>{try{const v=localStorage.getItem('fx.h.estr');return ['tod','ft','fi','mt','mi'].concat(HLB).indexOf(v)>=0?v:'ft';}catch(e){return 'ft';}})();
 const HSTRS=[['ft','Fluxo tradicional','<svg viewBox="0 0 24 24"><path d="M5 3.5V7M5 17v3.5"/><rect class="cf" x="2.5" y="7" width="5" height="10" rx="1.3"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect class="cf" x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>'],
   ['fi','Fluxo inverso','<svg viewBox="0 0 24 24"><path d="M5 3.5V7M5 17v3.5"/><rect class="cf" x="2.5" y="7" width="5" height="10" rx="1.3"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>'],
   ['mt','MHI Tradicional','<svg viewBox="0 0 24 24"><path d="M2.6 9.5v6M5.4 6v12M8.2 10.5v5" stroke-width="2.1"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect class="cf" x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>'],
@@ -15447,8 +15442,8 @@ function hEstrBarra(){
   if(el.parentElement!==ph){const g=ph.querySelector(':scope>.pg-gale');if(g)ph.insertBefore(el,g);else ph.appendChild(el);}
   el.classList.add('mh-estr2');el.setAttribute('role','tablist');el.setAttribute('aria-label','Estratégia');
   const bt=(v,t,ic)=>'<button type="button" role="tab" data-hestr="'+v+'" class="'+(v===HSTR?'on':'')+'" aria-selected="'+(v===HSTR)+'">'+ic+'<span>'+t+'</span></button>';
-  const h='<div class="mh-estr-in">'+bt('tod','Todas',(window.ESTR_ICO||{}).tod||'')+HSTRS.filter(([v])=>v!=='mt'&&v!=='mi').map(([v,t,ic])=>bt(v,t,ic)).join('')+'</div>'+
-    '<div class="mh-estr-in mh-lb'+(HLB.length%2?' impar':'')+'">'+HLB.map(v=>bt(v,OP_ESTR[v][0],LB_ICO[v.slice(3)]||'')).join('')+'</div>';
+  const h='<div class="mh-estr-in">'+bt('tod','Todas',(window.ESTR_ICO||{}).tod||'')+HSTRS.map(([v,t,ic])=>bt(v,t,ic)).join('')+'</div>'+
+    '<div class="mh-estr-in mh-lb">'+HLB.map(v=>bt(v,OP_ESTR[v][0],LB_ICO[v.slice(3)]||'')).join('')+'</div>';
   if(el._h!==h){el.innerHTML=h;el._h=h;}
   /* só o Fluxo apaga ciclos daqui; nas outras abas a barra de apagar some */
   $('#histPn').classList.toggle('hx-mhi',HSTR!=='ft'&&HSTR!=='fi');
@@ -15688,7 +15683,7 @@ function renderHistTodas(){
     const rs=comFluxo(fx,()=>records().slice());
     rs.forEach(r=>itens.push({src:src,fx:fx,d:r.date,hh:horaCiclo(r.hour),res:hxChave(r),r:r}));});
   /* MHI Tradicional e Inversa: as operações do quadrante */
-  [['mhit',0],['mhii',1]].filter(([src])=>!EST_FORA.has(src)).forEach(([src,si])=>{
+  [['mhit',0],['mhii',1]].forEach(([src,si])=>{
     const dd=MHIUI._ops(si);(dd.itens||[]).forEach(x=>itens.push({src:src,si:si,d:x.d,hh:x.hh,res:chR(x.rc),x:x,O:dd.O}));});
   /* as do Laboratório: as entradas feitas */
   const S=hxLabSerie();if(S)HLB.forEach(f=>hxLabItens(f,S).forEach(x=>itens.push(x)));
@@ -19767,7 +19762,7 @@ function agendarGales(){
     const cur=escAtual(),ver=_ver,fila=[];
     /* nas páginas que mostram o Laboratório, ele também fica pronto nos gales vizinhos */
     const comLab=VIEW==='tod'||ehLbV(VIEW);
-    [cur+1,cur-1].forEach(e=>{if(e>=0&&e<=GMAX)['flt','fli','mhit','mhii'].filter(f=>!EST_FORA.has(f)).concat(comLab?HLB:[],VIEW==='tod'?['tod']:[]).forEach(f=>fila.push([e,f]));});
+    [cur+1,cur-1].forEach(e=>{if(e>=0&&e<=GMAX)['flt','fli','mhit','mhii'].concat(comLab?HLB:[],VIEW==='tod'?['tod']:[]).forEach(f=>fila.push([e,f]));});
     const ocioso=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:3000}):setTimeout(fn,60);
     const passo=()=>{
       if(!fila.length||document.hidden||escAtual()!==cur||_ver!==ver)return;
@@ -19970,7 +19965,7 @@ const OP_SRC={flt:['FT','Fluxo tradicional'],fli:['FI','Fluxo inverso'],mhit:['M
   'lb-eco':['EO','Eco de ontem'],'lb-sem':['ES','Eco da semana'],'lb-abd':['AD','Abertura do dia'],
   'lb-ant':['VA','Vela anterior'],'lb-hor':['AH','Abertura da hora']};
 /* o que entra em "Todas as estratégias": Fluxo, MHI e as estratégias do Laboratório */
-const TOD_FONTES=['flt','fli','mhit','mhii','lb-fix','lb-sal','lb-sl3','lb-esp','lb-eco','lb-sem','lb-abd','lb-ant','lb-hor'].filter(v=>!(v==='lb-hor'&&TF==='H1')&&!EST_FORA.has(v));
+const TOD_FONTES=['flt','fli','mhit','mhii','lb-fix','lb-sal','lb-sl3','lb-esp','lb-eco','lb-sem','lb-abd','lb-ant','lb-hor'].filter(v=>!(v==='lb-hor'&&TF==='H1'));
 /* ═══ UMA ESTRATÉGIA DO LABORATÓRIO, OPERAÇÃO POR OPERAÇÃO ═══
    As operações saem do Laboratório andando no tempo (LAB.operar): no dia de
    cada entrada, só com o passado. O resto (totais, dia a dia, hoje) segue o
@@ -20110,7 +20105,7 @@ function mhiOpDados(si){
    fechadas dele, separadas pela cor (no fluxo, a cor da referência; no MHI, a
    direção: verde = CALL). Sai das mesmas leituras das telas de estratégia
    (opDadosDe), sem conta própria. 100% = nenhuma operação perdida naquela cor. */
-const GEST_L=['tod','flt','fli','mhit','mhii'].filter(f=>!EST_FORA.has(f));
+const GEST_L=['tod','flt','fli','mhit','mhii'];
 /* o recorte de cor da lista 100%, dito pela cor da ENTRADA (no fluxo inverso a referência verde é entrada vermelha) */
 function gTipoTxt(){
   if(GEST==='tod')return {todas:'',ambas:'nas duas cores ',verde:'só abrindo verde ',vermelha:'só abrindo vermelha '};
@@ -20900,7 +20895,7 @@ function agendarPreMontar(){
     /* as pesadas por último: Laboratório e Confluência ficam prontas antes do toque */
     /* 'lbcalc': a conta do Laboratório andando no tempo vai num passo só dela,
        e "Todas as estratégias" monta depois, já sem conta pesada */
-    const fila=['dash','registro','hist','quant','mhit','mhii','op100','flt','fli','lbcalc','tod'].filter(f=>!EST_FORA.has(f));
+    const fila=['dash','registro','hist','quant','mhit','mhii','op100','flt','fli','lbcalc','tod'];
     const passo=()=>{
       if(document.hidden||document.documentElement.classList.contains('tut-on'))return;
       /* você está tocando (catalogando em sequência, rolando): a montagem por
@@ -21565,7 +21560,7 @@ const MHIUI=(function(){
     {v:'lb-hor',s:4,m:'dash',nome:'Abertura da hora',curto:'da hora',tab:'Abertura da hora',k:'Abertura',lb:'hor'},
 ];
   /* a barra das quatro estratégias, na ordem do Histórico e da Análise */
-  const PGORD=[4,2,3,0,1].filter(j=>!EST_FORA.has(PG[j].v)),PGLAB=[5,6,7,8,9,10,11,12,13].filter(j=>!(j===13&&TF==='H1')&&!EST_FORA.has(PG[j].v));
+  const PGORD=[4,2,3,0,1],PGLAB=[5,6,7,8,9,10,11,12,13].filter(j=>!(j===13&&TF==='H1'));
   const PGTAB=['MHI Tradicional','MHI Inversa','Fluxo tradicional','Fluxo inverso','Todas'].concat(PG.slice(5).map(x=>x.tab));
   const icoPg=x=>x.lb?LB_ICO[x.lb]:ICO[x.s];
   const REGRA=['entra na cor que ficou em <b>minoria</b> no quadrante','entra na cor que ficou em <b>maioria</b> no quadrante'];
@@ -21633,7 +21628,7 @@ const MHIUI=(function(){
       box.dataset.ok=TF;
       box.innerHTML='<div class="ph mh-hd"><span class="mh-hd-ey"><i></i>Estratégia<i></i></span>'+
           '<h1><span class="mh-hd-ico" aria-hidden="true">'+icoPg(p)+'</span><span class="mh-hd-t">'+(p.lb&&!p.k?'':'<span class="mh-hd-k">'+(p.k||'MHI')+'</span> ')+'<span class="mh-hd-n">'+p.curto+'</span></span></h1></div>'+
-        '<div class="mh-estr h-estr mh-estr2" role="tablist">'+[PGORD,PGLAB].map((L,r)=>'<div class="mh-estr-in'+(r?' mh-lb'+(L.length%2?' impar':''):'')+'">'+L.map(j=>{const x=PG[j];return '<button type="button" role="tab" data-mhgo="'+x.v+'" class="'+(j===i?'on':'')+'" aria-selected="'+(j===i)+'">'+icoPg(x)+'<span>'+PGTAB[j]+'</span></button>';}).join('')+'</div>').join('')+'</div>'+
+        '<div class="mh-estr h-estr mh-estr2" role="tablist">'+[PGORD,PGLAB].map((L,r)=>'<div class="mh-estr-in'+(r?' mh-lb':'')+'">'+L.map(j=>{const x=PG[j];return '<button type="button" role="tab" data-mhgo="'+x.v+'" class="'+(j===i?'on':'')+'" aria-selected="'+(j===i)+'">'+icoPg(x)+'<span>'+PGTAB[j]+'</span></button>';}).join('')+'</div>').join('')+'</div>'+
         '<div class="mh-corpo" data-corpo></div>';
     }
     return box;
@@ -22695,7 +22690,7 @@ const LAB=(function(){
     {id:'sem',nome:'Eco da semana',cor:'#F472B6'},
     {id:'abd',nome:'Abertura do dia',cor:'#E5E7EB'},
     {id:'ant',nome:'Vela anterior',cor:'#FCA5A5'},
-    {id:'hor',nome:'Abertura da hora',cor:'#FCD34D'}].filter(F=>!(F.id==='hor'&&TF==='H1')&&!EST_FORA.has('lb-'+F.id));   /* no H1 cada hora tem uma vela só: não existe a Abertura da hora */
+    {id:'hor',nome:'Abertura da hora',cor:'#FCD34D'}].filter(F=>!(F.id==='hor'&&TF==='H1'));   /* no H1 cada hora tem uma vela só: não existe a Abertura da hora */
 
   /* "Por gatilho" saiu do site: dava poucas entradas por padrão. Ficam só as estratégias de todo dia. */
   /* ═══ CONFLUÊNCIA: as velas de OUTROS tempos gráficos decidem a entrada deste ═══
@@ -24310,7 +24305,7 @@ function relogioDaFila(){
 let SGSET=(()=>{try{const v=localStorage.getItem('fx.sg.sel')||'tod';return v==='tod'?null:new Set(v.split(',').filter(Boolean));}catch(e){return null;}})();
 function sgGuardar(){try{localStorage.setItem('fx.sg.sel',SGSET?[...SGSET].join(','):'tod');}catch(e){}}
 try{const c=localStorage.getItem('fx.sg.cor');if(['todas','ambas','verde','vermelha'].indexOf(c)>=0)GRKTIPO=c;else GRKTIPO='todas';}catch(e){GRKTIPO='todas';}
-const SG_EST=['flt','fli','mhit','mhii'].filter(f=>!EST_FORA.has(f));
+const SG_EST=['flt','fli','mhit','mhii'];
 /* o acerto mínimo dos horários (o − e o +): 100 = sem nenhum Loss, 99 = 99% para cima… */
 const SG_LMIN=50;
 var SGLIM=100;  /* a tela inicial mostra só os horários 100% */
@@ -24601,7 +24596,7 @@ function sgColetar(){
       const t=c?tipoCorL(c,SGLIM):null;x.cor=t?Object.assign({},c,{tipo:t}):null;});
   });
   const est=lt.filter(x=>x.cor);
-  ['fli','mhit','mhii'].filter(f=>!EST_FORA.has(f)).forEach(f=>{const r=gateItensEst(f,SGLIM);nJan+=r.nJan;r.itens.forEach(y=>{if(y.cor)est.push(y);});});
+  ['fli','mhit','mhii'].forEach(f=>{const r=gateItensEst(f,SGLIM);nJan+=r.nJan;r.itens.forEach(y=>{if(y.cor)est.push(y);});});
   /* a referência de HOJE, para a janela em andamento */
   est.forEach(x=>{
     x.refHoje=null;x.bloq=null;
@@ -24780,7 +24775,7 @@ function renderRanking(){
       '<button type="button" class="sg-todas'+(!SGSET?' on':'')+'" data-sg="tod" aria-pressed="'+(!SGSET)+'">'+
         '<span class="sg-ch-i">'+estIco('tod')+'</span><b>Todas as estratégias</b><i>'+num('tod')+'</i></button>'+
       (()=>{const LF=LAB.FAM.filter(F=>F.grupo==='lab'),nT=SG_EST.length+LF.length;
-        return '<div class="sg-e1g sg-all'+(nT%4===0?' q4':nT%2?' impar':'')+'">'+SG_EST.map(f=>chip(f,GEST_NOME[f],GEST_COR[f],estIco(f))).join('')+
+        return '<div class="sg-e1g sg-all'+(nT%2?' impar':'')+'">'+SG_EST.map(f=>chip(f,GEST_NOME[f],GEST_COR[f],estIco(f))).join('')+
           LF.map(F=>chip('lb:'+F.id,F.nome,F.cor,LB_ICO[F.id])).join('')+'</div>';})()+
       '</div>'+
     '<div class="sg-duo">'+
