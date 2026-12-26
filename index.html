@@ -10910,219 +10910,6 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
   .lm-tab.g3 .lm-tr>span{grid-area:auto!important;justify-self:auto!important;align-self:center}
   .lm-tab.g3 .lm-tr .tr{justify-self:end!important}
 }
-/* ═══════════ HISTÓRICO: uma tela só ═══════════ */
-#p-hist.page{padding:14px 16px 14px;max-width:1720px;content-visibility:visible;animation-fill-mode:none}
-.hn{--g:#E9C46A;--ln:rgba(255,255,255,.075);--ld:rgba(233,196,106,.26);--np:4;position:relative;height:var(--hn-h,calc(100dvh - 106px));min-height:0;
-  display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"cmd cmd" "hero hero" "lst det"}
-:where(.hn) button{font:inherit;color:inherit;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent}
-.hn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.hn svg .cf{fill:currentColor;fill-opacity:.4}
-.hn i,.hn em{font-style:normal}
-.hn button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-.hn button:disabled{cursor:default}
-.hn-rail{display:none}
-.hn-cmd{grid-area:cmd;display:flex;align-items:center;gap:10px;min-width:0}
-.hn-hero{grid-area:hero}.hn-lp{grid-area:lst}.hn-dp{grid-area:det}
-/* painéis */
-.hn-pn,.hn-hero,.hn-rail{background:linear-gradient(180deg,#0f0f12,#08080a 60%,#060607);border:1px solid var(--ln);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -36px #000}
-.hn-pn{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
-.hn-scr{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:0;scrollbar-width:thin;scrollbar-color:rgba(233,196,106,.35) transparent}
-.hn-scr::-webkit-scrollbar{width:8px}.hn-scr::-webkit-scrollbar-thumb{background:rgba(233,196,106,.28);border-radius:9px;border:2px solid #08080a}
-/* pílulas de comando */
-.hn-pl{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#131317,#0a0a0c);border:1px solid rgba(255,255,255,.12);font-size:13.5px;font-weight:800;white-space:nowrap;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.hn-pl>svg{width:15px;height:15px;color:#8e95a1;margin-left:auto}
-.hn-pl u{display:grid;place-items:center;text-decoration:none;color:var(--g)}
-.hn-pl span{overflow:hidden;text-overflow:ellipsis}
-.hn-pl s{text-decoration:none}.hn-pl q{display:none;quotes:none}.hn-pl q::before,.hn-pl q::after{content:none}
-.hn-pl.e{border-color:color-mix(in srgb,var(--se) 45%,transparent)}.hn-pl.e u{color:var(--se)}
-.hn-pl.g{display:none}.hn-pl.g b{font-family:var(--mono);color:var(--gb)}.hn-pl.g{border-color:color-mix(in srgb,var(--gb) 40%,transparent)}
-.hn-pl.p{margin-left:auto}.hn-pl.p.rec{border-color:var(--ld);color:#F6DFA0}
-.hn-gs{display:inline-flex;gap:3px;padding:4px;height:44px;border-radius:14px;background:#050506;border:1px solid var(--ln)}
-.hn-gs button{height:34px;padding:0 14px;border-radius:10px;border:1px solid transparent;background:none;font-family:var(--mono);font-size:13px;font-weight:800;color:#8e95a1}
-.hn-gs button.on{color:var(--gb);border-color:color-mix(in srgb,var(--gb) 55%,transparent);background:color-mix(in srgb,var(--gb) 13%,#000)}
-/* o resumo */
-.hn-hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:26px;padding:14px 22px;border-color:var(--ld);
-  background:radial-gradient(60% 160% at 12% 0%,rgba(233,196,106,.13),transparent 62%),linear-gradient(180deg,#121215,#070708)}
-.hn-hero::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#F6DFA0,transparent)}
-.hn-sd{display:flex;flex-direction:column;gap:7px}
-.hn-sd i,.hn-ft i{font-size:9.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#8e95a1}
-.hn-sd b{font-family:var(--mono);font-size:44px;font-weight:900;line-height:.92;letter-spacing:-.055em;color:var(--c)}
-.hn-sd b small{font-size:.46em;margin-left:3px;letter-spacing:0;color:#7d8490}
-.hn-ft{display:flex;gap:22px}
-.hn-ft span{display:flex;flex-direction:column;align-items:center;gap:8px}
-.hn-ft b{font-family:var(--mono);font-size:21px;font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff}.hn-ft .l b{color:#FF8A95}
-.hn-fx{display:flex;gap:3px;height:8px;margin-bottom:9px}
-.hn-fx u{min-width:4px;border-radius:9px;background:var(--c);box-shadow:0 0 12px -2px var(--c)}.hn-fx u.z{background:#1b1b20;box-shadow:none}
-.hn-nv{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
-.hn-nv button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px 6px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);min-width:0}
-.hn-nv i{font-size:10.5px;font-weight:900;color:var(--c)}.hn-nv b{font-family:var(--mono);font-size:15px;font-weight:900;line-height:1;color:#fff;letter-spacing:-.03em}
-.hn-nv em{font-family:var(--mono);font-size:10px;font-weight:700;color:#8e95a1}
-.hn-nv .z{opacity:.45}.hn-nv .on{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,#000);box-shadow:0 0 18px -6px var(--c)}
-/* visões e controles */
-.hn-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 8px 0}
-.hn-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:12px;border:1px solid transparent;background:none;font-size:13px;font-weight:800;color:#8e95a1}
-.hn-tabs svg{width:16px;height:16px}
-.hn-tabs .on{color:#F6DFA0;background:linear-gradient(180deg,rgba(233,196,106,.17),rgba(233,196,106,.05));border-color:var(--ld)}
-.hn-ctl{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--ln);min-height:57px;min-width:0}
-.hn-st{display:inline-flex;align-items:center;height:40px;padding:0 3px;border-radius:12px;background:#050506;border:1px solid rgba(255,255,255,.1);flex:0 0 auto}
-.hn-st button{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:none;border:0;color:var(--g);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.hn-st button svg{width:15px;height:15px;stroke-width:2.6}.hn-st button:disabled{opacity:.25}
-.hn-st b{min-width:50px;text-align:center;font-family:var(--mono);font-size:14px;font-weight:900;color:#fff;white-space:nowrap}
-.hn-st b small{margin-right:4px;font-size:10px;font-weight:900;color:var(--g)}
-.hn-ct{margin-left:auto;padding-right:6px;font-size:12px;font-weight:700;color:#8e95a1;white-space:nowrap}.hn-ct b{font-family:var(--mono);color:#fff}.hn-ct s{text-decoration:none}
-.hn-hs{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;min-width:0;flex:1 1 auto;padding-right:18px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
-.hn-hs::-webkit-scrollbar{display:none}
-.hn-hs button{position:relative;flex:0 0 auto;height:40px;padding:0 11px 3px;border-radius:12px;background:#0c0c0f;border:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:13px;font-weight:800;color:#c3c8d1}
-.hn-hs button:not(.t)::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:3px;border-radius:9px;background:var(--c)}
-.hn-hs .t{font-family:inherit;font-size:12.5px;padding-bottom:0}
-.hn-hs .on{color:#F6DFA0;border-color:var(--g);background:rgba(233,196,106,.13)}
-.hn-sg{display:inline-flex;gap:3px;height:40px;padding:3px;border-radius:12px;background:#050506;border:1px solid rgba(255,255,255,.1)}
-.hn-sg button{padding:0 11px;border-radius:9px;border:0;background:none;font-size:12.5px;font-weight:800;color:#8e95a1}.hn-sg .on{color:#F6DFA0;background:rgba(233,196,106,.15)}
-.hn-tag{display:inline-flex;align-items:center;gap:7px;margin-left:auto;height:32px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:900;color:var(--c)!important;background:color-mix(in srgb,var(--c) 13%,#000);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);white-space:nowrap}.hn-tag svg{width:12px;height:12px;stroke-width:2.6}
-/* linhas da lista */
-.hn-r{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 82px 64px;align-items:center;gap:12px;width:100%;height:60px;padding:0 14px 0 10px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;text-align:left}
-.hn-r::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 4px 4px 0;background:transparent}
-@media(hover:hover){.hn-r:hover{background:rgba(255,255,255,.03)}}
-.hn-rk{display:grid;place-items:center}
-.hn-rk .rk{min-width:36px;height:34px;padding:0 6px;border-radius:11px}.hn-rk .rk b{font-size:13.5px}.hn-rk .rk i{font-size:9.5px}
-.hn-rk .rk-ouro,.hn-rk .rk-prata,.hn-rk .rk-bronze{min-width:38px;width:38px;height:38px;padding:0;border-radius:50%}.hn-rk .rk-ouro b,.hn-rk .rk-prata b,.hn-rk .rk-bronze b{font-size:15px}
-.hn-h{display:flex;flex-direction:column;gap:5px;min-width:0}
-.hn-h b{font-family:var(--mono);font-size:18px;font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff}
-.hn-h i{font-size:11.5px;font-weight:700;line-height:1.1;color:#8e95a1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hn-h i em{color:var(--se)}
-.hn-r.d .hn-h b{display:flex;align-items:center;gap:7px;font-family:inherit;font-size:14.5px;letter-spacing:-.01em}
-.hn .hj{padding:3px 6px;border-radius:6px;font-size:9.5px;font-weight:900;color:#1a1305;background:var(--g)}
-.hn-tq{display:flex;justify-content:flex-end;gap:3px}.hn-tq u{width:4px;height:18px;border-radius:3px;background:var(--c)}
-.hn-mb{display:flex;gap:2px;height:8px}.hn-mb u{min-width:3px;border-radius:4px;background:var(--c)}
-.hn-v{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.hn-v b{font-family:var(--mono);font-size:15px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--c)}
-.hn-v i{font-family:var(--mono);font-size:11px;font-weight:700;line-height:1;color:#8e95a1;white-space:nowrap}
-.hn-dt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:42px;height:42px;border-radius:12px;background:linear-gradient(180deg,#17171b,#0b0b0d);border:1px solid var(--ld);flex:0 0 auto}
-.hn-dt b{font-family:var(--mono);font-size:16px;font-weight:900;line-height:1;color:#fff}.hn-dt i{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--g)}
-/* extrato */
-.hn-dh{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--se) 9%,transparent),transparent)}
-.hn-dn{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
-.hn-dn b{font-family:var(--mono);font-size:26px;font-weight:900;line-height:1;letter-spacing:-.045em;color:#fff}
-.hn-dt+.hn-dn b{font-family:inherit;font-size:19px;letter-spacing:-.02em}
-.hn-dn em{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--se);white-space:nowrap}.hn-dn em svg{width:14px;height:14px}
-.hn-b{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:12px;background:#0c0c0f;border:1px solid rgba(255,255,255,.12)!important;flex:0 0 auto}.hn-b:disabled{opacity:.3}
-.hn-b.x{display:none}.hn-np{display:flex;gap:6px}
-.hn-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.hn-kp span{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 2px 9px;min-width:0}.hn-kp span+span{border-left:1px solid var(--ln)}
-.hn-kp i{font-size:10.5px;font-weight:800;color:#8e95a1;white-space:nowrap}
-.hn-kp b{font-family:var(--mono);font-size:18px;font-weight:900;line-height:1;letter-spacing:-.04em;color:#fff}.hn-kp b small{font-size:.68em;color:#7d8490}
-.hn-kp .l b{color:#FF8A95}.hn-kp .z b{color:#c3c8d1}.hn-kp .s b{color:#7FE8F5}
-.hn-dv{padding:10px 12px}
-.hn-lh,.hn-l{display:grid;grid-template-columns:58px 14px minmax(0,1fr) auto 30px;align-items:center;gap:8px;padding:0 10px 0 14px}
-.hn-lh{height:26px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:#0b0b0d;font-size:10px;font-weight:800;color:#7d8490;flex:0 0 auto}
-.hn-lh .r{text-align:right}
-.hn-vs{display:flex;gap:5px;--pp:24px}.hn-lh .hn-vs i{width:var(--pp);text-align:center}
-.hn-l{height:48px;border-bottom:1px solid rgba(255,255,255,.045)}
-.hn-l.k-loss{background:linear-gradient(90deg,rgba(255,92,108,.12),transparent 75%)}
-.hn-l1{display:flex;flex-direction:column;gap:4px}.hn-l1 b{font-family:var(--mono);font-size:14px;font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff}.hn-l1 i{font-size:10.5px;font-weight:800;line-height:1.1;color:#8e95a1}
-.hn-dr{font-size:11px}.hn-dr.c{color:#3EF0B4}.hn-dr.p{color:#FF6B78}.hn-dr.d{color:#F6DFA0}
-.hn .hn-p{width:var(--pp);height:24px;padding:0;border-radius:7px;font-size:10px;flex:0 0 auto;display:grid;place-items:center;box-shadow:none}
-.hn .hn-p.nd{visibility:hidden}.hn .hn-p.ps{opacity:.28}
-.hn .hn-p.g{background:#22c58b;border-color:#22c58b}.hn .hn-p.r{background:#ef4b5c;border-color:#ef4b5c}
-.hn .hn-p.al{box-shadow:0 0 0 2px #08080a,0 0 0 3.5px var(--g)}
-.hn-rs{justify-self:end;min-width:52px;text-align:center;padding:6px 8px;border-radius:8px;font-size:11.5px;font-weight:900;line-height:1;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#000);border:1px solid color-mix(in srgb,var(--c) 42%,transparent)}
-.hn-ol{display:grid;place-items:center;width:30px;height:34px;padding:0;border:0;border-radius:9px;background:none;color:#7d8490!important}.hn-ol svg{width:16px;height:16px}
-@media(hover:hover){button.hn-ol:hover{color:#fff!important;background:rgba(255,255,255,.07)}}
-/* vazio */
-.hn-vz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:34px 22px;text-align:center;min-height:150px}.hn-vz.m{height:100%}
-.hn-vz b{font-size:16px;font-weight:900;color:#fff}.hn-vz span{font-size:13px;font-weight:600;color:#9aa1ad}.hn-vz>svg{width:30px;height:30px;color:var(--g)}
-.hn-vz button{margin-top:6px;height:42px;padding:0 20px;border-radius:13px;border:0;font-size:13px;font-weight:900;color:#1a1305;background:linear-gradient(180deg,#F6DFA0,#E9C46A 55%,#c9a24a)}
-/* folha de escolha: no PC, um cartão embaixo da pílula */
-.hn-veu{display:none;position:absolute;inset:-14px -16px;z-index:20;background:transparent}
-.hn.sh .hn-veu{display:block}
-.hn-sh{display:none;position:absolute;z-index:21;top:52px;padding:12px;border-radius:20px;background:linear-gradient(180deg,#151519,#0a0a0c);border:1px solid var(--ld);box-shadow:0 34px 70px -18px #000,0 0 0 1px #000}
-.hn-sh.on{display:block;animation:hnCai .16s ease-out}.hn-sh.est{left:0;width:340px}.hn-sh.gale{left:0;width:340px}.hn-sh.per{right:0;width:388px;max-height:calc(100% - 52px);overflow-y:auto}
-@keyframes hnCai{from{opacity:0;transform:translateY(-6px)}}
-.hn-shh{display:flex;align-items:center;justify-content:space-between;padding:0 2px 10px 6px}.hn-shh b{font-size:16px;font-weight:900;color:#fff}
-.hn-sh .opc{max-width:none;margin:0;padding:0;background:none;border:0;box-shadow:none;animation:none}
-.hn-sh .opc-pre button.on,.hn-sh .opc-ok{color:#1a1305!important;background:linear-gradient(180deg,#F6DFA0,#E9C46A 55%,#c9a24a)!important;border-color:#F6DFA0!important;box-shadow:0 10px 24px -14px rgba(233,196,106,.8)!important}
-.hn-sh .opc-h b em{color:var(--g)!important}.hn-sh .opc-res s{color:#F6DFA0!important;background:rgba(233,196,106,.12)!important;border-color:var(--ld)!important}
-.hn-op{display:grid;gap:6px}
-.hn-op button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:11px;padding:8px 12px 8px 8px;border-radius:14px;background:#0b0b0d;border:1px solid rgba(255,255,255,.07);text-align:left}
-.hn-op u{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:var(--se);background:color-mix(in srgb,var(--se) 11%,#000);border:1px solid color-mix(in srgb,var(--se) 32%,transparent);text-decoration:none}
-.hn-op span{display:flex;flex-direction:column;gap:4px;min-width:0}.hn-op b{font-size:14px;font-weight:800;color:#fff}.hn-op i{font-size:11px;font-weight:700;color:#8e95a1}
-.hn-op em{font-family:var(--mono);font-size:14px;font-weight:900;color:var(--c)}
-.hn-op .on{border-color:var(--se);background:color-mix(in srgb,var(--se) 10%,#000)}
-.hn-gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hn-gl button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:15px 4px 13px;border-radius:15px;background:#0b0b0d;border:1px solid rgba(255,255,255,.08)}
-.hn-gl b{font-family:var(--mono);font-size:19px;font-weight:900;color:var(--gb)}.hn-gl i{font-size:11px;font-weight:700;color:#8e95a1}.hn-gl .on{border-color:var(--gb);background:color-mix(in srgb,var(--gb) 13%,#000)}
-.hn-del{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;margin-top:10px;border-radius:12px;background:none;border:1px solid rgba(255,92,108,.28);font-size:12.5px;font-weight:800;color:#FF8A95!important}.hn-del svg{width:15px;height:15px}
-/* PC largo: as estratégias ficam na lateral */
-@media(min-width:1180px){
-  .hn{grid-template-columns:206px minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"rail cmd cmd" "rail hero hero" "rail lst det"}
-  .hn-rail{grid-area:rail;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-  .hn-pl.e{display:none}
-  .hn-rt{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid var(--ln)}.hn-rt span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:var(--g);background:rgba(233,196,106,.1);border:1px solid var(--ld)}.hn-rt b{font-size:17px;font-weight:900;letter-spacing:-.02em;color:#fff}
-  .hn-rl{display:flex;flex-direction:column;gap:4px;padding:8px;overflow-y:auto;scrollbar-width:none}
-  .hn-rl button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;padding:0 9px;border-radius:12px;background:none;border:1px solid transparent;text-align:left}
-  .hn-rl u{display:grid;place-items:center;color:var(--se);text-decoration:none}.hn-rl span{font-size:12.5px;font-weight:750;color:#c3c8d1;line-height:1.15}.hn-rl b{font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--c)}
-  .hn-rl .on{background:linear-gradient(90deg,color-mix(in srgb,var(--se) 17%,#000),#0a0a0c);border-color:color-mix(in srgb,var(--se) 48%,transparent)}.hn-rl .on span{color:#fff;font-weight:900}
-  .hn-r.on{background:linear-gradient(90deg,rgba(233,196,106,.13),transparent)}.hn-r.on::before{background:var(--g)}
-}
-@media(min-width:760px) and (max-width:1179.98px){
-  .hn-r.on{background:linear-gradient(90deg,rgba(233,196,106,.13),transparent)}.hn-r.on::before{background:var(--g)}
-  .hn-gs button{padding:0 10px}.hn-hero{gap:18px;padding:13px 16px}.hn-ft{gap:14px}.hn-ft b{font-size:18px}.hn-sd b{font-size:36px}
-  .hn-r{grid-template-columns:42px minmax(0,1fr) 54px 60px;gap:9px}.hn-tq u:nth-last-child(n+9){display:none}
-  .hn-l,.hn-lh{gap:6px;padding:0 6px 0 10px;grid-template-columns:50px 12px minmax(0,1fr) auto 26px}.hn-vs{--pp:21px;gap:4px}.hn-ol{width:26px}.hn-rs{min-width:46px;padding:6px}
-}
-/* tela baixa (notebook): tudo mais junto, para caberem mais linhas */
-@media(min-width:760px){
-  .hn-dv .hn-fx{display:none}.hn-dv{padding:8px 10px}
-  .hn-dv .hn-nv button{flex-direction:row;justify-content:center;align-items:baseline;gap:6px;padding:8px 2px}.hn-dv .hn-nv em{display:none}.hn-dv .hn-nv b{font-size:14px}
-}
-@media(min-width:760px) and (max-height:820px){
-  .hn{gap:10px}#p-hist.page{padding-top:10px;padding-bottom:10px}
-  .hn-pl,.hn-gs{height:40px}.hn-gs button{height:30px}
-  .hn-hero{padding:10px 20px}.hn-hero .hn-fx{height:7px;margin-bottom:7px}.hn-hero .hn-nv button{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:7px;row-gap:4px;align-items:baseline;padding:6px 2px}.hn-hero .hn-nv em{grid-column:1/-1;text-align:center}.hn-hero .hn-nv.hngd button{display:flex;padding:7px 1px}.hn-hero .hn-nv.hngd em{display:none}.hn-sd b{font-size:40px}
-  .hn-tabs{padding:6px 6px 0}.hn-tabs button{height:36px}.hn-ctl{padding:6px;min-height:48px}.hn-st,.hn-sg,.hn-hs button{height:36px}.hn-st button{height:30px}
-  .hn-r{height:54px}.hn-dt{width:38px;height:38px}.hn-l{height:42px}
-  .hn-dh{padding:8px 12px}.hn-dn{gap:5px}.hn-dn b{font-size:23px}.hn-kp span{gap:5px;padding:7px 2px 6px}.hn-kp b{font-size:16px}
-  .hn-rl button{min-height:40px}.hn-rt{padding:11px 12px 10px}
-}
-/* celular: um aplicativo. O extrato e as escolhas sobem por cima */
-@media(max-width:759.98px){
-  #p-hist.page{padding:10px 10px 8px}
-  .hn{display:flex;flex-direction:column;gap:8px;height:var(--hn-h,calc(100dvh - 195px))}
-  .hn-cmd{gap:7px}.hn-gs{display:none}.hn-pl{height:44px;padding:0 10px;font-size:13px;gap:7px}.hn-pl.g{display:inline-flex}.hn-pl.e{flex:1 1 auto}.hn-pl.p{flex:0 1 auto;margin:0}.hn-pl.p s{display:none}.hn-pl.p q{display:inline}
-  .hn-hero{grid-template-columns:auto 1fr;gap:10px 14px;padding:12px 14px 11px;border-radius:18px}.hn-ds{grid-column:1/-1;order:3}
-  .hn-sd{gap:6px}.hn-sd b{font-size:36px}.hn-ft{justify-content:flex-end;gap:16px}.hn-ft span{align-items:flex-end;gap:6px}.hn-ft i{font-size:9px;letter-spacing:.1em}.hn-ft b{font-size:17px}
-  .hn-fx{height:7px;margin-bottom:8px}.hn-nv{gap:4px}.hn-nv button{padding:6px 1px 5px;gap:3px;border-radius:10px}.hn-nv b{font-size:13.5px}.hn-nv em{font-size:9.5px}
-  .hn-lp{flex:1 1 auto;border-radius:18px}.hn-tabs{padding:6px 6px 0}.hn-tabs button{height:40px}
-  .hn-ctl{padding:7px 6px;min-height:54px;gap:6px}.hn-st button{width:32px}.hn-st b{min-width:44px;font-size:13.5px}
-  .hn-r{height:58px;padding:0 12px 0 8px;grid-template-columns:42px minmax(0,1fr) 68px 60px;gap:9px}.hn-tq{gap:2.500px}.hn-tq u:nth-last-child(n+11){display:none}
-  .hn-veu{display:block;position:fixed;inset:0;z-index:84;background:rgba(0,0,0,.72);opacity:0;pointer-events:none;transition:opacity .22s}
-  .hn.sh .hn-veu,.hn.ab .hn-veu{opacity:1;pointer-events:auto}
-  .hn-dp,.hn-sh{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:85;border-radius:24px 24px 0 0;border-width:1px 0 0;border-color:var(--ld);transform:translateY(102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;padding-bottom:env(safe-area-inset-bottom)}
-  .hn-dp{height:calc(100dvh - 34px)}
-  .hn.ab .hn-dp,.hn-sh.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
-  .hn.ab.sh .hn-veu{z-index:86}.hn-sh{z-index:87}
-  .hn-sh,.hn-sh.est,.hn-sh.gale,.hn-sh.per{display:block;left:0;right:0;width:auto;max-height:calc(100dvh - 40px);overflow-y:auto;padding:22px 14px calc(16px + env(safe-area-inset-bottom));animation:none}
-  .hn-dh::before,.hn-sh::before{content:"";position:absolute;left:50%;top:8px;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:rgba(255,255,255,.22)}
-  .hn-dh{padding:22px 12px 11px;gap:10px}.hn-b.x{display:grid}.hn-b{width:40px;height:40px}
-  .hn-op{grid-template-columns:1fr 1fr;gap:7px}.hn-op .t{grid-column:1/-1}.hn-op button{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:9px 8px;position:relative}.hn-op u{width:32px;height:32px}.hn-op u svg{width:16px;height:16px}
-  .hn-op b{font-size:13px;line-height:1.15}.hn-op i{display:none}.hn-op em{grid-column:2;margin-top:-4px;font-size:12.5px}.hn-op .t{grid-template-columns:32px 1fr auto}.hn-op .t em{grid-column:3;margin:0;font-size:15px}
-  .hn-l,.hn-lh{grid-template-columns:46px 12px minmax(0,1fr) auto 26px;gap:6px;padding:0 6px 0 12px}.hn-l{height:50px}.hn-ol{width:26px}
-  .hn-vs{--pp:clamp(17px,calc((100vw - 222px) / var(--np)),25px);gap:4px}.hn .hn-p{height:25px;border-radius:6px}.hn-rs{min-width:48px;padding:6px 5px;font-size:11px}
-}
-@media(max-width:380px){.hn-ct s{display:none}.hn-pl.e u{display:none}.hn-r{grid-template-columns:40px minmax(0,1fr) 50px 58px;gap:8px}.hn-tq u:nth-last-child(n+8){display:none}}
-@media(prefers-reduced-motion:reduce){.hn *{transition:none!important;animation:none!important}}
-/* o número de cada célula acompanha a largura dela: com G5 e milhares, nada encosta na borda */
-.hn-nv{container:hnnv/inline-size}
-.hn-app .hn-nv b,.hn .hn-nv b{font-size:min(var(--fs,15px),calc((100cqw/var(--n) - 12px)/var(--ch)/.58))}
-.hn .hn-nv i{font-size:min(10.5px,calc((100cqw/var(--n) - 9px)/3.7));white-space:nowrap}
-@container hnnv (max-width:520px){.hn .hn-dv .hn-nv button,.hn-dv .hn-nv button{flex-direction:column;align-items:center;gap:3px;padding:6px 1px}}
-@media(min-width:760px) and (max-width:1179.98px){.hn-ctl{gap:6px;padding-left:6px;padding-right:6px}.hn-ct s{display:none}}
-.hn .hn-hero .hn-nv.hngd button{flex-direction:column;align-items:center;justify-content:center}
-@media(max-width:759.98px) and (max-height:700px){
-  .hn{gap:6px}#p-hist.page{padding:6px 10px 5px}.hn-pl{height:38px}.hn-hero{padding:8px 12px;gap:7px 12px}.hn-sd{gap:3px}.hn-sd b{font-size:27px}.hn-ft span{gap:4px}.hn-ft b{font-size:15px}.hn-fx{height:5px;margin-bottom:5px}
-  .hn .hn-hero .hn-nv em{display:none}.hn-hero .hn-nv button{padding:5px 1px}.hn-tabs{padding:4px 5px 0}.hn-tabs button{height:33px}.hn-ctl{padding:4px 5px;min-height:42px}.hn-st,.hn-hs button,.hn-sg{height:34px}.hn-st button{height:28px}.hn-r{height:50px}
-}
-@media(max-width:340px){.hn-ft{gap:11px}.hn-sd b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -11409,18 +11196,37 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
 
   <!-- ═══════════ HISTÓRICO ═══════════ -->
   <section class="page" id="p-hist">
-    <div class="hn" id="hnApp">
-      <aside class="hn-rail" id="hnRail" aria-label="Estratégias"></aside>
-      <div class="hn-cmd" id="hnCmd"></div>
-      <div class="hn-hero" id="hnHero"></div>
-      <div class="hn-pn hn-lp">
-        <div class="hn-tabs" id="hnTabs" role="tablist" aria-label="Ver o histórico"></div>
-        <div class="hn-ctl" id="hnCtl"></div>
-        <div class="hn-scr" id="hnLst" tabindex="-1"></div>
+    <div class="ph mh-hd"><span class="mh-hd-ey"><i></i>Ciclos<i></i></span><h1><span class="mh-hd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/><path d="M12 7v5l3 2"/></svg></span><span class="mh-hd-t"><span class="mh-hd-n">Histórico</span></span></h1></div>
+
+    <div class="panel histpn" id="histPn">
+      <div class="hxm" id="histMestre">
+        <div class="hxm-hd" id="histHd"></div>
+        <div class="panel-h hxf">
+          <div class="hxf-nav hxf-per" id="histPer"></div>
+          <div class="hxf-cal" id="histCal"></div>
+        </div>
+        <div class="panel-b hxm-mid" id="diaResumo" style="display:none"></div>
+        <div class="hxm-ft hxf-row">
+          <div class="filters hxf-oculto" aria-hidden="true">
+              <div class="field fx hxf-res"><label for="histRes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>Resultado</label>
+                <select class="inp" id="histRes"></select></div>
+              <div class="field fx"><label for="histOrder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5"/><path d="M14 6h7M14 11h5M14 16h3"/></svg>Ordenar por</label>
+                <select class="inp" id="histOrder"><option value="desc">Mais recente</option><option value="asc">Mais antiga</option></select></div>
+            </div>
+          <div class="row histbar">
+              <span class="hint" id="histCount"></span>
+              <button class="jfbtn" id="histFiltBtn" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros</button>
+              <button class="btn sm danger hxf-del" id="histDel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>Apagar período</span></button>
+            </div>
+        </div>
       </div>
-      <div class="hn-veu" id="hnVeu"></div>
-      <div class="hn-pn hn-dp" id="hnDet" role="region" aria-label="Extrato"></div>
-      <div class="hn-sh" id="hnSh" role="dialog" aria-modal="true" aria-label="Escolha"></div>
+      <div class="hxs vx" id="histBusca">
+        <div id="histVx"></div>
+        <input id="histSearch" type="text" hidden autocomplete="off">
+        <div class="hxs-info" id="histBuscaInfo"></div>
+      </div>
+      <div class="panel-b tight tw" id="tblHist"></div>
     </div>
   </section>
 
@@ -12987,7 +12793,7 @@ let _ver=0,_dver=0,_cAll=null,_cAllK='',_cRec=null,_cRecK='';
    fluxo tradicional do resto do site. */
 let FLX=0;
 /* a estratégia da Análise (igual à barra do Histórico): fluxo tradicional, fluxo inverso, MHI Tradicional, MHI Inversa */
-let QSTR=(()=>{try{const v=localStorage.getItem('fx.q.estr');if(['ft','fi'].indexOf(v)>=0)return v;return localStorage.getItem('fx.q.fluxo')==='inv'?'fi':'ft';}catch(e){return 'ft';}})();
+let QSTR=(()=>{try{const v=localStorage.getItem('fx.q.estr');if(['ft','fi','mt','mi'].indexOf(v)>=0)return v;return localStorage.getItem('fx.q.fluxo')==='inv'?'fi':'ft';}catch(e){return 'ft';}})();
 let QFLX=QSTR==='fi'?1:0;
 const _flxM={cAll:null,cAllK:'',cRec:null,cRecK:''};
 function comFluxo(inv,fn){
@@ -15468,23 +15274,343 @@ document.addEventListener('keydown',e=>{
 $('#regDate').onchange=e=>{cancelAuto();if(e.target.value)setCursor(e.target.value,null);render();};
 $('#regHour').onchange=e=>{cancelAuto();setCursor(null,+e.target.value);render();};
 
-/* ---------- o que o Histórico divide com as outras telas ---------- */
+/* ═══════════ HISTORICAL DATA ═══════════ */
+/* A lente do histórico: por dia, por semana, por mês ou tudo.
+   histModo diz qual recorte está em uso; histRef é a âncora do período em
+   foco (o dia, a segunda-feira da semana ou o dia 1º do mês). Dentro de um
+   período a tabela sai inteira — o "Mostrar mais" só existe em "Tudo". */
+let histModo='tudo';            /* dia | semana | mes | tudo */
+let histRef='';                 /* âncora do período em foco */
+const HIST_PASSO=80;            /* passo do "Mostrar mais" na visão Tudo */
+const HIST_TETO=1200;           /* teto de segurança dentro de um período  */
+let histMax=HIST_PASSO,histSig='';
+
+/* ---------- recortes de calendário ---------- */
+function iniSemana(d){return addDays(d,-((wdOf(d)+6)%7));}        /* segunda-feira */
+function fimSemana(d){return addDays(iniSemana(d),6);}
+function iniMes(d){return d.slice(0,8)+'01';}
+function fimMes(d){const a=+d.slice(0,4),m=+d.slice(5,7);
+  return d.slice(0,8)+p2(new Date(a,m,0).getDate());}
+function chavePeriodo(d,m){
+  return m==='dia'?d:m==='semana'?iniSemana(d):m==='mes'?iniMes(d):'';
+}
+function limitesPeriodo(k,m){
+  return m==='dia'?[k,k]:m==='semana'?[k,fimSemana(k)]:m==='mes'?[k,fimMes(k)]:['',''];
+}
 const MESESF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
   'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function rotuloPeriodo(k,m){
+  if(!k||m==='tudo')return 'Todo o histórico';
+  if(m==='dia')return fmtDate(k);
+  if(m==='mes')return MESESF[+k.slice(5,7)-1]+' '+k.slice(0,4);
+  const f=fimSemana(k),d1=parseISO(k),d2=parseISO(f);
+  if(k.slice(0,7)===f.slice(0,7))
+    return p2(d1.getDate())+'–'+p2(d2.getDate())+' '+MESES[d1.getMonth()]+' '+d1.getFullYear();
+  if(d1.getFullYear()===d2.getFullYear())
+    return p2(d1.getDate())+' '+MESES[d1.getMonth()]+' – '+p2(d2.getDate())+' '+MESES[d2.getMonth()]+' '+d2.getFullYear();
+  return fmtShort(k)+' – '+fmtDate(f);
+}
+const PNOME={dia:'dias',semana:'semanas',mes:'meses'};
+/* dias com registro no período, do mais recente para o mais antigo */
 function diasDoHistorico(){
   const vistos={};
   records().forEach(r=>vistos[r.date]=1);
   return Object.keys(vistos).sort().reverse();
 }
+/* períodos com registro, do mais recente para o mais antigo */
+function periodosDoHistorico(m){
+  if(m==='tudo')return [];
+  const v={};records().forEach(r=>v[chavePeriodo(r.date,m)]=1);
+  return Object.keys(v).sort().reverse();
+}
+/* as setas pulam direto para o período anterior/seguinte que tem registro */
+function irPeriodo(passo){
+  if(histModo==='tudo'){toast('Escolha Dia, Semana ou Mês para navegar.');return;}
+  const ps=periodosDoHistorico(histModo);
+  if(!ps.length){toast('Nenhum registro no período.');return;}
+  const i=ps.indexOf(histRef);
+  if(i<0){histRef=ps[0];renderHist();return;}
+  const j=i+passo;
+  if(j<0||j>=ps.length)return;
+  histRef=ps[j];renderHist();
+}
+/* trocar de lente mantém a data que estava em foco: o dia vira a semana dele,
+   a semana vira o mês dela — em vez de saltar para o registro mais recente */
+function trocarModoHist(m){
+  if(m===histModo)return;
+  const lim=(histModo!=='tudo'&&histRef)?limitesPeriodo(histRef,histModo):null;
+  histModo=m;
+  if(m==='tudo'){histRef='';renderHist();return;}
+  const ps=periodosDoHistorico(m);
+  let alvo='';
+  if(lim)alvo=ps.filter(k=>{const l=limitesPeriodo(k,m);return l[1]>=lim[0]&&l[0]<=lim[1];})[0]||'';
+  histRef=alvo||ps[0]||'';
+  renderHist();
+}
+/* ═══ O PERÍODO DO HISTÓRICO ═══
+   Igual à Operação 100%: "Desde o início", com o lápis abrindo o calendário de
+   dois toques (o 1º marca o começo, o 2º o fim) e os atalhos; o × volta para
+   desde o início. */
+let HDE='',HATE='',HEDIT=false,HPEND='',HCALM='',_hxCalMapa={};
+/* o mapa do calendário: em cada dia, quantos fecharam e quantos perderam */
+function hxMapaDias(L,dataDe,resDe){const m={};
+  for(const x of L){const r=resDe(x);if(RESK.indexOf(r)<0)continue;const d=dataDe(x),o=m[d]||(m[d]={n:0,loss:0});o.n++;if(r==='loss')o.loss++;}
+  return m;}
+function histTudo(){HDE='';HATE='';HEDIT=false;HPEND='';HCALM='';renderHist();}
+function histCalHTML(){
+  const dias=diasDoHistorico(),hoje=todayISO(),prim=dias.length?dias[dias.length-1]:hoje;
+  const ate=HATE&&HATE<=hoje?HATE:hoje;
+  if(!HCALM)HCALM=(HPEND||ate).slice(0,7);
+  const cat={};dias.forEach(d=>{cat[d]=1;});
+  return calHTML({prim:prim,de:HDE,ate:HATE,pend:HPEND,calm:HCALM,mapa:_hxCalMapa,cat:cat,leg:['sem perda','com perda','sem fechados']});
+}
+function histPerBarra(tudo,de,ate){
+  const el=$('#histPer');if(!el)return;
+  const lapis='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+  const cal='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  const h='<div class="opx-per">'+
+    '<button type="button" class="opx-pill'+(tudo?'':' rec')+(HEDIT?' ab':'')+'" data-hedit="1" aria-expanded="'+HEDIT+'">'+
+      '<span class="opx-pi">'+cal+'</span>'+
+      '<span class="opx-pt">'+(tudo?'Desde o início':de===ate?fmtShort(de):fmtShort(de)+' <em>a</em> '+fmtShort(ate))+'</span>'+
+      '<span class="opx-pe" aria-label="Editar período">'+lapis+'</span>'+
+    '</button>'+
+    (tudo?'':'<button type="button" class="opx-px" data-htudo="1" aria-label="Voltar para desde o início"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>')+
+  '</div>';
+  if(el._h!==h){el.innerHTML=h;el._h=h;}
+  const c=$('#histCal');
+  if(c){if(HEDIT){c.innerHTML='<div class="opc">'+histCalHTML()+'</div>';c.style.display='';}else{c.innerHTML='';c.style.display='none';}}
+}
+$('#histPn').addEventListener('click',e=>{
+  if(e.target.closest('[data-htudo]')){histTudo();return;}
+  if(e.target.closest('[data-hedit]')){HEDIT=!HEDIT;HPEND='';HCALM='';renderHist();return;}
+  if(e.target.closest('#histCal [data-opaplica]')){HEDIT=false;HPEND='';HCALM='';renderHist();return;}
+  const box=$('#histCal');if(!box||!box.contains(e.target))return;
+  const redesenha=()=>{box.innerHTML='<div class="opc">'+histCalHTML()+'</div>';};
+  const cn=e.target.closest('[data-calnav]');
+  if(cn){if(cn.disabled)return;const [y,m]=HCALM.split('-').map(Number),d0=new Date(y,m-1+(+cn.dataset.calnav),1);
+    HCALM=d0.getFullYear()+'-'+p2(d0.getMonth()+1);redesenha();return;}
+  const cd=e.target.closest('[data-cald]');
+  if(cd){if(cd.disabled)return;const dt=cd.dataset.cald;
+    if(!HPEND){HPEND=dt;redesenha();return;}                 /* 1º toque: o começo */
+    let a=HPEND,b=dt;if(a>b){const t=a;a=b;b=t;}              /* 2º toque: o fim    */
+    HDE=a;HATE=b;HPEND='';renderHist();return;}
+  const cp=e.target.closest('[data-calpre]');
+  if(cp){const k=cp.dataset.calpre,hoje=todayISO();HPEND='';
+    if(k==='tudo'){HDE='';HATE='';}
+    else if(k==='mes'){HDE=hoje.slice(0,8)+'01';HATE=hoje;}
+    else if(k==='ant'){const d0=new Date(+hoje.slice(0,4),+hoje.slice(5,7)-2,1),d1=new Date(+hoje.slice(0,4),+hoje.slice(5,7)-1,0);
+      HDE=d0.getFullYear()+'-'+p2(d0.getMonth()+1)+'-01';HATE=d1.getFullYear()+'-'+p2(d1.getMonth()+1)+'-'+p2(d1.getDate());}
+    else{HDE=addDays(hoje,-(+k-1));HATE=hoje;}
+    HCALM=(HATE||hoje).slice(0,7);renderHist();return;}
+});
+/* passar o mouse marca o intervalo antes do 2º toque */
+document.addEventListener('mouseover',e=>{
+  if(VIEW!=='hist'||!HPEND)return;const box=$('#histCal');if(!box)return;
+  const c=e.target.closest&&e.target.closest('#histCal [data-cald]');
+  const h=c?c.dataset.cald:HPEND,a=h<HPEND?h:HPEND,b=h<HPEND?HPEND:h;
+  box.querySelectorAll('[data-cald]').forEach(x=>{const d=x.dataset.cald;x.classList.toggle('in',d>=a&&d<=b);x.classList.toggle('pt',d===a||d===b);});
+});
+
+function syncHistRes(mhi){
+  const sel=$('#histRes');if(!sel)return;
+  const atual=sel.value;
+  const ops=[['','Todos']].concat(RESK.map(k=>[k,RES[k]]))
+    .concat(mhi==='tudo'?[['open','Em aberto'],['anulada','Sem direção (doji)'],['incerta','Vela faltando']]:
+      mhi?[['open','Em andamento'],['incerta','Vela faltando']]:[['anulada','Sem direção (doji)'],['open','Incompletas']]);
+  const h=ops.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+  if(sel._h!==h){sel.innerHTML=h;sel._h=h;}
+  sel.value=ops.some(o=>o[0]===atual)?atual:'';
+}
+/* ═══ HISTÓRICO ═══
+   Um resumo no topo (acerto, distribuição e um atalho por resultado que
+   também filtra) e, abaixo, os ciclos agrupados por dia. Cada ciclo é uma
+   linha com a cor do resultado: o selo grande diz na hora se foi Direto,
+   Gale ou Loss; as velinhas mostram a escada e continuam editáveis. */
 const HX_NOME={direct:'Direto',gale1:'G1',gale2:'G2',gale3:'G3',gale4:'G4',gale5:'G5',loss:'Loss',
   anulada:'Sem direção',open:'Aberta',semop:'Sem operação',incerta:'Incerta'};
 function hxChave(r){return r.semOp?'semop':!r.result?'open':r.result;}
 function hxCor(k){return CORES[k]||(k==='open'?'#8E9AAD':k==='anulada'?'#B9A3F0':'#7C8696');}
-/* as abas de estratégia do Desempenho */
+/* ═══ HISTÓRICO DAS QUATRO ESTRATÉGIAS ═══
+   Fluxo tradicional (ciclos na cor da referência), Fluxo inverso (na cor
+   contrária), MHI Tradicional e MHI Inversa (operações do quadrante de 3
+   velas). A escolha fica logo abaixo do título; período, filtros e resumo
+   valem para as quatro. */
+const HLB=['lb-fix','lb-sal','lb-sl3','lb-esp','lb-eco','lb-sem','lb-abd','lb-ant','lb-hor'].filter(v=>!(v==='lb-hor'&&TF==='H1')&&!EST_FORA.has(v));
+let HSTR=(()=>{try{const v=localStorage.getItem('fx.h.estr');return ['tod','ft','fi'].concat(HLB).indexOf(v)>=0?v:'ft';}catch(e){return 'ft';}})();
 const HSTRS=[['ft','Fluxo tradicional','<svg viewBox="0 0 24 24"><path d="M5 3.5V7M5 17v3.5"/><rect class="cf" x="2.5" y="7" width="5" height="10" rx="1.3"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect class="cf" x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>'],
   ['fi','Fluxo inverso','<svg viewBox="0 0 24 24"><path d="M5 3.5V7M5 17v3.5"/><rect class="cf" x="2.5" y="7" width="5" height="10" rx="1.3"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>'],
   ['mt','MHI Tradicional','<svg viewBox="0 0 24 24"><path d="M2.6 9.5v6M5.4 6v12M8.2 10.5v5" stroke-width="2.1"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect class="cf" x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>'],
-  ['mi','MHI Inversa','<svg viewBox="0 0 24 24"><path d="M2.6 9.5v6M5.4 6v12M8.2 10.5v5" stroke-width="2.1"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>']].filter(([v])=>!EST_FORA.has({mt:'mhit',mi:'mhii'}[v]));
+  ['mi','MHI Inversa','<svg viewBox="0 0 24 24"><path d="M2.6 9.5v6M5.4 6v12M8.2 10.5v5" stroke-width="2.1"/><path d="M10.4 12h4M12.7 10.2l1.8 1.8-1.8 1.8"/><path d="M19 3.5V7M19 17v3.5"/><rect x="16.5" y="7" width="5" height="10" rx="1.3"/></svg>']];
+function hEstrBarra(){
+  let el=$('#hEstr');const ph=$('#p-hist>.ph');if(!ph)return;
+  if(!el){el=document.createElement('div');el.className='mh-estr h-estr';el.id='hEstr';}
+  if(el.parentElement!==ph){const g=ph.querySelector(':scope>.pg-gale');if(g)ph.insertBefore(el,g);else ph.appendChild(el);}
+  el.classList.add('mh-estr2');el.setAttribute('role','tablist');el.setAttribute('aria-label','Estratégia');
+  const bt=(v,t,ic)=>'<button type="button" role="tab" data-hestr="'+v+'" class="'+(v===HSTR?'on':'')+'" aria-selected="'+(v===HSTR)+'">'+ic+'<span>'+t+'</span></button>';
+  const h='<div class="mh-estr-in">'+bt('tod','Todas',(window.ESTR_ICO||{}).tod||'')+HSTRS.filter(([v])=>v!=='mt'&&v!=='mi').map(([v,t,ic])=>bt(v,t,ic)).join('')+'</div>'+
+    '<div class="mh-estr-in mh-lb'+(HLB.length%2?' impar':'')+'">'+HLB.map(v=>bt(v,OP_ESTR[v][0],LB_ICO[v.slice(3)]||'')).join('')+'</div>';
+  if(el._h!==h){el.innerHTML=h;el._h=h;}
+  /* só o Fluxo apaga ciclos daqui; nas outras abas a barra de apagar some */
+  $('#histPn').classList.toggle('hx-mhi',HSTR!=='ft'&&HSTR!=='fi');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-hestr]');if(!b)return;
+  const v=b.dataset.hestr;if(v===HSTR)return;
+  HSTR=v;try{localStorage.setItem('fx.h.estr',v);}catch(x){}
+  const sel=$('#histRes');if(sel)sel.value='';
+  aposPintar(b,()=>render());
+});
+function renderHist(){
+  hEstrBarra();
+  if(HSTR==='mt'||HSTR==='mi')return renderHistMHI(HSTR==='mt'?0:1);
+  if(HSTR==='tod')return renderHistTodas();
+  if(HLB.indexOf(HSTR)>=0)return renderHistLab(HSTR);
+  return comFluxo(HSTR==='fi',renderHist0);
+}
+/* o resumo do período (anel por resultado, três números e os atalhos que filtram):
+   o mesmo para os ciclos do fluxo e para as operações do MHI */
+function hxHeroHTML(o){
+  const td=o.td,nDias=o.nDias,lim=o.lim,dias=o.dias,fr=o.fr;
+  const chip=(k,n,rot)=>'<button type="button" class="hx-chip'+(fr===k?' on':'')+(n?'':' z')+'" data-hres="'+k+'" style="--c:'+hxCor(k)+'" aria-pressed="'+(fr===k)+'">'+
+    '<i></i><span>'+rot+'</span><b>'+n+'</b>'+(td.n&&RESK.indexOf(k)>=0?'<em>'+f0(pct(n,td.n))+'</em>':'')+'</button>';
+  /* o anel: cada resultado com o seu arco (Direto, gales e Loss), o acerto no centro */
+  const R=52,C=2*Math.PI*R,GAP=td.n>1?2.2:0;
+  let ini=0;const arcos=[];
+  RESK.forEach(k=>{const n=td[k]||0;if(!n)return;const L=C*n/td.n;
+    const v=Math.max(0.6,L-GAP);
+    arcos.push('<circle cx="60" cy="60" r="'+R+'" style="stroke:'+CORES[k]+'" stroke-dasharray="'+v.toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-ini).toFixed(2)+'" transform="rotate(-90 60 60)"><title>'+HX_NOME[k]+' · '+n+'</title></circle>');
+    ini+=L;});
+  const taxa=td.n?f1(td.rate).replace('.',','):'—';
+  const anel='<div class="hx2-anel'+(td.n?'':' vz')+'" role="img" aria-label="'+(td.n?taxa+' de acerto':'sem ciclos fechados')+'">'+
+    '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="'+R+'" class="tr"/>'+arcos.join('')+'</svg>'+
+    '<div class="hx2-ac"><b style="color:'+(td.n?corTaxa(td.rate):'var(--faint)')+'">'+taxa.replace('%','<small>%</small>')+'</b><i>de acerto</i></div></div>';
+  /* um cartão por nível de acerto (Direto até o gale escolhido): tocar filtra a lista */
+  const niv=RESK.filter(k=>k!=='loss'),nc=niv.length;
+  const tiles='<div class="hx2-nv" data-n="'+nc+'" style="--nc:'+(nc<=3?nc:nc===4?2:3)+'">'+niv.map((k,i)=>{
+    const n=td[k]||0,on=fr===k;
+    return '<button type="button" class="hx2-c'+(on?' on':'')+(n?'':' z')+'" data-hres="'+k+'" style="--c:'+CORES[k]+'" aria-pressed="'+on+'">'+
+      '<span class="hx2-c-t"><u>'+(i===0?'D':'G'+i)+'</u><i>'+(i===0?'Direto':'Gale '+i)+'</i></span>'+
+      '<b>'+n+'</b>'+
+      '<span class="hx2-c-p"><s style="width:'+(td.n?Math.max(n?2:0,pct(n,td.n)):0).toFixed(1)+'%"></s></span>'+
+      '<em>'+(td.n?f1(pct(n,td.n)).replace('.',','):'—')+' <small>do total</small></em></button>';}).join('')+'</div>';
+  const ey=lim?(lim[0]===lim[1]?WD[wdOf(lim[0])]:'Período escolhido'):'Período';
+  const hdEl=$('#histHd');
+  const cab='<div class="hx2-hd"><span class="hx2-ey"><i></i>'+ey+'<i></i></span>'+
+      '<b class="hx2-t">'+(lim?(lim[0]===lim[1]?fmtShort(lim[0]):fmtShort(lim[0])+' a '+fmtShort(lim[1])):'Todo o histórico')+'</b>'+
+      '<span class="hx2-s">'+(lim?fmtDate(lim[0])+(lim[1]!==lim[0]?' a '+fmtDate(lim[1]):''):(dias.length?'desde '+fmtDate(dias[dias.length-1]):'sem registros'))+
+        ' · '+td.n+' '+(o.unid==='Operações fechadas'?'operações fechadas':'ciclos fechados')+(o.abertoTxt?' · <em>'+o.abertoTxt+'</em>':'')+'</span></div>';
+  if(hdEl&&hdEl._h!==cab){hdEl.innerHTML=cab;hdEl._h=cab;}
+  return '<div class="hx-hero hx2">'+
+    '<div class="hx2-mid">'+anel+tiles+'</div>'+
+    (fr?'<div class="hx-filtro">mostrando só <b style="color:'+hxCor(fr)+'">'+(o.frNome||HX_NOME[fr]||RES[fr]||fr)+'</b> · <button type="button" data-hres="'+fr+'">ver todos</button></div>':'')+
+    (lim?'<button class="hx-tudo" id="diaTudo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>Ver histórico completo</button>':'')+
+  '</div>';
+}
+function hxNav(){
+  const dias=diasDoHistorico(),hoje=todayISO(),prim=dias.length?dias[dias.length-1]:hoje;
+  const de=HDE&&HDE>=prim?HDE:prim,ate=HATE&&HATE<=hoje?HATE:hoje,tudo=(!HDE&&!HATE)||(de===prim&&ate===hoje);
+  const lim=tudo?null:[de,ate];
+  histModo=tudo?'tudo':'faixa';histRef='';
+  histPerBarra(tudo,de,ate);
+  const nd=lim?dias.filter(d=>d>=lim[0]&&d<=lim[1]).length:dias.length;
+  return {dias:dias,ps:[],iP:-1,lim:lim,nd:nd};
+}
+/* os números da lista, numa faixa só: registros (ou operações), acerto e período */
+function hxContagem(nl,t,dias,ps,iP,un){
+  {const ic={r:'<svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
+      a:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
+      d:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+      l:'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'};
+    const seg=(k,c,v,rot,cor)=>'<span class="hxc hxc-'+k+'" style="--hc:'+c+'"><u>'+ic[k]+'</u><span><b'+(cor?' style="color:'+cor+'"':'')+'>'+v+'</b><i>'+rot+'</i></span></span>';
+    const per=seg('d','#8FB4FF',dias,dias===1?'dia':'dias');
+    $('#histCount').innerHTML=seg('r','#C4AAFF',nl,nl===1?un:(un==='operação'?'operações':un+'s'))+
+      seg('a',t.n?corTaxa(t.rate):'#7B8494',t.n?f1(t.rate).replace('.',','):'—','de acerto',t.n?corTaxa(t.rate):'')+
+      (()=>{const fl=$('#histRes').value==='loss';
+        return '<button type="button" class="hxc hxc-l'+(fl?' on':'')+(t.loss?'':' z')+'" data-hres="loss" style="--hc:#FF5C6C" aria-pressed="'+fl+'" title="Mostrar só as perdas">'+
+          '<u>'+ic.l+'</u><span><b style="color:'+(t.loss?'#FF6B7A':'var(--faint)')+'">'+t.loss+'</b><i>'+(t.loss===1?'perda':'perdas')+'</i></span></button>';})()+per;}
+}
+/* o histórico do MHI: as operações (quadrante de 3 velas, entrada e gales),
+   com o mesmo período, filtros, resumo e números do histórico dos ciclos */
+function renderHistMHI(si){
+  syncHistRes(true);
+  const esc=escAtual(),N=MJ+esc+1,d=MHIUI._ops(si),chR=rc=>rc<=5?NIVK[rc]:rc===6?'loss':rc===7?'open':'incerta';
+  let base=d.itens||[];
+  const fr=$('#histRes').value;
+  const q=$('#histSearch').value.trim();
+  if(q){const d=hxDigitos(q);if(d)base=base.filter(x=>x.hh.replace(':','').startsWith(d));}
+  const nav=hxNav(),{dias,ps,iP,lim}=nav;
+  _hxCalMapa=hxMapaDias(base,x=>x.d,x=>chR(x.rc));
+  if(lim)base=base.filter(x=>x.d>=lim[0]&&x.d<=lim[1]);
+  let list=fr?base.filter(x=>chR(x.rc)===fr):base;
+  const td=tally(base.map(x=>({result:chR(x.rc)})));
+  const nAb=base.filter(x=>x.rc===7).length,nInc=base.filter(x=>x.rc===8).length;
+  const nDias=Object.keys(base.reduce((m,x)=>{m[x.d]=1;return m;},{})).length;
+  $('#diaResumo').style.display='';
+  $('#diaResumo').innerHTML=hxHeroHTML({td:td,nDias:nDias,lim:lim,dias:dias,fr:fr,unid:'Operações fechadas',
+    abertoTxt:[nAb?nAb+' em andamento':'',nInc?nInc+' com vela faltando':''].filter(Boolean).join(' · '),
+    frNome:fr==='open'?'Em andamento':fr==='incerta'?'Vela faltando':'',
+    extras:(nAb?[['open',nAb,'Em andamento']]:[]).concat(nInc?[['incerta',nInc,'Vela faltando']]:[])});
+  const bt=$('#diaTudo');if(bt)bt.onclick=()=>histTudo();
+  list=list.slice();
+  if($('#histOrder').value==='desc')list.reverse();
+  const t=tally(list.map(x=>({result:chR(x.rc)})));
+  hxContagem(list.length,t,nav.nd,0,0,'operação');
+  {const w=$('#histRes').closest('.field');if(w)w.style.setProperty('--rc',fr?hxCor(fr):'rgba(196,170,255,.75)');}
+  histVisiveis=[];
+  const sig=[HSTR,fr,q,HDE,HATE,$('#histOrder').value,esc].join('|');
+  if(sig!==histSig){histSig=sig;histMax=HIST_PASSO;}
+  const vazio='<div class="hx-vazio"><b>'+(lim||fr||q?'Nenhuma operação neste filtro':'Nenhuma operação ainda')+'</b><span>'+
+    (lim?'Use as setas para ir ao período anterior, ou volte para a visão Tudo.':'Cada quadrante de 3 velas vira uma operação aqui, com entrada e gales.')+'</span></div>';
+  hxListaDias({list:list,dataDe:x=>x.d,tally:dl=>tally(dl.map(y=>({result:chR(y.rc)}))),linha:x=>MHIUI.linhaOp(MHI.operacao(d.O,si,x.j,esc),x.rc,N),
+    horaDe:x=>x.hh,resDe:x=>chR(x.rc),
+    velasDe:x=>{const op=MHI.operacao(d.O,si,x.j,esc);if(!op)return '';
+      const q=op.quadrante.velas.map(v=>v.cor),t=[];for(let j=0;j<N-MJ;j++){const tt=op.tentativas[j];t.push(tt?tt.cor:null);}
+      const alvo=x.rc<=5?MJ+x.rc:x.rc===6?MJ+op.tentativas.length-1:-1;
+      return '<span class="vxr-dir '+(op.direcao==='CALL'?'c':'p')+'">'+(op.direcao==='CALL'?'▲ CALL':'▼ PUT')+'</span>'+
+        vxVelas(q.concat(t),alvo,q.map((_,i)=>'Quadrante '+(i+1)).concat(t.map((_,i)=>i?'Gale '+i:'Entrada')));},
+    un:['operação','operações'],vazio:vazio,fx:false,eyebrow:'MHI '+(si?'Inversa':'Tradicional'),titulo:'Operações dia a dia',
+    nota:'Cada linha é uma operação, pelo horário da entrada: as 3 velas do quadrante, a entrada e os gales até o '+(esc?'G'+esc:'G0')+'. A direção segue a cor em <b>'+(si?'maioria':'minoria')+'</b>. Toque num dia para ver os resultados.',
+    legenda:'<span><i class="pip g"><span>V</span></i>verde</span><span><i class="pip r"><span>X</span></i>vermelha</span><span><i class="pip d"><span>◆</span></i>doji</span>'+
+      '<span><i class="pip vazio"><span>–</span></i>sem registro</span><span><i class="hx-alvo-leg"></i>vela em que a operação fechou</span>'});
+}
+/* uma linha do histórico do Fluxo (tradicional ou inverso, conforme o modo do fluxo em uso) */
+function hxLinhaFluxo(r){
+  const N=passosCiclo();
+  const rotPip=i=>i===0?'Ref':i===1?'Ent':'G'+(i-1);
+
+    const k=hxChave(r),cor=hxCor(k);
+    /* em qual vela o ciclo fechou */
+    const alvo=r.result&&r.result!=='anulada'?(r.result==='direct'?1:r.result==='loss'?N-1:+r.result.slice(4)+1):-1;
+    const cels=r.c.map((x,i)=>{
+      const v=velaEm(r.date,r.q,r.k+i);
+      const foraEsc=i>=N;
+      const fechado=!negociavel(v.date,v.hour);
+      let cls='',txt='',tit=NIVN[i]+' · '+rotVela(r.hour,i);
+      if(x==='G'){cls=' g';txt='V';tit+=' · verde';}
+      else if(x==='R'){cls=' r';txt='X';tit+=' · vermelha';}
+      else if(x==='D'){cls=' d';txt='◆';tit+=i===0?' · doji: a 1ª cor da entrada decide, os gales vão na cor oposta':' · doji (tentativa perdida)';}
+      else if(foraEsc){cls=' fora';txt='·';tit+=' · fora do escopo ('+escNome().toLowerCase()+')';}
+      else if(fechado){cls=' fechado';txt='⊘';tit+=' · mercado fechado nessa vela';}
+      else{cls=' vazio';txt='–';tit+=' · ainda sem registro';}
+      return '<span class="hx-v'+(i===alvo?' alvo':'')+(alvo>=0&&i>alvo?' pos':'')+(foraEsc?' fx':'')+'"><button class="pip'+cls+(i===0?' ref':'')+
+        '" data-e="'+v.date+'|'+v.hour+'|'+v.idx+'" title="'+tit+'" aria-label="'+tit+'"><span>'+txt+'</span></button><i>'+rotPip(i)+'</i></span>';
+    }).join('');
+    const dj=r.c&&r.c[0]==='D'&&r.result!=='anulada';
+    const sub=r.semOp?'fechou antes':!r.result?(dj?'doji · 1ª cor decide':'em aberto'):r.result==='anulada'?'doji sem gale':r.result==='loss'?(dj?'doji · loss':'loss'):(dj?'doji · win':'win');
+    return '<div class="hx-it k-'+k+'" style="--c:'+cor+'">'+
+      '<div class="hx-hora"><b>'+horaCiclo(r.hour)+'</b><i>ref '+rotRefS(r.hour)+'</i></div>'+
+      '<div class="hx-velas">'+cels+'</div>'+
+      '<div class="hx-res"><span class="hx-selo">'+(HX_NOME[k]||RES[k])+'</span><i>'+sub+'</i></div>'+
+      '<div class="hx-acs">'+
+        '<button type="button" class="hx-ic" data-view="'+r.date+'|'+r.hour+'" title="Ver velas" aria-label="Ver velas"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>'+
+      '</div>'+
+    '</div>';
+}
+/* ═══ HISTÓRICO DO LABORATÓRIO E DE TODAS AS ESTRATÉGIAS ═══
+   Cada estratégia do Laboratório mostra as entradas que ela fez, dia a dia,
+   nos horários em que estava 100% (as mesmas da página dela). "Todas" junta
+   numa lista só os ciclos do Fluxo, as operações do MHI e as entradas do
+   Laboratório, cada linha com a estratégia marcada. */
 function hxLabSerie(){
   const S=MHI.serie(D.active);if(!S||!S.n)return null;
   if(!S._ixTm){const m=new Map();for(let k=0;k<S.n;k++)m.set(S.tm[k],k);S._ixTm=m;}
@@ -15499,9 +15625,270 @@ function hxLabItens(f,S){
     return {src:f,d:o.date,hh:LAB.rotS(o.sl!=null?o.sl:o.hour*NV+o.k),res:o.result,o:o,cs:cs};});
 }
 function hxLabAlvo(x){const r=x.res;return r==='loss'?x.cs.length-1:NIVK.indexOf(r);}
-/* o placar (Total + um por resultado) de um grupo de linhas */
+function hxLinhaLab(x){
+  const o=x.o,k=x.res,cor=hxCor(k),alvo=hxLabAlvo(x);
+  const pip=(c,lab,cls,tit)=>{let pc='',tx='';
+    if(c==='G'){pc=' g';tx='V';}else if(c==='R'){pc=' r';tx='X';}else if(c==='D'){pc=' d';tx='◆';}else{pc=' vazio';tx='–';}
+    return '<span class="hx-v'+cls+'"><span class="pip'+pc+'" title="'+tit+'"><span>'+tx+'</span></span><i>'+lab+'</i></span>';};
+  const cels=x.cs.map((c,i)=>pip(c,i?'G'+i:'Ent',(i===alvo?' alvo':'')+(alvo>=0&&i>alvo?' pos':''),i?'Gale '+i:'Entrada')).join('');
+  const dir=o.cor==='G'?'<i class="mh-dir c">▲ CALL</i>':o.cor==='R'?'<i class="mh-dir p">▼ PUT</i>':'<i class="mh-dir d">◆ doji</i>';
+  return '<div class="hx-it mh-it k-'+k+'" style="--c:'+cor+'">'+
+    '<div class="hx-hora"><b>'+x.hh+'</b>'+dir+'</div>'+
+    '<div class="hx-velas">'+cels+'</div>'+
+    '<div class="hx-res"><span class="hx-selo">'+(HX_NOME[k]||RES[k]||k)+'</span><i>'+opLbSub(o,x.src)+'</i></div><div></div></div>';
+}
+function hxLabVelas(x){return vxVelas(x.cs,hxLabAlvo(x),x.cs.map((_,i)=>i?'Gale '+i:'Entrada'));}
+const HX_LEG_SIMPLES='<span><i class="pip g"><span>V</span></i>verde</span><span><i class="pip r"><span>X</span></i>vermelha</span><span><i class="pip d"><span>◆</span></i>doji</span>'+
+  '<span><i class="pip vazio"><span>–</span></i>sem registro</span><span><i class="hx-alvo-leg"></i>vela em que fechou</span>';
+/* o miolo comum: período, busca, filtro, resumo, contagem e a lista dia a dia */
+function hxRenderItens(itens,cfg){
+  syncHistRes(cfg.filtros);
+  let base=itens;
+  const fr=$('#histRes').value,q=$('#histSearch').value.trim();
+  if(q){const dg=hxDigitos(q);if(dg)base=base.filter(x=>x.hh.replace(':','').startsWith(dg));}
+  const nav=hxNav(),{dias,lim}=nav;
+  _hxCalMapa=hxMapaDias(base,x=>x.d,x=>x.res);
+  if(lim)base=base.filter(x=>x.d>=lim[0]&&x.d<=lim[1]);
+  let list=fr?base.filter(x=>x.res===fr):base;
+  const tl=a=>tally(a.map(x=>({result:x.res==='open'?null:x.res})));
+  const td=tl(base);
+  const nAb=base.filter(x=>x.res==='open').length;
+  const nDias=Object.keys(base.reduce((m,x)=>{m[x.d]=1;return m;},{})).length;
+  $('#diaResumo').style.display='';
+  $('#diaResumo').innerHTML=hxHeroHTML({td:td,nDias:nDias,lim:lim,dias:dias,fr:fr,unid:'Operações fechadas',
+    abertoTxt:nAb?nAb+' em aberto':'',extras:nAb?[['open',nAb,'Em aberto']]:[]});
+  const bt=$('#diaTudo');if(bt)bt.onclick=()=>histTudo();
+  list=list.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.hh<b.hh?-1:a.hh>b.hh?1:0);
+  if($('#histOrder').value==='desc')list.reverse();
+  const t=tl(list);
+  hxContagem(list.length,t,nav.nd,0,0,'operação');
+  {const w=$('#histRes').closest('.field');if(w)w.style.setProperty('--rc',fr?hxCor(fr):'rgba(196,170,255,.75)');}
+  histVisiveis=[];
+  const sig=[HSTR,fr,q,HDE,HATE,$('#histOrder').value,escAtual()].join('|');
+  if(sig!==histSig){histSig=sig;histMax=HIST_PASSO;}
+  const vazio='<div class="hx-vazio"><b>'+(lim||fr||q?'Nenhuma operação neste filtro':'Nenhuma operação ainda')+'</b><span>'+
+    (lim?'Use as setas para ir ao período anterior, ou volte para a visão Tudo.':cfg.vazio)+'</span></div>';
+  hxListaDias({list:list,dataDe:x=>x.d,tally:tl,linha:cfg.linha,horaDe:x=>x.hh,resDe:x=>x.res,velasDe:cfg.velas,
+    un:['operação','operações'],vazio:vazio,fx:false,eyebrow:cfg.eyebrow,titulo:'Operações dia a dia',nota:cfg.nota,legenda:cfg.legenda||HX_LEG_SIMPLES});
+}
+function renderHistLab(f){
+  const S=hxLabSerie(),nome=OP_ESTR[f][0];
+  const itens=S?hxLabItens(f,S):[];
+  hxRenderItens(itens,{filtros:true,linha:hxLinhaLab,velas:hxLabVelas,eyebrow:nome,
+    vazio:'As entradas aparecem aqui quando um horário da '+nome+' estiver'+(hzCom()||' operando')+'.',
+    nota:'Cada linha é uma entrada da <b>'+nome+'</b>, pelo horário: a entrada e os gales até o '+(escAtual()?'G'+escAtual():'G0')+
+      ', só nos horários em que ela estava'+(hzCom()||' operando')+' até aquele dia (as mesmas da página da estratégia). Toque num dia para ver os resultados.'});
+}
+function renderHistTodas(){
+  const esc=escAtual(),N=MJ+esc+1,chR=rc=>rc<=5?NIVK[rc]:rc===6?'loss':rc===7?'open':'incerta';
+  const itens=[],sel=(src,cor)=>'<em class="hx-src" style="--sc:'+cor+'">'+OP_SRC[src][0]+'</em>';
+  const marca=(h,src)=>h.replace('<div class="hx-hora">','<div class="hx-hora">'+sel(src,OP_ESTR[src][1]));
+  /* Fluxo tradicional e inverso: os ciclos */
+  [['flt',false],['fli',true]].forEach(([src,fx])=>{
+    const rs=comFluxo(fx,()=>records().slice());
+    rs.forEach(r=>itens.push({src:src,fx:fx,d:r.date,hh:horaCiclo(r.hour),res:hxChave(r),r:r}));});
+  /* MHI Tradicional e Inversa: as operações do quadrante */
+  [['mhit',0],['mhii',1]].filter(([src])=>!EST_FORA.has(src)).forEach(([src,si])=>{
+    const dd=MHIUI._ops(si);(dd.itens||[]).forEach(x=>itens.push({src:src,si:si,d:x.d,hh:x.hh,res:chR(x.rc),x:x,O:dd.O}));});
+  /* as do Laboratório: as entradas feitas */
+  const S=hxLabSerie();if(S)HLB.forEach(f=>hxLabItens(f,S).forEach(x=>itens.push(x)));
+  const linha=it=>{
+    if(it.r)return marca(comFluxo(it.fx,()=>hxLinhaFluxo(it.r)),it.src);
+    if(it.x)return marca(MHIUI.linhaOp(MHI.operacao(it.O,it.si,it.x.j,esc),it.x.rc,N),it.src);
+    return marca(hxLinhaLab(it),it.src);
+  };
+  const velas=it=>{
+    if(it.r){const n=passosCiclo(),r=it.r,alvo=r.result&&r.result!=='anulada'?(r.result==='direct'?1:r.result==='loss'?n-1:+r.result.slice(4)+1):-1;
+      return vxVelas(r.c.slice(0,n),alvo,r.c.slice(0,n).map((x,i)=>i===0?'Referência':i===1?'Entrada':'Gale '+(i-1)));}
+    if(it.x){const op=MHI.operacao(it.O,it.si,it.x.j,esc);if(!op)return '';
+      const q=op.quadrante.velas.map(v=>v.cor),t=[];for(let j=0;j<N-MJ;j++){const tt=op.tentativas[j];t.push(tt?tt.cor:null);}
+      const alvo=it.x.rc<=5?MJ+it.x.rc:it.x.rc===6?MJ+op.tentativas.length-1:-1;
+      return vxVelas(q.concat(t),alvo,q.map((_,i)=>'Quadrante '+(i+1)).concat(t.map((_,i)=>i?'Gale '+i:'Entrada')));}
+    return hxLabVelas(it);
+  };
+  hxRenderItens(itens,{filtros:'tudo',linha:linha,velas:velas,eyebrow:'Todas as estratégias',
+    vazio:'Os ciclos e as operações de todas as estratégias aparecem aqui assim que você catalogar velas.',
+    nota:'Cada linha mostra, em cima do horário, a estratégia: <b>FT</b> e <b>FI</b> são os ciclos do Fluxo, <b>MT</b> e <b>MI</b> as operações do MHI e as demais, as entradas do Laboratório. Toque num dia para ver os resultados.'});
+}
+function renderHist0(){
+  syncHistRes();
+  let base=records();
+  const fr=$('#histRes').value;
+  const q=$('#histSearch').value.trim();
+  /* a busca é pelo horário da ENTRADA: "14" traz as entradas das 14h; "14:30", só a das 14:30 */
+  if(q){const d=hxDigitos(q);if(d)base=base.filter(r=>horaCiclo(r.hour).replace(':','').startsWith(d));}
+
+  /* navegador de períodos */
+  const nav=hxNav(),{dias,ps,iP,lim}=nav;
+  _hxCalMapa=hxMapaDias(base,r=>r.date,r=>r.result);
+  if(lim)base=base.filter(r=>r.date>=lim[0]&&r.date<=lim[1]);
+
+  /* o filtro de resultado vem por último: o resumo mostra o período inteiro */
+  let list=base;
+  if(fr==='open')list=list.filter(r=>!r.result);
+  else if(fr)list=list.filter(r=>r.result===fr);
+
+  /* ── resumo ── */
+  const td=tally(base);
+  const nOpen=base.filter(r=>!r.result).length,nAnul=base.filter(r=>r.result==='anulada').length;
+  const nDias=Object.keys(base.reduce((m,r)=>{m[r.date]=1;return m;},{})).length;
+  const chip=(k,n,rot)=>'<button type="button" class="hx-chip'+(fr===k?' on':'')+(n?'':' z')+'" data-hres="'+k+'" style="--c:'+hxCor(k)+'" aria-pressed="'+(fr===k)+'">'+
+    '<i></i><span>'+rot+'</span><b>'+n+'</b>'+(td.n&&RESK.indexOf(k)>=0?'<em>'+f0(pct(n,td.n))+'</em>':'')+'</button>';
+  $('#diaResumo').style.display='';
+  $('#diaResumo').innerHTML=hxHeroHTML({td:td,nDias:nDias,lim:lim,dias:dias,fr:fr,unid:'Ciclos fechados',
+    abertoTxt:[nOpen?nOpen+' em aberto':'',nAnul?nAnul+' sem direção':''].filter(Boolean).join(' · '),
+    extras:(nOpen?[['open',nOpen,'Abertas']]:[]).concat(nAnul?[['anulada',nAnul,'Sem direção']]:[])});
+  const bt=$('#diaTudo');if(bt)bt.onclick=()=>histTudo();
+
+  list=list.slice();
+  if($('#histOrder').value==='desc')list.reverse();
+  const t=tally(list);
+  hxContagem(list.length,t,nav.nd,0,0,'registro');
+  /* o filtro de resultado mostra a cor do que está escolhido */
+  {const w=$('#histRes').closest('.field');if(w)w.style.setProperty('--rc',fr?hxCor(fr):'rgba(196,170,255,.75)');}
+  /* apagar o que está na tela apaga os quadrantes das velas de referência listadas (sem repetir) */
+  {const vis={};histVisiveis=[];list.forEach(r=>{const k=r.date+'|'+r.q;if(!vis[k]){vis[k]=1;histVisiveis.push({date:r.date,hour:r.q});}});}
+  const sig=[HSTR,fr,q,HDE,HATE,$('#histOrder').value].join('|');
+  if(sig!==histSig){histSig=sig;histMax=HIST_PASSO;}
+  const N=passosCiclo();
+  const linha=hxLinhaFluxo;
+  const vazio='<div class="hx-vazio"><b>'+(lim?'Nenhum registro neste período':'Histórico vazio')+'</b><span>'+
+    (lim?'Use as setas para ir ao período anterior, ou volte para a visão Tudo.':
+      (QUAD?'Cada quadrante catalogado aparece aqui, com as '+NVTXT+' velas.':'Cada hora catalogada aparece aqui, com as quatro velas.'))+'</span></div>';
+  hxListaDias({list:list,dataDe:r=>r.date,tally:dl=>tally(dl),linha:linha,un:['ciclo','ciclos'],vazio:vazio,fx:!!FLX,
+    horaDe:r=>horaCiclo(r.hour),resDe:r=>hxChave(r),
+    refDe:h=>{const m=(+h.slice(0,2)*60+(+h.slice(3)))-MV,mm=(m+1440)%1440;return p2(Math.floor(mm/60))+':'+p2(mm%60);},
+    velasDe:r=>{const alvo=r.result&&r.result!=='anulada'?(r.result==='direct'?1:r.result==='loss'?N-1:+r.result.slice(4)+1):-1;
+      return vxVelas(r.c.slice(0,N),alvo,r.c.slice(0,N).map((x,i)=>i===0?'Referência':i===1?'Entrada':'Gale '+(i-1)));},
+    eyebrow:FLX?'Fluxo inverso':'Fluxo tradicional',titulo:'Ciclos dia a dia',
+    nota:'Cada linha é um <b>ciclo</b>, pelo horário da entrada: toda vela é referência da seguinte. '+(FLX?'No fluxo inverso, a entrada e os gales vão na cor contrária à da referência. ':'')+'Toque num dia para ver os resultados e numa vela para corrigi-la.',
+    legenda:'<span><i class="pip g"><span>V</span></i>verde</span><span><i class="pip r"><span>X</span></i>vermelha</span><span><i class="pip d"><span>◆</span></i>doji</span>'+
+      '<span><i class="pip vazio"><span>–</span></i>sem registro</span><span><i class="pip fechado"><span>⊘</span></i>mercado fechado</span>'+
+      '<span><i class="pip fora"><span>·</span></i>fora do escopo</span><span><i class="hx-alvo-leg"></i>vela em que o ciclo fechou</span>'});
+}
+/* ═══ HISTÓRICO DIA A DIA ═══
+   A lista vem separada por dias: cada dia é um cartão com o resumo (resultados,
+   barra de composição e acerto). Tocar no dia abre a tabela com as linhas dele.
+   As linhas só são montadas quando o dia abre. */
+const HX_ABERTOS=new Set();let _hxDias=null;const HX_DPASSO=14;let histDMax=HX_DPASSO,_hxDSig='';
+let HVX=(()=>{try{return localStorage.getItem('fx.h.vx')==='hora'?'hora':'data';}catch(e){return 'data';}})();
+const HVX_ABERTOS=new Set();const HVX_PASSO=24;let histHMax=HVX_PASSO;let _hxVx=null;
+/* Por horário: a hora escolhida ('tod' = todas). Sem escolha guardada, abre na hora de agora. */
+let HVXH=(()=>{try{const v=localStorage.getItem('fx.h.vxh');return v==='tod'||/^\d\d$/.test(v||'')?v:null;}catch(e){return null;}})();
+/* Por horário: o acerto mínimo dos horários que aparecem (de 0% = todos a 100%, guardado) */
+const HX_LMIN=0;
+let HXLIM=(()=>{try{const v=parseInt(localStorage.getItem('fx.h.lim'),10);return v>=HX_LMIN&&v<=100?v:100;}catch(e){return 100;}})();
+const HX_MENOS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',HX_MAIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>';
+/* o Top: quantos dos melhores horários aparecem (0 = todos) */
+const HX_TOPS=[0,5,10,20,30,50,100];
+let HXTOP=(()=>{try{const v=parseInt(localStorage.getItem('fx.h.top'),10);return HX_TOPS.indexOf(v)>=0?v:0;}catch(e){return 0;}})();
+function hxTopCtl(){
+  return '<div class="vxhh-lim vxhh-top-n" role="group" aria-label="Ranking: quantos dos melhores">'+
+  '<button type="button" data-hxtop="-1" aria-label="Menos horários"'+(HXTOP===HX_TOPS[1]?' disabled':'')+'>'+HX_MENOS+'</button>'+
+  '<b><small>'+(HXTOP?'Top':'')+'</small>'+(HXTOP?HXTOP:'Todos')+'</b>'+
+  '<button type="button" data-hxtop="1" aria-label="Mais horários"'+(HXTOP===0?' disabled':'')+'>'+HX_MAIS+'</button></div>';}
+function hxLimCtl(){return '<div class="vxhh-lim" role="group" aria-label="Acerto mínimo dos horários">'+
+  '<button type="button" data-hxlim="-1" aria-label="Diminuir 1%"'+(HXLIM<=HX_LMIN?' disabled':'')+'>'+HX_MENOS+'</button>'+
+  '<b id="hxLimV" aria-live="polite">'+HXLIM+'%</b>'+
+  '<button type="button" data-hxlim="1" aria-label="Aumentar 1%"'+(HXLIM>=100?' disabled':'')+'>'+HX_MAIS+'</button></div>';}
+/* os botões das horas: a hora e o acerto dela */
+const VXHH_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+function vxHorasBarra(horas,porH,sel,o){
+  const bt=(k,rot,L)=>{const tt=o.tally(L),c=tt.n?corTaxa(tt.rate):'var(--faint)';
+    return '<button type="button" class="vxhh-b'+(k===sel?' on':'')+(k==='tod'?' t':'')+'" data-vxhh="'+k+'" aria-pressed="'+(k===sel)+'" style="--a:'+c+'">'+
+      (k==='tod'?'<u>'+VXHH_ICO+'</u>':'')+'<b>'+rot+'</b><i>'+(tt.n?f1(tt.rate).replace('.',','):'—')+'</i><s></s></button>';};
+  const todos=[];horas.forEach(h=>porH.get(h).forEach(L=>todos.push(...L)));
+  /* a linha de baixo: o que está na tela */
+  const nh=sel==='tod'?horas.reduce((a,h)=>a+porH.get(h).length,0):(porH.get(sel)||[]).length;
+  const faixa=sel==='tod'?'<b>'+horas.length+'</b> horas':'das <b>'+sel+':00</b> às <b>'+sel+':59</b>';
+  return '<div class="vxhh" role="group" aria-label="Escolha a hora">'+
+    '<span class="vxhh-rot"><i></i>Escolha a hora<i></i></span>'+
+    '<div class="vxhh-top">'+bt('tod','Todas as horas',todos)+'<div class="vxhh-ctl">'+hxLimCtl()+hxTopCtl()+'</div></div>'+
+    '<div class="vxhh-g">'+horas.map(h=>{const L=[];porH.get(h).forEach(x=>L.push(...x));return bt(h,h+'h',L);}).join('')+'</div>'+
+    '<p class="vxhh-sel">'+faixa+'<em></em><b>'+nh+'</b> '+(nh===1?'horário':'horários')+'</p>'+
+  '</div>';
+}
+function hxListaDias(o){
+  if(histSig!==_hxDSig){histHMax=HVX_PASSO;}
+  const esc=$('#histVx');if(esc){const h=vxEscolha(HVX,'data-hvx');if(esc._h!==h){esc.innerHTML=h;esc._h=h;}}
+  if(HVX==='hora'){
+    if(histSig!==_hxDSig){_hxDSig=histSig;histDMax=HX_DPASSO;}
+    const gT0=new Map();o.list.forEach(x=>{const h=o.horaDe(x);let a=gT0.get(h);if(!a){a=[];gT0.set(h,a);}a.push(x);});
+    /* só os horários com o acerto mínimo escolhido (100% = os que nunca perderam) */
+    const gT1=new Map();gT0.forEach((L,h)=>{const t=o.tally(L);if(t.n&&t.rate>=HXLIM-1e-9)gT1.set(h,L);});
+    /* o ranking de todos os horários que passaram no filtro; com um Top escolhido, só os melhores ficam */
+    const rkH=[...gT1.keys()],escR=Math.max(0,RESK.length-2);
+    const rkP=rkPosicoes(rkH.map(h=>{const niv=new Array(escR+1).fill(0);let n=0,l=0;
+      gT1.get(h).forEach(x=>{const r=o.resDe(x),j=RESK.indexOf(r);if(j<0)return;n++;if(r==='loss')l++;else niv[j]++;});return {n:n,w:n-l,niv:niv,t:h};}),escR);
+    const RANK=new Map();rkH.forEach((h,i)=>RANK.set(h,rkP[i]));
+    const gT=new Map();rkH.forEach(h=>{if(!HXTOP||RANK.get(h)<=HXTOP)gT.set(h,gT1.get(h));});
+    /* as horas que existem e os horários de cada uma (22h = 22:00, 22:15, 22:30, 22:45) */
+    const porH=new Map();[...gT.keys()].sort().forEach(h=>{const H=h.slice(0,2);let a=porH.get(H);if(!a){a=[];porH.set(H,a);}a.push(gT.get(h));});
+    const horas=[...porH.keys()].sort();
+    let sel=HVXH||p2(new Date().getHours());
+    if(sel!=='tod'&&!porH.has(sel))sel=horas.find(H=>H>sel)||horas[0]||'tod';
+    const g=new Map();[...gT.keys()].forEach(h=>{if(sel==='tod'||h.slice(0,2)===sel)g.set(h,gT.get(h));});
+    const lst=[].concat(...g.values());
+    const nd=new Set(lst.map(o.dataDe)).size;
+    const barra=gT0.size?vxHorasBarra(horas,porH,sel,o):'';
+    _hxVx={grupos:g,rank:RANK,porRank:!!HXTOP,tally:o.tally,un:o.un,resDe:o.resDe,dataDe:o.dataDe,meio:o.velasDe,abertos:HVX_ABERTOS,max:histHMax,cor:t=>corTaxa(t.rate),fx:o.fx,
+      sub:o.refDe?(h=>'ref '+o.refDe(h)+' · '):null};
+    const r=vxCartoes(_hxVx);
+    hxBuscaInfo(nd,lst.length,o.un,r.total);
+    setHTML($('#tblHist'),barra+
+      '<div class="hx-lista hxd-lista vx-lista">'+(r.total?r.html:gT0.size?'<p class="vxhh-vz">Nenhum horário com <b>'+HXLIM+'%</b> ou mais. Toque no <b>−</b> para ver mais horários.</p>':o.vazio)+'</div>'+
+      (r.total>r.mostra?'<div class="histmais"><button class="btn sm" id="histMais">Mostrar mais '+Math.min(HVX_PASSO,r.total-r.mostra)+' horários</button>'+
+        '<span class="hint">'+r.mostra+' de '+r.total+' horários</span></div>':'')+
+      '<div class="hlegenda hx-leg">'+o.legenda+'</div>');
+    const bm=$('#histMais');if(bm)bm.onclick=()=>{histHMax+=HVX_PASSO;renderHist();};
+    return;
+  }
+  const porDia=new Map();
+  o.list.forEach(x=>{const dt=o.dataDe(x);let a=porDia.get(dt);if(!a){a=[];porDia.set(dt,a);}a.push(x);});
+  const datas=[...porDia.keys()];
+  if(histSig!==_hxDSig){_hxDSig=histSig;histDMax=HX_DPASSO;}
+  const mostra=datas.slice(0,histDMax);
+  /* um dia só, ou poucas linhas no filtro: já vem aberto */
+  const auto=datas.length===1||o.list.length<=40;
+  _hxDias={porDia:porDia,linha:o.linha,fx:o.fx,auto:auto};
+  const chev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const blocos=mostra.map(dt=>{
+    const dl=porDia.get(dt),tt=o.tally(dl),d=parseISO(dt),aberto=auto||HX_ABERTOS.has(dt);
+    const hoje=dt===todayISO();
+    return '<section class="hxd'+(aberto?' on':'')+'" data-dia="'+dt+'">'+
+      '<button type="button" class="hxd-h" data-hday="'+dt+'" aria-expanded="'+aberto+'">'+
+        '<span class="hxd-d"><b>'+p2(d.getDate())+'</b><i>'+MESES[d.getMonth()]+'</i></span>'+
+        '<span class="hxd-t"><b>'+WD[d.getDay()]+(hoje?'<em class="hxd-hj">hoje</em>':'')+'</b><small>'+fmtDate(dt)+'</small></span>'+
+        hxdPlacar(tt,dl.length,o.un)+
+        '<span class="hxd-a" style="--a:'+(tt.n?corTaxa(tt.rate):'var(--faint)')+'"><b>'+(tt.n?f1(tt.rate).replace('.',','):'—')+'</b><i>acerto</i></span>'+
+        '<span class="hxd-c">'+chev+'</span>'+
+      '</button>'+
+      '<div class="hxd-b">'+(aberto?hxCorpoDia(dt):'')+'</div>'+
+    '</section>';
+  }).join('');
+  const resto=datas.length-mostra.length;
+  hxBuscaInfo(datas.length,o.list.length,o.un,0);
+  /* o cabeçalho do dia aberto gruda logo abaixo do topo fixo do terminal */
+  try{const tp=document.querySelector('.top');if(tp){const cs=getComputedStyle(tp);
+    document.documentElement.style.setProperty('--hx-top',((cs.position==='sticky'||cs.position==='fixed')?tp.getBoundingClientRect().height:0)+'px');}}catch(e){}
+  setHTML($('#tblHist'),
+    '<div class="hx-lista hxd-lista">'+(datas.length?blocos:o.vazio)+'</div>'+
+    (resto>0?'<div class="histmais"><button class="btn sm" id="histMais">Mostrar mais '+Math.min(HX_DPASSO,resto)+' dias</button>'+
+      '<span class="hint">'+mostra.length+' de '+datas.length+' dias</span></div>':'')+
+    '<div class="hlegenda hx-leg">'+o.legenda+'</div>');
+  const bm=$('#histMais');
+  if(bm)bm.onclick=()=>{histDMax+=HX_DPASSO;renderHist();};
+}
+function hxCorpoDia(dt){
+  const D_=_hxDias;if(!D_)return '';
+  const dl=D_.porDia.get(dt)||[];
+  const h=()=>dl.map(D_.linha).join('');
+  return '<div class="hxd-rows">'+(D_.fx?comFluxo(1,h):h())+'</div>';
+}
+/* a 1ª coluna do placar: o total do dia, em branco */
 function hxdTotal(n,un){const c=/^opera/.test(un)?'ops':un;
   return '<i class="hxd-tot" style="--c:#E8ECF5" title="Total · '+n+' '+un+'"><em>Total</em><b>'+n+'</b><small><span class="tl">'+un+'</span><span class="tc">'+c+'</span></small></i>';}
+/* o placar (Total + um por resultado) de um grupo de linhas */
 function hxdPlacar(tt,total,un){
   const nv=RESK.map((k,i)=>{const n=tt[k]||0,pc=tt.n?pct(n,tt.n):0;
     return '<i class="'+(n?'':'z')+'" style="--c:'+CORES[k]+'" title="'+RES[k]+' · '+n+'">'+
@@ -15509,12 +15896,15 @@ function hxdPlacar(tt,total,un){
       '<s style="width:'+(n?Math.max(6,pc):0).toFixed(1)+'%"></s></i>';}).join('');
   return '<span class="hxd-m" style="--nk:'+(RESK.length+1)+'"><span class="hxd-nv">'+hxdTotal(total,total===1?un[0]:un[1])+nv+'</span></span>';
 }
-/* ═══ POR HORÁRIO (páginas das estratégias e Desempenho) ═══ */
+/* ═══ POR HORÁRIO ═══
+   A outra forma de ver: cada horário de entrada é um cartão (placar e acerto);
+   tocar nele desce o histórico daquele horário, dia a dia, por extenso. */
 const VX_SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function vxNome(k){return k==='direct'?'Win direto':/^gale\d/.test(k)?'Win no Gale '+k.slice(4):k==='loss'?'Loss':k==='open'?'Em aberto':
   k==='anulada'?'Doji sem gale':k==='semop'?'Fechou antes':k==='incerta'?'Vela faltando':k;}
 function vxDataLonga(dt){const d=parseISO(dt);return d.getDate()+' de '+MESESF[d.getMonth()].toLowerCase()+' de '+d.getFullYear();}
 const VX_WD=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+/* uma linha do horário: o dia por extenso, as velas (ou a direção) e o resultado */
 function vxLinha(dt,k,meio){
   const d=parseISO(dt),cor=hxCor(k),hj=dt===todayISO();
   return '<div class="vxr k-'+k+'" style="--c:'+cor+'">'+
@@ -15523,9 +15913,11 @@ function vxLinha(dt,k,meio){
     '<span class="vxr-m">'+(meio||'')+'</span>'+
     '<span class="vxr-r"><b>'+vxNome(k)+'</b></span></div>';
 }
+/* as velas pequenas de uma linha (cores; a vela em que fechou ganha destaque) */
 function vxVelas(cs,alvo,rot){
   return '<span class="vxv">'+cs.map((c,i)=>'<i class="'+(c==='G'?'g':c==='R'?'r':c==='D'?'d':'v')+(i===alvo?' al':'')+(alvo>=0&&i>alvo?' ps':'')+'" title="'+(rot?rot[i]:'')+'"></i>'+(rot&&rot[i]==='|'?'':'')).join('')+'</span>';
 }
+/* os cartões dos horários. o = {grupos: Map(hora -> itens), tally, un, resDe, dataDe, meio, abertos, max, cor, sub} */
 function vxCartoes(o){
   const horas=[...o.grupos.keys()].sort();
   if(o.rank&&o.porRank)horas.sort((a,b)=>(o.rank.get(a)||1e9)-(o.rank.get(b)||1e9));   /* com um Top: do 1º para baixo */
@@ -15553,12 +15945,64 @@ function vxCorpo(o,h){
   const f=()=>L.map(x=>vxLinha(o.dataDe(x),o.resDe(x),o.meio?o.meio(x):'')).join('');
   return '<div class="vxr-lista">'+(o.fx?comFluxo(1,f):f())+'</div>';
 }
+/* a escolha entre ver por data ou por horário */
 function vxEscolha(v,attr){
   const ic={data:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     hora:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'};
   return '<div class="vx-tg" role="tablist" aria-label="Ver o histórico">'+[['data','Por data'],['hora','Por horário']].map(([k,t])=>
     '<button type="button" role="tab" class="'+(v===k?'on':'')+'" '+attr+'="'+k+'" aria-selected="'+(v===k)+'"><u>'+ic[k]+'</u><span>'+t+'</span></button>').join('')+'</div>';
 }
+/* abrir e fechar um dia */
+let _hxLimT=0,_hxLimR=0;
+function hxLimPasso(d){const v=Math.max(HX_LMIN,Math.min(100,HXLIM+d));if(v===HXLIM)return false;HXLIM=v;try{localStorage.setItem('fx.h.lim',String(v));}catch(e){}
+  const b=document.getElementById('hxLimV');if(b){b.textContent=v+'%';b.classList.remove('pul');void b.offsetWidth;b.classList.add('pul');}
+  document.querySelectorAll('[data-hxlim]').forEach(x=>{x.disabled=+x.dataset.hxlim<0?v<=HX_LMIN:v>=100;});vibrar(5);return true;}
+function hxLimFim(){clearInterval(_hxLimT);clearTimeout(_hxLimT);_hxLimT=0;clearTimeout(_hxLimR);_hxLimR=setTimeout(()=>{histHMax=HVX_PASSO;renderHist();},160);}
+$('#tblHist').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hxlim]');if(!b||b.disabled)return;e.preventDefault();
+  const d=+b.dataset.hxlim;clearTimeout(_hxLimR);hxLimPasso(d);
+  _hxLimT=setTimeout(()=>{_hxLimT=setInterval(()=>{if(!hxLimPasso(d))clearInterval(_hxLimT);},70);},380);
+  const solta=()=>{hxLimFim();removeEventListener('pointerup',solta);removeEventListener('pointercancel',solta);};
+  addEventListener('pointerup',solta);addEventListener('pointercancel',solta);});
+$('#tblHist').addEventListener('keydown',e=>{const b=e.target.closest('[data-hxlim]');if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();if(hxLimPasso(+b.dataset.hxlim))hxLimFim();});
+$('#tblHist').addEventListener('click',e=>{
+  if(e.target.closest('[data-hxlim]'))return;
+  const tp=e.target.closest('[data-hxtop]');
+  if(tp){if(tp.disabled)return;const i=HX_TOPS.indexOf(HXTOP),d=+tp.dataset.hxtop;
+    /* a ordem do −: Todos → 100 → 50 → … → 5; o + volta até Todos */
+    const seq=[0].concat(HX_TOPS.slice(1).reverse());   /* [0,100,50,30,20,10,5] */
+    const j=seq.indexOf(HXTOP),nj=Math.max(0,Math.min(seq.length-1,j+(d<0?1:-1)));
+    if(nj===j)return;HXTOP=seq[nj];try{localStorage.setItem('fx.h.top',String(HXTOP));}catch(z){}
+    histHMax=HVX_PASSO;vibrar(5);renderHist();return;}
+  const hh=e.target.closest('[data-vxhh]');
+  if(hh){const k=hh.dataset.vxhh;if(hh.classList.contains('on'))return;HVXH=k;try{localStorage.setItem('fx.h.vxh',k);}catch(z){}
+    histHMax=HVX_PASSO;vibrar(6);renderHist();return;}
+  const v=e.target.closest('[data-vxhora]');
+  if(v){const h=v.dataset.vxhora,sec=v.closest('.hxd'),corpo=sec&&sec.querySelector('.hxd-b');if(!corpo||!_hxVx)return;
+    const abrir=!sec.classList.contains('on');
+    if(abrir){HVX_ABERTOS.add(h);if(!corpo.firstChild)corpo.innerHTML=vxCorpo(_hxVx,h);}else HVX_ABERTOS.delete(h);
+    sec.classList.toggle('on',abrir);v.setAttribute('aria-expanded',abrir);vibrar(5);
+    if(abrir){const r=v.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)v.scrollIntoView({block:'start',behavior:'smooth'});}
+    return;}
+  const b=e.target.closest('[data-hday]');if(!b)return;
+  const dt=b.dataset.hday,sec=b.closest('.hxd'),corpo=sec&&sec.querySelector('.hxd-b');if(!corpo)return;
+  const abrir=!sec.classList.contains('on');
+  if(abrir){HX_ABERTOS.add(dt);if(!corpo.firstChild)corpo.innerHTML=hxCorpoDia(dt);}
+  else HX_ABERTOS.delete(dt);
+  sec.classList.toggle('on',abrir);b.setAttribute('aria-expanded',abrir);vibrar(5);
+  if(abrir){const r=b.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)b.scrollIntoView({block:'start',behavior:'smooth'});}
+});
+/* os cartões do resumo e o botão de perdas filtram por resultado (tocar de novo tira o filtro) */
+$('#histCount').addEventListener('click',e=>{
+  const c=e.target.closest('[data-hres]');if(!c)return;
+  const sel=$('#histRes'),k=c.dataset.hres;
+  sel.value=sel.value===k?'':k;vibrar(6);renderHist();
+});
+$('#diaResumo').addEventListener('click',e=>{
+  const c=e.target.closest('[data-hres]');if(!c)return;
+  const sel=$('#histRes'),k=c.dataset.hres;
+  sel.value=sel.value===k?'':k;vibrar(6);renderHist();
+});
+let histVisiveis=[];
 /* remove horas guardando o que saiu, para permitir desfazer */
 function apagarHoras(alvos){
   COFRE.permitir('usuario');
@@ -15582,394 +16026,60 @@ function restaurarHoras(backup){
   });
   save();render();toast(backup.length+' registro(s) restaurado(s).');
 }
-
-/* ═══════════════════════════════════════════════════════════
-   HISTÓRICO · uma tela só, como o extrato de um banco
-   Comandos (estratégia, gale, período) → resumo → lista → extrato.
-   A página não rola: rolam só a lista e o extrato. No PC os dois ficam
-   lado a lado; no celular o extrato sobe por cima da lista.
-
-   Tudo sai de um item só, igual para qualquer estratégia:
-   {src, d (dia), hh (hora da entrada), res, dir, cs (velas), r|o}
-   ═══════════════════════════════════════════════════════════ */
-const HLB=['lb-fix','lb-sal','lb-sl3','lb-esp','lb-eco','lb-sem','lb-abd','lb-ant','lb-hor'].filter(v=>!(v==='lb-hor'&&TF==='H1')&&!EST_FORA.has(v));
-const HNSRC={ft:'flt',fi:'fli'},HN_ESTR=['tod','ft','fi'].concat(HLB);
-const hnSrc=v=>HNSRC[v]||v;
-const hnLe=(k,ok,pad)=>{try{const v=localStorage.getItem(k);return ok(v)?v:pad;}catch(e){return pad;}};
-const hnGrava=(k,v)=>{try{localStorage.setItem(k,String(v));}catch(e){}};
-let HSTR=hnLe('fx.h.estr',v=>HN_ESTR.indexOf(v)>=0,'ft');
-let HVX=hnLe('fx.h.vx',v=>v==='rank'||v==='hora'||v==='data','rank');      /* a visão: ranking, horários ou dias */
-let HVXH=hnLe('fx.h.vxh',v=>v==='tod'||/^\d\d$/.test(v||''),'tod');         /* em Horários: a hora escolhida */
-let HXLIM=+hnLe('fx.h.lim',v=>v!=null&&/^\d+$/.test(v)&&+v<=100,'100');      /* acerto mínimo dos horários */
-const HX_TOPS=[0,5,10,20,30,50,100];
-let HXTOP=+hnLe('fx.h.top',v=>v!=null&&HX_TOPS.indexOf(+v)>=0,'0');          /* quantos do ranking (0 = todos) */
-let HNORD=hnLe('fx.h.ord',v=>v==='rec'||v==='mel'||v==='pio','rec');         /* a ordem dos dias */
-let HNFR='';                                                                 /* resultado escolhido ('' = todos) */
-let HNSEL={h:null,d:null},HNFIX=null,HNAB=false,HNSH='';                     /* o que está aberto no extrato e na folha */
-let HDE='',HATE='',HPEND='',HCALM='',_hxCalMapa={};                          /* o período */
-let _hn=null,_hnMemo={},_hnVis=[];
-
-/* ---------- os dados ---------- */
-function hnItens(src){
-  const k=_memoK()+'|'+src,c=_hnMemo[src];if(c&&c.k===k)return c.v;
-  let v;
-  if(src==='flt'||src==='fli'){const inv=src==='fli';
-    v=comFluxo(inv,()=>records().map(r=>{const c0=r.c&&r.c[0];
-      return {src:src,d:r.date,hh:horaCiclo(r.hour),res:hxChave(r),dir:c0==='G'||c0==='R'?((c0==='G')!==inv?'c':'p'):c0==='D'?'d':'',r:r};}));
-  }else{const S=hxLabSerie();v=S?hxLabItens(src,S):[];
-    v.forEach(x=>{const c=x.o.cor;x.dir=c==='G'?'c':c==='R'?'p':'d';});}
-  v=v.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.hh<b.hh?-1:a.hh>b.hh?1:0);
-  _hnMemo[src]={k:k,v:v};return v;
-}
-/* conta uma lista: fechados, por nível, perdas, em aberto e a sequência sem Loss até agora */
-function hnConta(L){
-  const c={n:0,w:0,l:0,ab:0,niv:new Array(RESK.length-1).fill(0),seq:0,rate:0,q:L.length};
-  for(const x of L){const j=RESK.indexOf(x.res);if(j<0){c.ab++;continue;}
-    c.n++;if(x.res==='loss'){c.l++;c.seq=0;}else{c.niv[j]++;c.w++;c.seq++;}}
-  c.rate=c.n?100*c.w/c.n:0;return c;
-}
-function hnLimites(){
-  const dias=diasDoHistorico(),hoje=todayISO(),prim=dias.length?dias[dias.length-1]:hoje;
-  const de=HDE&&HDE>=prim?HDE:prim,ate=HATE&&HATE<=hoje?HATE:hoje;
-  const tudo=(!HDE&&!HATE)||(de===prim&&ate===hoje);
-  return {dias:dias,prim:prim,de:de,ate:ate,tudo:tudo};
-}
-function hnFontes(v){return v==='tod'?['flt','fli'].concat(HLB):[hnSrc(v)];}
-function hnRecorta(L,P){return P.tudo?L:L.filter(x=>x.d>=P.de&&x.d<=P.ate);}
-function hnMonta(){
-  const P=hnLimites(),k=[_memoK(),HSTR,P.tudo?'t':P.de+P.ate].join('|');
-  if(_hn&&_hn.k===k)return _hn;
-  const todas=HSTR==='tod';let itens=[];
-  hnFontes(HSTR).forEach(f=>{itens=itens.concat(hnItens(f));});
-  _hxCalMapa=(()=>{const m={};itens.forEach(x=>{if(RESK.indexOf(x.res)<0)return;const o=m[x.d]||(m[x.d]={n:0,loss:0});o.n++;if(x.res==='loss')o.loss++;});return m;})();
-  itens=hnRecorta(itens,P);
-  /* em "Todas", cada horário é de uma estratégia: 09:00 do Fluxo e 09:00 do Salto são dois */
-  const gh=new Map(),gd=new Map();
-  itens.forEach(x=>{const kh=todas?x.hh+'|'+x.src:x.hh;let a=gh.get(kh);if(!a){a={k:kh,hh:x.hh,src:x.src,L:[]};gh.set(kh,a);}a.L.push(x);
-    let b=gd.get(x.d);if(!b){b={k:x.d,L:[]};gd.set(x.d,b);}b.L.push(x);});
-  const horas=[...gh.values()],dias=[...gd.values()];
-  horas.forEach(g=>{g.c=hnConta(g.L);});
-  dias.forEach(g=>{if(todas)g.L.sort((a,b)=>a.hh<b.hh?-1:a.hh>b.hh?1:0);g.c=hnConta(g.L);});
-  const est={};hnFontes('tod').forEach(f=>{est[f]=hnConta(hnRecorta(hnItens(f),P));});
-  {const t=hnConta([]);t.niv=t.niv.map(()=>0);Object.values(est).forEach(c=>{t.n+=c.n;t.w+=c.w;t.l+=c.l;t.q+=c.q;t.ab+=c.ab;c.niv.forEach((v,i)=>{t.niv[i]+=v;});});t.rate=t.n?100*t.w/t.n:0;est.tod=t;}
-  _hn={k:k,P:P,itens:itens,horas:horas,dias:dias,porH:gh,porD:gd,est:est,c:est[hnSrc(HSTR)],nd:gd.size};
-  return _hn;
-}
-/* o ranking dos horários que passam no acerto mínimo (a mesma régua da tela inicial) */
-function hnRank(M){
-  const L=M.horas.filter(g=>g.c.n&&g.c.rate>=HXLIM-1e-9);
-  const pos=rkPosicoes(L.map(g=>({n:g.c.n,w:g.c.w,niv:g.c.niv,t:g.k})),Math.max(0,RESK.length-2));
-  M.horas.forEach(g=>{g.rk=0;});L.forEach((g,i)=>{g.rk=pos[i];});
-  return L;
-}
-
-/* ---------- pedaços de tela ---------- */
-const HN_I={
-  rank:'<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.500 3.500M12 14v3.500M8.500 20h7"/></svg>',
-  hora:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>',
-  data:'<svg viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>',
-  seta:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',ant:'<svg viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></svg>',prox:'<svg viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></svg>',
-  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',menos:'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',mais:'<svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg>',
-  olho:'<svg viewBox="0 0 24 24"><path d="M2.500 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg>',
-  lixo:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
-  ok:'<svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'};
-/* a cor de cada resultado (o Loss um tom mais claro, para ler bem no preto) */
-const hnC=k=>k==='loss'?'#FF6474':hxCor(k);
-const hnN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const hnPc=(r,n)=>n?(r>=100?'100%':(Math.floor(r*10+1e-9)/10).toFixed(1).replace('.',',')+'%'):'—';
-const hnCor=(r,n)=>!n?'#6f7682':r>=99.99?'#3EF0B4':r>=95?'#5FE3C0':r>=90?'#A9DD5C':r>=80?'#F2CC5B':'#FF9A62';
-const hnNivNome=i=>i?'G'+i:'Direto';
-const hnIco=v=>v==='tod'?(window.ESTR_ICO||{}).tod||'':v.slice(0,3)==='lb-'?LB_ICO[v.slice(3)]||'':(window.ESTR_ICO||{})[hnSrc(v)]||'';
-const hnNome=v=>v==='tod'?'Todas':OP_ESTR[hnSrc(v)][0];
-const hnCorE=v=>v==='tod'?'#E9C46A':OP_ESTR[hnSrc(v)][1];
-const hnUn=(v,n)=>v==='flt'||v==='fli'||v==='ft'||v==='fi'?(n===1?'ciclo':'ciclos'):(n===1?'entrada':'entradas');
-/* a faixa de distribuição e as células dos níveis: tocar numa célula mostra só aquele resultado */
-function hnNiveis(c,fr){
-  const v=c.niv.concat([c.l]),cor=RESK.map(hnC);
-  return '<div class="hn-fx" aria-hidden="true">'+v.map((n,i)=>n?'<u style="flex:'+n+';--c:'+cor[i]+'"></u>':'').join('')+(c.n?'':'<u class="z" style="flex:1"></u>')+'</div>'+
-    '<div class="hn-nv'+(v.length>5||c.n>9999?' hngd':'')+'" style="--n:'+v.length+';--ch:'+Math.max(...v.map(n=>hnN(n).length))+'">'+v.map((n,i)=>{const k=RESK[i];
-      return '<button type="button" data-hnfr="'+k+'" class="'+(fr===k?'on':'')+(n?'':' z')+'" style="--c:'+cor[i]+'" aria-pressed="'+(fr===k)+'"><i>'+(k==='loss'?'Loss':hnNivNome(i))+'</i><b>'+hnN(n)+'</b><em>'+(c.n?bkPct(100*n/c.n):'—')+'</em></button>';}).join('')+'</div>';
-}
-const hnTique=L=>{const u=L.filter(x=>RESK.indexOf(x.res)>=0).slice(-12);
-  return '<span class="hn-tq" title="Os últimos '+u.length+' resultados">'+u.map(x=>'<u style="--c:'+hnC(x.res)+'"></u>').join('')+'</span>';};
-const hnBarra=c=>'<span class="hn-mb">'+c.niv.concat([c.l]).map((n,i)=>n?'<u style="flex:'+n+';--c:'+hnC(RESK[i])+'"></u>':'').join('')+'</span>';
-function hnStep(attr,txt,menosOff,maisOff,nome){
-  return '<div class="hn-st" role="group" aria-label="'+nome+'"><button type="button" '+attr+'="-1" aria-label="Diminuir"'+(menosOff?' disabled':'')+'>'+HN_I.menos+'</button><b>'+txt+'</b>'+
-    '<button type="button" '+attr+'="1" aria-label="Aumentar"'+(maisOff?' disabled':'')+'>'+HN_I.mais+'</button></div>';}
-
-/* ---------- comandos ---------- */
-function hnPerTxt(P){return P.tudo?'Desde o início':P.de===P.ate?fmtShort(P.de):fmtShort(P.de)+' a '+fmtShort(P.ate);}
-function hnPintaCmd(M){
-  const esc=escAtual(),P=M.P;
-  setHTML($('#hnRail'),'<div class="hn-rt"><span>'+HN_I.hora+'</span><b>Histórico</b></div><div class="hn-rl">'+HN_ESTR.map(v=>{const c=M.est[hnSrc(v)];
-    return '<button type="button" data-hnest="'+v+'" class="'+(v===HSTR?'on':'')+(v==='tod'?' t':'')+'" style="--se:'+hnCorE(v)+'" aria-pressed="'+(v===HSTR)+'"><u>'+hnIco(v)+'</u><span>'+hnNome(v)+'</span><b style="--c:'+hnCor(c.rate,c.n)+'">'+hnPc(c.rate,c.n)+'</b></button>';}).join('')+'</div>');
-  setHTML($('#hnCmd'),
-    '<button type="button" class="hn-pl e" data-hnsh="est" style="--se:'+hnCorE(HSTR)+'" aria-haspopup="dialog"><u>'+hnIco(HSTR)+'</u><span>'+hnNome(HSTR)+'</span>'+HN_I.seta+'</button>'+
-    '<div class="hn-gs" role="group" aria-label="Até que gale">'+[0,1,2,3,4,5].map(x=>'<button type="button" data-pgesc="'+x+'" class="'+(x===esc?'on':'')+'" style="--gb:'+corGale(x)+'" aria-pressed="'+(x===esc)+'">'+(x?'G'+x:'Direto')+'</button>').join('')+'</div>'+
-    '<button type="button" class="hn-pl g" data-hnsh="gale" style="--gb:'+corGale(esc)+'" aria-haspopup="dialog"><b>'+(esc?'G'+esc:'Direto')+'</b>'+HN_I.seta+'</button>'+
-    '<button type="button" class="hn-pl p'+(P.tudo?'':' rec')+'" data-hnsh="per" aria-haspopup="dialog"><u>'+HN_I.data+'</u><span>'+(P.tudo?'<s>Desde o início</s><q>Tudo</q>':hnPerTxt(P))+'</span>'+HN_I.seta+'</button>');
-}
-function hnPintaHero(M){
-  const c=M.c,un=HSTR==='tod'?'resultados':hnUn(HSTR,2);
-  setHTML($('#hnHero'),
-    '<div class="hn-sd"><i>Acerto</i><b style="--c:'+hnCor(c.rate,c.n)+'">'+hnPc(c.rate,c.n).replace('%','<small>%</small>')+'</b></div>'+
-    '<div class="hn-ds">'+hnNiveis(c,HVX==='data'?HNFR:'')+'</div>'+
-    '<div class="hn-ft"><span><i>'+un+'</i><b>'+hnN(c.n)+'</b></span><span class="l"><i>losses</i><b>'+hnN(c.l)+'</b></span><span><i>'+(M.nd===1?'dia':'dias')+'</i><b>'+hnN(M.nd)+'</b></span></div>');
-}
-/* ---------- a lista ---------- */
-function hnLinhaHora(g){
-  const c=g.c,on=HNSEL.h===g.k,E=HSTR==='tod';
-  return '<button type="button" class="hn-r'+(on?' on':'')+'" data-hnh="'+g.k+'"'+(E?' style="--se:'+OP_ESTR[g.src][1]+'"':'')+'>'+
-    '<span class="hn-rk">'+(g.rk?rkSelo(g.rk):'')+'</span>'+
-    '<span class="hn-h"><b>'+g.hh+'</b><i>'+(E?'<em>'+OP_ESTR[g.src][0]+'</em>':c.n+' '+hnUn(HSTR,c.n))+'</i></span>'+
-    hnTique(g.L)+
-    '<span class="hn-v"><b style="--c:'+hnCor(c.rate,c.n)+'">'+hnPc(c.rate,c.n)+'</b><i>'+c.w+'/'+c.n+'</i></span></button>';
-}
-function hnLinhaDia(g){
-  const c=g.c,d=parseISO(g.k),on=HNSEL.d===g.k,j=HNFR?RESK.indexOf(HNFR):-1,nf=j<0?0:HNFR==='loss'?c.l:c.niv[j];
-  return '<button type="button" class="hn-r d'+(on?' on':'')+'" data-hnd="'+g.k+'">'+
-    '<span class="hn-dt"><b>'+p2(d.getDate())+'</b><i>'+MESES[d.getMonth()]+'</i></span>'+
-    '<span class="hn-h"><b>'+WD[d.getDay()]+(g.k===todayISO()?'<em class="hj">hoje</em>':'')+'</b><i>'+c.n+' '+(HSTR==='tod'?(c.n===1?'resultado':'resultados'):hnUn(HSTR,c.n))+'</i></span>'+
-    hnBarra(c)+
-    '<span class="hn-v">'+(HNFR?'<b style="--c:'+hnC(HNFR)+'">'+nf+'</b><i>'+(HNFR==='loss'?'Loss':hnNivNome(j))+'</i>'
-      :'<b style="--c:'+hnCor(c.rate,c.n)+'">'+hnPc(c.rate,c.n)+'</b><i>'+c.l+' Loss</i>')+'</span></button>';
-}
-/* rola sem fim: as linhas entram aos poucos, conforme a rolagem chega perto do fim */
-function hnEncher(el){const R=el._r;if(!R)return;let v=0;
-  while(R.i<R.arr.length&&(R.i<R.min||el.scrollHeight-el.scrollTop-el.clientHeight<500)&&v++<60){
-    el.insertAdjacentHTML('beforeend',R.arr.slice(R.i,R.i+30).map(R.fn).join(''));R.i=Math.min(R.arr.length,R.i+30);
-    if(!el.clientHeight)break;}}
-function hnLista(el,arr,fn,sig,vazio){
-  if(!el)return;const mesmo=el._sig===sig,prim=arr.slice(0,30).map(fn).join(''),cab=el._cab||'';
-  const h=cab+(arr.length?prim:vazio||'')+'|'+arr.length;
-  if(mesmo&&el._h2===h){hnEncher(el);return;}
-  const top=mesmo?el.scrollTop:0,min=mesmo&&el._r?el._r.i:0;
-  el.innerHTML=cab+(arr.length?prim:vazio||'');el._h2=h;el._sig=sig;el._r={arr:arr,fn:fn,i:Math.min(30,arr.length),min:min};
-  hnEncher(el);el.scrollTop=top;
-}
-const hnVazio=(t,s,b)=>'<div class="hn-vz"><b>'+t+'</b><span>'+s+'</span>'+(b||'')+'</div>';
-function hnPintaLista(M){
-  setHTML($('#hnTabs'),[['rank','Ranking'],['hora','Horários'],['data','Dias']].map(([k,t])=>
-    '<button type="button" role="tab" data-hnvx="'+k+'" class="'+(HVX===k?'on':'')+'" aria-selected="'+(HVX===k)+'">'+HN_I[k]+'<span>'+t+'</span></button>').join(''));
-  const RK=hnRank(M),el=$('#hnLst'),ctl=$('#hnCtl');let arr=[],fn=hnLinhaHora,vazio='';
-  const semNada=!M.itens.length;
-  const vz0=hnVazio(M.P.tudo?'Nada catalogado ainda':'Nada neste período',M.P.tudo?'Os resultados aparecem aqui assim que você catalogar velas.':'Escolha outro período para ver os resultados.',
-    M.P.tudo?'<button type="button" data-hnir="registro">Ir para o Registro</button>':'<button type="button" data-hntudo="1">Desde o início</button>');
-  if(HVX==='data'){
-    fn=hnLinhaDia;arr=M.dias.slice().reverse();
-    if(HNFR){const j=RESK.indexOf(HNFR);arr=arr.filter(g=>HNFR==='loss'?g.c.l:g.c.niv[j]);}
-    if(HNORD!=='rec')arr=arr.filter(g=>g.c.n).sort((a,b)=>(HNORD==='mel'?b.c.rate-a.c.rate:a.c.rate-b.c.rate)||b.c.n-a.c.n||(a.k<b.k?1:-1));
-    setHTML(ctl,'<div class="hn-sg" role="group" aria-label="Ordem dos dias">'+[['rec','Recentes'],['mel','Melhores'],['pio','Piores']].map(([k,t])=>
-      '<button type="button" data-hnord="'+k+'" class="'+(HNORD===k?'on':'')+'" aria-pressed="'+(HNORD===k)+'">'+t+'</button>').join('')+'</div>'+
-      (HNFR?'<button type="button" class="hn-tag" data-hnfr="'+HNFR+'" style="--c:'+hnC(HNFR)+'">Só '+(HNFR==='loss'?'Loss':hnNivNome(RESK.indexOf(HNFR)))+HN_I.x+'</button>':'<span class="hn-ct"><b>'+arr.length+'</b> '+(arr.length===1?'dia':'dias')+'</span>'));
-    vazio=semNada?vz0:hnVazio('Nenhum dia com esse resultado','','<button type="button" data-hnfr="'+HNFR+'">Ver todos</button>');
-  }else{
-    const melhor=M.horas.reduce((a,g)=>g.c.n?Math.max(a,g.c.rate):a,0),alvo=Math.floor(melhor);
-    const lim=hnStep('data-hnlim','<span id="hnLimV">'+HXLIM+'%</span>',HXLIM<=0,HXLIM>=100,'Acerto mínimo');
-    if(HVX==='rank'){
-      arr=RK.slice().sort((a,b)=>a.rk-b.rk);if(HXTOP)arr=arr.slice(0,HXTOP);
-      setHTML(ctl,lim+hnStep('data-hntop',HXTOP?'<small>Top</small>'+HXTOP:'Todos',HXTOP===HX_TOPS[1],HXTOP===0,'Quantos do ranking')+'<span class="hn-ct"><b>'+arr.length+'</b> <s>'+(arr.length===1?'horário':'horários')+'</s></span>');
-    }else{
-      const hs={};RK.forEach(g=>{const h=g.hh.slice(0,2),o=hs[h]||(hs[h]={n:0,w:0});o.n+=g.c.n;o.w+=g.c.w;});
-      const L=Object.keys(hs).sort(),sel=HVXH!=='tod'&&hs[HVXH]?HVXH:'tod';
-      arr=RK.filter(g=>sel==='tod'||g.hh.slice(0,2)===sel).sort((a,b)=>a.hh<b.hh?-1:a.hh>b.hh?1:a.rk-b.rk);
-      const fita=ctl.querySelector('.hn-hs'),x=fita?fita.scrollLeft:0,antes=ctl.__h;
-      setHTML(ctl,lim+'<div class="hn-hs" role="group" aria-label="Hora"><button type="button" data-hnhr="tod" class="t'+(sel==='tod'?' on':'')+'">Todas</button>'+
-        L.map(h=>{const o=hs[h],r=100*o.w/o.n;return '<button type="button" data-hnhr="'+h+'" class="'+(sel===h?'on':'')+'" style="--c:'+hnCor(r,o.n)+'">'+h+'h</button>';}).join('')+'</div>');
-      const f2=ctl.querySelector('.hn-hs');
-      if(f2&&ctl.__h!==antes){f2.scrollLeft=x;const b=f2.querySelector('.on');if(b){const a=b.offsetLeft-f2.offsetLeft;if(a<f2.scrollLeft+8||a+b.offsetWidth>f2.scrollLeft+f2.clientWidth-8)f2.scrollLeft=a-f2.clientWidth/2+b.offsetWidth/2;}}
-    }
-    vazio=semNada?vz0:hnVazio('Nenhum horário com '+HXLIM+'%'+(HXLIM<100?' ou mais':''),'O melhor horário tem '+hnPc(melhor,1)+'.','<button type="button" data-hnpoe="'+alvo+'">Mostrar a partir de '+alvo+'%</button>');
-  }
-  _hnVis=arr;
-  /* no PC o extrato nunca fica vazio: sem escolha válida, abre o primeiro da lista */
-  const t=HVX==='data'?'d':'h',G=t==='d'?M.porD:M.porH,s=HNSEL[t];
-  const vale=s&&G.has(s)&&(arr.some(g=>g.k===s)||HNFIX===s);
-  if(!vale){HNSEL[t]=arr.length?arr[0].k:null;HNFIX=null;if(HNAB)hnFechaDet();}
-  hnLista(el,arr,fn,[HVX,HSTR,M.P.de,M.P.ate,HXLIM,HXTOP,HVXH,HNORD,HNFR,D.active,escAtual()].join('|'),vazio);
-}
-/* ---------- o extrato ---------- */
-function hnVelas(x,N){
-  let cel='';
-  if(x.r){const r=x.r,alvo=r.result&&r.result!=='anulada'?(r.result==='direct'?1:r.result==='loss'?N-1:+r.result.slice(4)+1):-1;
-    for(let i=0;i<N;i++){const c=r.c[i],v=velaEm(r.date,r.q,r.k+i),fech=!c&&!negociavel(v.date,v.hour);
-      const t=(i===0?'Referência':i===1?'Entrada':'Gale '+(i-1))+' · '+rotVela(r.hour,i)+(c==='G'?' · verde':c==='R'?' · vermelha':c==='D'?' · doji':fech?' · mercado fechado':' · sem registro');
-      cel+='<button type="button" class="pip hn-p'+(c==='G'?' g':c==='R'?' r':c==='D'?' d':fech?' fechado':' vazio')+(i===alvo?' al':'')+(alvo>=0&&i>alvo?' ps':'')+'" data-e="'+v.date+'|'+v.hour+'|'+v.idx+'" title="'+t+'" aria-label="'+t+'"><span>'+(c==='D'?'◆':'')+'</span></button>';}
-  }else{const alvo=hxLabAlvo(x);cel='<span class="hn-p nd"></span>';
-    x.cs.forEach((c,i)=>{const t=(i?'Gale '+i:'Entrada')+(c==='G'?' · verde':c==='R'?' · vermelha':c==='D'?' · doji':' · sem registro');
-      cel+='<span class="pip hn-p'+(c==='G'?' g':c==='R'?' r':c==='D'?' d':' vazio')+(i===alvo?' al':'')+(alvo>=0&&i>alvo?' ps':'')+'" title="'+t+'"><span>'+(c==='D'?'◆':'')+'</span></span>';});}
-  return cel;
-}
-const HN_RES={open:'Aberta',anulada:'Doji',semop:'Fechou antes',incerta:'Falta vela'};
-function hnLinhaDet(porDia,N){return x=>{
-  const d=porDia?null:parseISO(x.d),k=x.res;
-  return '<div class="hn-l k-'+k+'" style="--c:'+hnC(k)+'"><span class="hn-l1">'+(porDia?'<b>'+x.hh+'</b>'+(HSTR==='tod'?'<i style="color:'+OP_ESTR[x.src][1]+'">'+OP_ESTR[x.src][0].replace('tradicional','trad.').replace('inverso','inv.')+'</i>':'')
-      :'<b>'+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'</b><i>'+(x.d===todayISO()?'hoje':WD[d.getDay()])+'</i>')+'</span>'+
-    '<span class="hn-dr '+(x.dir||'')+'" title="'+(x.dir==='c'?'CALL':x.dir==='p'?'PUT':x.dir==='d'?'Doji: a 1ª cor decide':'')+'">'+(x.dir==='c'?'▲':x.dir==='p'?'▼':x.dir==='d'?'◆':'')+'</span>'+
-    '<span class="hn-vs">'+hnVelas(x,N)+'</span><span class="hn-rs">'+(HN_RES[k]||HX_NOME[k]||k)+'</span>'+
-    (x.r?'<button type="button" class="hn-ol" data-view="'+x.r.date+'|'+x.r.hour+'" data-src="'+x.src+'" aria-label="Ver o ciclo" title="Ver o ciclo">'+HN_I.olho+'</button>':'<span class="hn-ol"></span>')+'</div>';};}
-function hnPintaDet(M){
-  const el=$('#hnDet'),t=HVX==='data'?'d':'h',k=HNSEL[t],g=k?(t==='d'?M.porD:M.porH).get(k):null;
-  if(!g){setHTML(el,'<div class="hn-vz m">'+HN_I.hora+'<b>Extrato</b><span>Toque num item da lista para ver tudo dele aqui.</span></div>');return;}
-  const c=g.c,N=passosCiclo(),fx=t==='d'?g.L.some(x=>x.r):!!g.L[0].r,i=_hnVis.indexOf(g),src=t==='h'?g.src:hnSrc(HSTR);
-  const d=t==='d'?parseISO(k):null,cor=t==='h'?OP_ESTR[g.src][1]:hnCorE(HSTR);
-  const sub=t==='h'?'<em>'+hnIco(g.src)+OP_ESTR[g.src][0]+'</em>':'<em>'+hnIco(HSTR)+(HSTR==='tod'?'Todas as estratégias':hnNome(HSTR))+'</em>';
-  const kpi=(r,v,cl,co)=>'<span class="'+(cl||'')+'"><i>'+r+'</i><b'+(co?' style="color:'+co+'"':'')+'>'+v+'</b></span>';
-  const un=t==='d'&&HSTR==='tod'?'Resultados':(u=>u.charAt(0).toUpperCase()+u.slice(1))(hnUn(src,2));
-  const h='<div class="hn-dh" style="--se:'+cor+'"><button type="button" class="hn-b x" data-hnfecha="1" aria-label="Fechar">'+HN_I.seta+'</button>'+
-      (t==='h'&&g.rk?rkSelo(g.rk):t==='d'?'<span class="hn-dt"><b>'+p2(d.getDate())+'</b><i>'+MESES[d.getMonth()]+'</i></span>':'')+
-      '<div class="hn-dn"><b>'+(t==='h'?g.hh:VX_WD[d.getDay()])+'</b>'+sub+'</div>'+
-      '<div class="hn-np"><button type="button" class="hn-b" data-hnpasso="-1" aria-label="Anterior"'+(i>0?'':' disabled')+'>'+HN_I.ant+'</button><button type="button" class="hn-b" data-hnpasso="1" aria-label="Próximo"'+(i>=0&&i<_hnVis.length-1?'':' disabled')+'>'+HN_I.prox+'</button></div></div>'+
-    '<div class="hn-kp">'+kpi('Acerto',hnPc(c.rate,c.n),'',hnCor(c.rate,c.n))+kpi(un,c.w+'<small>/'+c.n+'</small>')+kpi('Losses',c.l,c.l?'l':'z')+kpi('Sem Loss há',c.seq,'s')+'</div>'+
-    '<div class="hn-dv">'+hnNiveis(c,HNFR)+'</div>'+
-    '<div class="hn-lh" style="--np:'+N+'"><span>'+(t==='h'?'Data':'Hora')+'</span><span></span><span class="hn-vs">'+Array.from({length:N},(_,j)=>'<i>'+(j===0?(fx?'Ref':''):j===1?'Ent':'G'+(j-1))+'</i>').join('')+'</span><span class="r">Resultado</span><span></span></div>'+
-    '<div class="hn-scr" id="hnExt" style="--np:'+N+'" tabindex="-1"></div>';
-  /* a mesma pintura mantém a rolagem; outra escolha começa do topo */
-  const sig=k+'|'+HNFR+'|'+escAtual()+'|'+D.active+'|'+HSTR,ant=$('#hnExt'),st=ant&&ant._sig===sig?{t:ant.scrollTop,i:ant._r?ant._r.i:0}:null;
-  if(el.__h!==h){el.__h=h;el.innerHTML=h;if(st){const n=$('#hnExt');n._sig=sig;n._r={i:st.i};}}
-  let L=g.L.slice().reverse();if(HNFR)L=L.filter(x=>x.res===HNFR);
-  const ext=$('#hnExt');
-  hnLista(ext,L,hnLinhaDet(t==='d',N),sig,hnVazio('Nenhum '+(HNFR==='loss'?'Loss':HNFR?hnNivNome(RESK.indexOf(HNFR)):'resultado')+' aqui','',HNFR?'<button type="button" data-hnfr="'+HNFR+'">Ver todos</button>':''));
-  if(st&&ext.scrollTop!==st.t)ext.scrollTop=st.t;
-}
-/* ---------- a folha de escolha (estratégia, gale, período) ---------- */
-function hnPintaFolha(M){
-  const el=$('#hnSh'),app=$('#hnApp');app.classList.toggle('sh',!!HNSH);el.className='hn-sh'+(HNSH?' on '+HNSH:'');
-  if(!HNSH)return;
-  const cab=t=>'<div class="hn-shh"><b>'+t+'</b><button type="button" class="hn-b" data-hnshx="1" aria-label="Fechar">'+HN_I.x+'</button></div>';
-  let h='';
-  if(HNSH==='est')h=cab('Estratégia')+'<div class="hn-op">'+HN_ESTR.map(v=>{const c=M.est[hnSrc(v)];
-    return '<button type="button" data-hnest="'+v+'" class="'+(v===HSTR?'on':'')+(v==='tod'?' t':'')+'" style="--se:'+hnCorE(v)+'"><u>'+hnIco(v)+'</u><span><b>'+hnNome(v)+'</b><i>'+hnN(c.n)+' '+(v==='tod'?'resultados':hnUn(v,c.n))+'</i></span><em style="--c:'+hnCor(c.rate,c.n)+'">'+hnPc(c.rate,c.n)+'</em></button>';}).join('')+'</div>';
-  else if(HNSH==='gale')h=cab('Até que gale')+'<div class="hn-gl">'+[0,1,2,3,4,5].map(x=>'<button type="button" data-pgesc="'+x+'" class="'+(x===escAtual()?'on':'')+'" style="--gb:'+corGale(x)+'"><b>'+(x?'G'+x:'Direto')+'</b><i>'+escEntradas(x)+(x?' entradas':' entrada')+'</i></button>').join('')+'</div>';
-  else{const P=M.P,cat={};P.dias.forEach(d=>{cat[d]=1;});
-    if(!HCALM)HCALM=(HPEND||P.ate).slice(0,7);
-    h=cab('Período')+'<div class="opc" id="histCal">'+calHTML({prim:P.prim,de:HDE,ate:HATE,pend:HPEND,calm:HCALM,mapa:_hxCalMapa,cat:cat,leg:['sem perda','com perda','sem fechados']})+'</div>'+
-      (HSTR==='ft'||HSTR==='fi'?'<button type="button" class="hn-del" id="histDel">'+HN_I.lixo+'Apagar '+(P.tudo?'todo o histórico':'este período')+'</button>':'');}
-  setHTML(el,h);
-}
-/* ---------- desenhar tudo ---------- */
-function renderHist(){
-  const M=hnMonta();
-  $('#hnApp').style.setProperty('--np',passosCiclo());
-  if(HNFR&&RESK.indexOf(HNFR)<0)HNFR='';      /* um resultado que não existe no gale de agora sai do filtro */
-  hnPintaCmd(M);hnPintaHero(M);hnPintaLista(M);hnPintaDet(M);hnPintaFolha(M);
-  $('#hnApp').classList.toggle('ab',HNAB);
-  hnMede();
-}
-/* a altura: do fim do topo fixo até a barra de baixo, sem a página rolar */
-function hnMede(){
-  const a=$('#hnApp');if(!a||!a.offsetParent)return;
-  const tp=document.querySelector('.top'),tb=$('#tabbar'),t=tp?tp.offsetHeight:0,b=tb&&tb.offsetParent!==null||tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0;
-  const cs=getComputedStyle($('#p-hist')),h=innerHeight-t-b-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const v=Math.max(b?440:480,Math.floor(h))+'px';
-  if(a._mh!==v){a._mh=v;a.style.setProperty('--hn-h',v);document.documentElement.style.setProperty('--hn-tb',b+'px');}
-  document.documentElement.style.setProperty('--hn-tb',b+'px');
-  [$('#hnLst'),$('#hnExt')].forEach(e=>{if(e)hnEncher(e);});
-}
-addEventListener('resize',()=>{if(VIEW==='hist')hnMede();});
-if(window.ResizeObserver){const ro=new ResizeObserver(()=>hnMede());ro.observe($('#hnApp'));const tp=document.querySelector('.top');if(tp)ro.observe(tp);}
-/* ---------- abrir e fechar por cima (celular): o botão Voltar do aparelho também fecha ---------- */
-const hnCel=()=>matchMedia('(max-width:759.98px)').matches;
-function hnEmpilha(){if(hnCel()&&!(history.state&&history.state.hn)){try{history.pushState({hn:1},'');}catch(e){}}}
-function hnDesempilha(){if(history.state&&history.state.hn&&!HNAB&&!HNSH){try{history.back();}catch(e){}}}
-function hnFechaDet(semVoltar){if(!HNAB)return;HNAB=false;HNFIX=null;$('#hnApp').classList.remove('ab');if(!semVoltar)hnDesempilha();}
-function hnFechaFolha(semVoltar){if(!HNSH)return;HNSH='';HPEND='';HCALM='';hnPintaFolha(_hn);if(!semVoltar)hnDesempilha();}
-addEventListener('popstate',()=>{if(HNSH){hnFechaFolha(true);if(HNAB)hnEmpilha();}else hnFechaDet(true);});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||VIEW!=='hist'||document.querySelector('.ovl.on'))return;if(HNSH)hnFechaFolha();else if(HNAB)hnFechaDet();});
-function hnEscolhe(t,k){HNSEL[t]=k;HNFIX=null;vibrar(5);
-  document.querySelectorAll('#hnLst .hn-r').forEach(r=>r.classList.toggle('on',(t==='h'?r.dataset.hnh:r.dataset.hnd)===k));
-  $('#hnLst')._h2='';                 /* a escolha muda a linha acesa: a próxima pintura confere */
-  if(t==='h'&&HNFR)HNFR='';
-  hnPintaDet(_hn);const x=$('#hnExt');if(x)x.scrollTop=0;
-  if(!HNAB){HNAB=true;hnEmpilha();}$('#hnApp').classList.add('ab');}
-/* vem de outra tela: abre o extrato daquele horário, mesmo que ele não passe no acerto mínimo */
-function histAbrirHora(ent,estr){
-  if(estr&&HN_ESTR.indexOf(estr)>=0){HSTR=estr;hnGrava('fx.h.estr',estr);}
-  if(HSTR==='tod')HSTR='ft';
-  HVX='hora';HVXH=ent.slice(0,2);HNFR='';HNSH='';HNSEL.h=ent;HNFIX=ent;HNAB=false;
-  go('hist');renderHist();
-  if(_hn.porH.has(ent)){HNAB=true;hnEmpilha();$('#hnApp').classList.add('ab');}
-}
-/* ---------- toques ---------- */
-let _hnT=0,_hnR=0;
-function hnLimPasso(d){const v=Math.max(0,Math.min(100,HXLIM+d));if(v===HXLIM)return false;HXLIM=v;hnGrava('fx.h.lim',v);
-  const b=$('#hnLimV');if(b)b.textContent=v+'%';
-  document.querySelectorAll('[data-hnlim]').forEach(x=>{x.disabled=+x.dataset.hnlim<0?v<=0:v>=100;});vibrar(5);return true;}
-function hnLimFim(){clearInterval(_hnT);clearTimeout(_hnT);clearTimeout(_hnR);_hnR=setTimeout(()=>{$('#hnCtl').__h='';renderHist();},140);}
-$('#hnApp').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hnlim]');if(!b||b.disabled||e.button>0)return;e.preventDefault();
-  const d=+b.dataset.hnlim;clearTimeout(_hnR);hnLimPasso(d);
-  _hnT=setTimeout(()=>{_hnT=setInterval(()=>{if(!hnLimPasso(d))clearInterval(_hnT);},70);},380);
-  const solta=()=>{removeEventListener('pointerup',solta);removeEventListener('pointercancel',solta);hnLimFim();};
-  addEventListener('pointerup',solta);addEventListener('pointercancel',solta);});
-$('#hnApp').addEventListener('keydown',e=>{const b=e.target.closest('[data-hnlim]');if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();if(hnLimPasso(+b.dataset.hnlim))hnLimFim();});
-$('#hnApp').addEventListener('click',e=>{
-  const q=s=>e.target.closest(s);let b;
-  if(q('[data-hnlim]'))return;
-  if(q('#hnVeu')){if(HNSH)hnFechaFolha();else hnFechaDet();return;}
-  if(q('[data-hnshx]')){hnFechaFolha();return;}
-  if((b=q('[data-hnsh]'))){const v=b.dataset.hnsh;if(HNSH===v){hnFechaFolha();return;}HNSH=v;HPEND='';HCALM='';vibrar(6);hnEmpilha();hnPintaFolha(_hn);return;}
-  if((b=q('[data-hnest]'))){const v=b.dataset.hnest;vibrar(6);if(v!==HSTR){HSTR=v;hnGrava('fx.h.estr',v);HNFR='';HNSEL={h:null,d:HNSEL.d};HNFIX=null;}hnFechaFolha();renderHist();return;}
-  if(q('[data-pgesc]')){if(HNSH)hnFechaFolha();return;}          /* a troca do gale é da plataforma inteira */
-  if((b=q('[data-hnvx]'))){const v=b.dataset.hnvx;if(v===HVX)return;HVX=v;hnGrava('fx.h.vx',v);HNFR='';HNFIX=null;vibrar(6);renderHist();return;}
-  if((b=q('[data-hntop]'))){if(b.disabled)return;const seq=[0].concat(HX_TOPS.slice(1).reverse()),j=seq.indexOf(HXTOP),n=Math.max(0,Math.min(seq.length-1,j-(+b.dataset.hntop)));
-    if(n!==j){HXTOP=seq[n];hnGrava('fx.h.top',HXTOP);vibrar(5);renderHist();}return;}
-  if((b=q('[data-hnhr]'))){HVXH=b.dataset.hnhr;hnGrava('fx.h.vxh',HVXH);vibrar(5);renderHist();return;}
-  if((b=q('[data-hnord]'))){HNORD=b.dataset.hnord;hnGrava('fx.h.ord',HNORD);vibrar(5);renderHist();return;}
-  if((b=q('[data-hnpoe]'))){HXLIM=+b.dataset.hnpoe;hnGrava('fx.h.lim',HXLIM);vibrar(6);renderHist();return;}
-  if((b=q('[data-hnfr]'))){const k=b.dataset.hnfr;HNFR=HNFR===k?'':k;vibrar(6);
-    /* no resumo de cima, filtrar é olhar os dias que tiveram aquele resultado */
-    if(q('#hnHero')&&HVX!=='data'&&HNFR){HVX='data';hnGrava('fx.h.vx','data');}
-    renderHist();return;}
-  if(q('[data-hntudo]')){HDE='';HATE='';renderHist();return;}
-  if((b=q('[data-hnir]'))){go(b.dataset.hnir);return;}
-  if(q('[data-hnfecha]')){hnFechaDet();return;}
-  if((b=q('[data-hnpasso]'))){const t=HVX==='data'?'d':'h',i=_hnVis.findIndex(g=>g.k===HNSEL[t])+(+b.dataset.hnpasso),g=_hnVis[i];if(!g)return;const f=HNFR;hnEscolhe(t,g.k);
-    if(f&&t==='h'){HNFR=f;hnPintaDet(_hn);}
-    const l=$('#hnLst').querySelector('.hn-r.on');if(l)l.scrollIntoView({block:'nearest'});return;}
-  if((b=q('[data-hnh]'))){hnEscolhe('h',b.dataset.hnh);return;}
-  if((b=q('[data-hnd]'))){hnEscolhe('d',b.dataset.hnd);return;}
-  if((b=q('.pip[data-e]'))){const a=b.dataset.e.split('|');editCandle(a[0],+a[1],+a[2]);return;}
-  if((b=q('[data-view]'))){const a=b.dataset.view.split('|');comFluxo(b.dataset.src==='fli',()=>showCandles(a[0],+a[1]));return;}
-  if(q('#histDel')){hnApagar();return;}
-  /* o calendário: o 1º toque marca o começo, o 2º o fim */
-  if(!q('#histCal'))return;
-  if(q('[data-opaplica]')){hnFechaFolha();return;}
-  const cn=q('[data-calnav]');
-  if(cn){if(cn.disabled)return;const [y,m]=HCALM.split('-').map(Number),d0=new Date(y,m-1+(+cn.dataset.calnav),1);HCALM=d0.getFullYear()+'-'+p2(d0.getMonth()+1);hnPintaFolha(_hn);return;}
-  const cd=q('[data-cald]');
-  if(cd){if(cd.disabled)return;const dt=cd.dataset.cald;if(!HPEND){HPEND=dt;hnPintaFolha(_hn);return;}
-    let a=HPEND,z=dt;if(a>z){const t=a;a=z;z=t;}HDE=a;HATE=z;HPEND='';renderHist();return;}
-  const cp=q('[data-calpre]');
-  if(cp){const k=cp.dataset.calpre,hoje=todayISO();HPEND='';
-    if(k==='tudo'){HDE='';HATE='';}
-    else if(k==='mes'){HDE=hoje.slice(0,8)+'01';HATE=hoje;}
-    else if(k==='ant'){const d0=new Date(+hoje.slice(0,4),+hoje.slice(5,7)-2,1),d1=new Date(+hoje.slice(0,4),+hoje.slice(5,7)-1,0);
-      HDE=d0.getFullYear()+'-'+p2(d0.getMonth()+1)+'-01';HATE=d1.getFullYear()+'-'+p2(d1.getMonth()+1)+'-'+p2(d1.getDate());}
-    else{HDE=addDays(hoje,-(+k-1));HATE=hoje;}
-    HCALM=(HATE||hoje).slice(0,7);renderHist();return;}
-});
-/* a lista e o extrato completam as linhas ao rolar; a fita das horas anda com a roda do mouse */
-$('#hnApp').addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('hn-scr'))hnEncher(e.target);},{capture:true,passive:true});
-$('#hnApp').addEventListener('wheel',e=>{const f=e.target.closest('.hn-hs');if(!f||Math.abs(e.deltaX)>Math.abs(e.deltaY)||f.scrollWidth<=f.clientWidth)return;e.preventDefault();f.scrollLeft+=e.deltaY;},{passive:false});
-/* passar o mouse marca o intervalo antes do 2º toque */
-$('#hnApp').addEventListener('mouseover',e=>{if(!HPEND)return;const c=e.target.closest('#histCal [data-cald]'),h=c?c.dataset.cald:HPEND,a=h<HPEND?h:HPEND,b=h<HPEND?HPEND:h;
-  document.querySelectorAll('#histCal [data-cald]').forEach(x=>{const d=x.dataset.cald;x.classList.toggle('in',d>=a&&d<=b);x.classList.toggle('pt',d===a||d===b);});});
-/* arrastar a folha ou o extrato para baixo fecha (celular) */
-(()=>{let y0=null,el=null,dy=0;
-  $('#hnApp').addEventListener('touchstart',e=>{const c=e.target.closest('.hn-dh,.hn-shh');if(!c||!hnCel()||e.target.closest('button'))return;el=c.closest('.hn-dp,.hn-sh');y0=e.touches[0].clientY;dy=0;},{passive:true});
-  $('#hnApp').addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);el.style.transition='none';el.style.transform='translateY('+dy+'px)';},{passive:true});
-  const fim=()=>{if(y0==null)return;y0=null;el.style.transition='';el.style.transform='';if(dy>90){if(el.id==='hnSh')hnFechaFolha();else hnFechaDet();}};
-  $('#hnApp').addEventListener('touchend',fim);$('#hnApp').addEventListener('touchcancel',fim);})();
-/* apagar o período escolhido (só os ciclos do Fluxo são registros; as outras estratégias são contas em cima deles) */
-function hnApagar(){
+$('#histFiltBtn').onclick=()=>{
+  const pn=$('#histPn'),on=!pn.classList.contains('filt-on');
+  pn.classList.toggle('filt-on',on);$('#histFiltBtn').setAttribute('aria-expanded',on);
+};
+$('#histDel').onclick=()=>{
   if(soLeitura())return;
-  const P=hnLimites(),vis={},alvos=[];
-  records().forEach(r=>{if(!P.tudo&&(r.date<P.de||r.date>P.ate))return;const k=r.date+'|'+r.q;if(!vis[k]){vis[k]=1;alvos.push({date:r.date,hour:r.q});}});
-  if(!alvos.length){toast('Não há registros nesse período.');return;}
-  const ds=alvos.map(a=>a.date).sort();
-  hnFechaFolha();
-  confirmBox('Apagar '+alvos.length+' registro(s)','Vai apagar tudo de <b>'+fmtDate(ds[0])+'</b> a <b>'+fmtDate(ds[ds.length-1])+'</b>, no par <b>'+A().name+'</b>, em todas as estratégias. Os outros pares não são afetados.<br><br>Dá para desfazer logo depois, pelo aviso que aparece no rodapé.',
-    ()=>{const bk=apagarHoras(alvos);if(bk)toast(bk.length+' registro(s) apagados.','Desfazer',()=>restaurarHoras(bk));});
+  const alvos=histVisiveis.slice();
+  if(!alvos.length){toast('Não há registros no filtro atual.');return;}
+  const de=alvos.map(a=>a.date).sort()[0],ate=alvos.map(a=>a.date).sort().slice(-1)[0];
+  confirmBox('Apagar '+alvos.length+' registro(s)',
+    'Vai apagar tudo que está aparecendo agora — de <b>'+fmtDate(de)+'</b> a <b>'+fmtDate(ate)+'</b>, '+
+    'no par <b>'+A().name+'</b>. Os outros pares não são afetados.<br><br>'+
+    'Dá para desfazer logo depois, pelo aviso que aparece no rodapé.',
+    ()=>{
+      const bk=apagarHoras(alvos);
+      if(bk)toast(bk.length+' registro(s) apagados.','Desfazer',()=>restaurarHoras(bk));
+    });
+};
+$('#tblHist').onclick=e=>{
+  const del=e.target.closest('[data-delh]');
+  if(del&&soLeitura())return;
+  if(del){
+    const a=del.dataset.delh.split('|');
+    const bk=apagarHoras([{date:a[0],hour:+a[1]}]);
+    if(bk)toast(fmtDate(a[0])+' · '+horaCiclo(+a[1])+' apagado.','Desfazer',()=>restaurarHoras(bk));
+    return;
+  }
+  const pip=e.target.closest('.pip');
+  if(pip&&pip.dataset.e){const a=pip.dataset.e.split('|');editCandle(a[0],+a[1],+a[2]);return;}
+  const v=e.target.closest('[data-view]');
+  if(v){const a=v.dataset.view.split('|');comFluxo(HSTR==='fi',()=>showCandles(a[0],+a[1]));}
+};
+['#histRes','#histOrder'].forEach(s=>$(s).onchange=renderHist);
+/* a busca guarda só os dígitos (até 4): 1455 aparece como 14:55; 14 traz a hora toda; 145 traz 14:50 a 14:59 */
+function hxDigitos(v){let d=String(v||'').replace(/\D/g,'').slice(0,4);if(d.length===1&&d>'2')d='0'+d;return d;}
+function hxPintaDigitos(){const inp=$('#histSearch');const d=hxDigitos(inp.value);if(inp.value!==d)inp.value=d;}
+/* ver por data ou por horário */
+$('#histBusca').addEventListener('click',e=>{
+  const b=e.target.closest('[data-hvx]');if(!b)return;const v=b.dataset.hvx;if(v===HVX)return;
+  HVX=v;try{localStorage.setItem('fx.h.vx',v);}catch(x){}vibrar(6);renderHist();
+});
+$('#histSearch').oninput=()=>{hxPintaDigitos();renderHist();};
+/* a linha de baixo: o que está sendo mostrado */
+function hxBuscaInfo(nd,nl,un,nh){
+  const q=$('#histSearch').value.trim(),box=$('#histBusca'),info=$('#histBuscaInfo');if(!box||!info)return;
+  box.classList.toggle('on',!!q);
+  const n=(x,u)=>'<b>'+x+'</b> '+u;
+  hxPintaDigitos();
+  if(q){const d=hxDigitos(q);
+    const rot=d.length===4?d.slice(0,2)+':'+d.slice(2):d.length===3?d.slice(0,2)+':'+d[2]+'0 a '+d.slice(0,2)+':'+d[2]+'9':d.length===2?'das '+d+'h':d+'…';
+    info.innerHTML=nl?'<span class="hxs-q">'+rot+'</span>'+n(nl,nl===1?un[0]:un[1])+' em '+n(nd,nd===1?'dia':'dias')
+      :'<span class="hxs-q z">'+rot+'</span>nada encontrado nesse horário';}
+  else info.innerHTML=n(nd,nd===1?'dia':'dias')+'<i>·</i>'+n(nl,nl===1?un[0]:un[1])+
+    (HVX==='hora'?'<i>·</i>'+n(nh,nh===1?'horário':'horários')+'<i>·</i><span>toque num horário para ver o histórico dele, dia a dia</span>':'<i>·</i><span>toque num dia para ver os resultados</span>');
 }
 function showCandles(date,hour){
   const o=cicloDe(date,sQ(hour),sK(hour)),c=o.c,res=o.result;
@@ -16606,7 +16716,10 @@ function renderRecortes(list){
 /* no MHI, tocar num horário abre o histórico daquele horário, dia a dia */
 function aqHistHora(s){
   const ent=horaCiclo(s);
-  histAbrirHora(ent,QSTR);
+  HSTR=QSTR;try{localStorage.setItem('fx.h.estr',HSTR);}catch(x){}
+  const sel=$('#histRes');if(sel)sel.value='';
+  go('hist');HVX='hora';HVXH=ent.slice(0,2);HVX_ABERTOS.add(ent);renderHist();
+  setTimeout(()=>{const c=document.querySelector('#tblHist .vxh[data-vx="'+ent+'"]');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});},120);
 }
 /* cliques da Análise: estratégia, dia da semana, ordem da lista, atalho para outra aba */
 $('#p-quant').addEventListener('click',e=>{
@@ -25399,7 +25512,9 @@ document.addEventListener('click',e=>{
   if(gh){
     const a=gh.dataset.gdhist.split('|'),k=+a[0],h=+a[1];
     const ent=horaCiclo(h*NV+k);
-    fecharGate();histAbrirHora(ent,HSTR==='fi'?'fi':'ft');
+    fecharGate();go('hist');
+    HVX='hora';HVXH=ent.slice(0,2);HVX_ABERTOS.add(ent);renderHist();
+    setTimeout(()=>{const c=document.querySelector('#tblHist .vxh[data-vx="'+ent+'"]');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});},120);
     toast('Histórico das entradas das '+ent+', dia a dia.');
     return;
   }
@@ -25723,7 +25838,7 @@ function marcarSegs(){try{hzPintar();}catch(e){}
   if(rd){const r=refAtual();let h='';for(let i=0;i<NV;i++)h+='<u'+(i===r?' class="on"':i<r?' class="ps"':'')+'></u>';rd.innerHTML=h;}
   const el=$('#escLad');
   if(el){let h='';for(let i=0;i<=GMAX;i++)h+='<u style="--h:'+(30+i*14)+'%;--gb:'+corGale(i)+'"'+(i<=e?' class="on"':'')+'></u>';el.innerHTML=h;}
-  [['#p-quant>.ph',''],['#p-registro>.ph',''],['#p-lab>.ph',''],['#p-conf>.ph',''],['#pnNext','pg-gale-mob']].forEach(([sel,cls])=>{
+  [['#p-hist>.ph',''],['#p-quant>.ph',''],['#p-registro>.ph',''],['#p-lab>.ph',''],['#p-conf>.ph',''],['#pnNext','pg-gale-mob']].forEach(([sel,cls])=>{
     const ph=document.querySelector(sel);if(!ph)return;
     let g=ph.querySelector(':scope>.pg-gale');
     if(!g){g=document.createElement('div');g.className='d2-gale pg-gale'+(cls?' '+cls:'');g.setAttribute('role','group');g.setAttribute('aria-label','Até que gale');
