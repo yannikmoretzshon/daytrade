@@ -10911,6 +10911,15 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
   .lm-tab.g3 .lm-tr .tr{justify-self:end!important}
 }
 </style>
+<style>
+/* mercado fechado a partir de uma vela: ✕ no lugar da cor, sem pedido de catalogação */
+.step.fech{opacity:.55}
+.step.fech .st{color:var(--faint)}
+.fh.fech{opacity:.55}
+.fh-v i.x{background:none!important;box-shadow:inset 0 0 0 1px var(--faint)!important}
+.fech-btn{margin-left:auto;padding:5px 10px;border-radius:9px;border:1px dashed var(--faint);background:transparent;color:var(--faint);font:600 11.5px/1.2 var(--mono,monospace);cursor:pointer;white-space:nowrap}
+.fech-btn:active{transform:scale(.97)}
+</style>
 </head>
 <body>
 <!-- ═══════════ TEMPO GRÁFICO · VÉU DA TROCA ═══════════ -->
@@ -11155,7 +11164,7 @@ html.cat-on .toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top
           </div>
           <!-- 2 · as quatro velas do quadrante -->
           <div class="mesa-q">
-            <div class="mesa-lab"><b id="quadLab"></b><span id="regState"></span></div>
+            <div class="mesa-lab"><b id="quadLab"></b><span id="regState"></span><button type="button" class="fech-btn" id="btnFechar" style="display:none"></button></div>
             <div class="cycle velas" id="cycle"></div>
             <div id="cycleCont"></div>
           </div>
@@ -11978,7 +11987,122 @@ function mascarasQ(a){
   return m;
 }
 /* a máscara de um quadrante num dia: null (todas abertas) ou [bool × NV] */
-function mascaraQ(date,q,a){const m=mascarasQ(a||A());return m?(m[wdOf(date)]||[])[q]||null:null;}
+function mascaraQBase(date,q,a){const m=mascarasQ(a||A());return m?(m[wdOf(date)]||[])[q]||null:null;}
+/* ═══ MERCADO FECHADO A PARTIR DE UMA VELA ═══
+   Marcado no Registro ("Mercado fechou aqui"), vale para todos os pares e todos
+   os tempos gráficos: é um instante só, guardado fora do catálogo de cada tempo
+   (aparelho + conta na nuvem). A partir dele as velas não pedem catalogação e não
+   contam como falta. Para reabrir: toque numa vela fechada ou no botão. */
+var FECHOS=[];                 /* [{ini:ms, fim:ms|null}] — fim null = ainda fechado */
+var FECHOS_TS=0;               /* quando mudou pela última vez (ms) */
+var _fcMapa=new Map();         /* cache: dia|quadrante → velas fechadas */
+var _fcRef=null;
+const FECHOS_KEY='mercadoFechos.v1';
+function fechosNormalizar(){
+  const v=(FECHOS||[]).filter(f=>f&&typeof f.ini==='number'&&(f.fim==null||f.fim>f.ini)).sort((a,b)=>a.ini-b.ini);
+  const out=[];
+  for(const f of v){
+    const u=out[out.length-1];
+    if(u&&(u.fim==null||f.ini<=u.fim)){if(u.fim!=null){if(f.fim==null)u.fim=null;else if(f.fim>u.fim)u.fim=f.fim;}}
+    else out.push({ini:f.ini,fim:f.fim==null?null:f.fim});
+  }
+  FECHOS=out;_fcMapa=new Map();
+}
+/* a partir de que instante o mercado está fechado? (null = aberto) */
+function fechadoEm(ms){for(const f of FECHOS)if(ms>=f.ini&&(f.fim==null||ms<f.fim))return f;return null;}
+/* instante (ms) em que começa a vela i do quadrante q do dia date */
+function instVela(date,q,i){return setQ(parseISO(date),q,i*MV).getTime();}
+/* velas do quadrante q que o mercado fechou (null se nenhuma) */
+function fechosQ(date,q){
+  if(!FECHOS||!FECHOS.length)return null;
+  const k=date+'|'+q;
+  if(_fcMapa.has(k))return _fcMapa.get(k);
+  let r=null;
+  for(let i=0;i<NV;i++)if(fechadoEm(instVela(date,q,i))){if(!r)r=new Array(NV).fill(false);r[i]=true;}
+  if(_fcMapa.size>4000)_fcMapa.clear();
+  _fcMapa.set(k,r);return r;
+}
+/* máscara do registro: o horário do par menos as velas que o mercado fechou */
+function mascaraQ(date,q,a){
+  const base=mascaraQBase(date,q,a);
+  const fq=fechosQ(date,q);
+  if(!fq)return base;
+  const out=base?base.slice():new Array(NV).fill(true);
+  for(let i=0;i<NV;i++)if(fq[i])out[i]=false;
+  return out;
+}
+function hhmmMs(ms){const d=new Date(ms);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes());}
+function fechosGuardar(enviar){
+  if(!(typeof SOULEITOR!=='undefined'&&SOULEITOR)){try{localStorage.setItem(FECHOS_KEY,JSON.stringify({f:FECHOS,ts:FECHOS_TS}));}catch(e){}}
+  if(enviar)fechosNuvem();
+}
+function fechosNuvem(){
+  try{if(!FB||!FB.db||!FBuser||(typeof SOULEITOR!=='undefined'&&SOULEITOR))return;
+    FB.db.ref('usuarios/'+FBuser.uid+'/prefs/mercadoFechos').set({f:JSON.stringify(FECHOS),ts:FECHOS_TS}).catch(()=>{});}catch(e){}
+}
+/* liga na conta: a mudança mais recente vence; a de outro aparelho chega ao vivo */
+function fechosLigar(uid){
+  try{
+    if(!FB||!FB.db||!uid)return null;
+    if(_fcRef){try{_fcRef.off();}catch(e){}}
+    const r=FB.db.ref('usuarios/'+uid+'/prefs/mercadoFechos');_fcRef=r;
+    const dono=!!FBuser&&FBuser.uid===uid&&!(typeof SOULEITOR!=='undefined'&&SOULEITOR);
+    r.on('value',sn=>{
+      const v=sn.val(),rt=v?(+v.ts||0):0;
+      if(rt>FECHOS_TS){
+        let L=[];try{L=JSON.parse(v.f)||[];}catch(e){L=[];}
+        FECHOS=Array.isArray(L)?L:[];FECHOS_TS=rt;fechosNormalizar();
+        if(dono)fechosGuardar(false);
+        agendarRender();
+      }else if(dono&&FECHOS_TS>rt)fechosNuvem();
+    });
+    return r;
+  }catch(e){return null;}
+}
+function fechosSalvar(){FECHOS_TS=Date.now();fechosGuardar(true);agendarRender();}
+function fecharMercadoA(ms){
+  if(fechadoEm(ms))return false;
+  FECHOS.push({ini:ms,fim:null});fechosNormalizar();fechosSalvar();return true;
+}
+/* reabre a partir de ms: o trecho fechado antes dele continua fechado */
+function reabrirMercadoA(ms){
+  const f=fechadoEm(ms);if(!f)return false;
+  if(f.ini===ms)FECHOS=FECHOS.filter(x=>x!==f);
+  else f.fim=ms;
+  fechosNormalizar();fechosSalvar();return true;
+}
+function reabrirDaVela(date,hour,i){
+  if(typeof soLeitura==='function'&&soLeitura())return;
+  const ms=instVela(date,hour,i);
+  if(reabrirMercadoA(ms))toast('Mercado reaberto a partir de '+hhmmMs(ms)+'. Vale para todos os pares e tempos gráficos.');
+}
+/* o botão do quadrante: fecha antes da próxima vela a catalogar, ou reabre a primeira vela fechada */
+function atualizaBtnFechar(date,hour,nq,ib){
+  const b=$('#btnFechar');if(!b)return;
+  if(!b._ok){b._ok=1;b.addEventListener('click',()=>{
+    if(typeof soLeitura==='function'&&soLeitura())return;
+    const ms=+b.dataset.ms;if(!ms)return;
+    if(b.dataset.acao==='fechar'){if(fecharMercadoA(ms))toast('Mercado fechado a partir de '+hhmmMs(ms)+'. Vale para todos os pares e tempos gráficos.');}
+    else if(reabrirMercadoA(ms))toast('Mercado reaberto a partir de '+hhmmMs(ms)+'.');
+  });}
+  if(nq!==-1){
+    b.dataset.acao='fechar';b.dataset.ms=String(instVela(date,hour,nq));
+    b.textContent='⊘ Mercado fechou aqui';
+    b.title='Fecha o mercado a partir da vela das '+rotVq(hour,nq)+', em todos os pares e tempos gráficos';
+    b.style.display='';
+  }else if(ib!==-1){
+    b.dataset.acao='reabrir';b.dataset.ms=String(instVela(date,hour,ib));
+    b.textContent='Reabrir mercado aqui';
+    b.title='Reabre o mercado a partir da vela das '+rotVq(hour,ib);
+    b.style.display='';
+  }else b.style.display='none';
+}
+function fechosCarregar(){
+  try{const o=JSON.parse(localStorage.getItem(FECHOS_KEY)||'null');
+    if(o&&Array.isArray(o.f)){FECHOS=o.f;FECHOS_TS=+o.ts||0;}}catch(e){FECHOS=[];}
+  fechosNormalizar();
+}
+fechosCarregar();
 function velaAberta(date,q,i,a){const mk=mascaraQ(date,q,a);return !mk||!!mk[i];}
 /* quantas velas abertas o quadrante tem (NV, ou menos no quadrante parcial) */
 function abertasQ(date,q,a){const mk=mascaraQ(date,q,a);return mk?mk.filter(Boolean).length:NV;}
@@ -14745,13 +14869,22 @@ function renderRegistroBase(){
      velas da hora seguinte, que você cataloga normalmente no próximo quadrante. */
   const quad=cell(date,hour,false)||vazioQ();
   const nq=nextEmptyHora(quad,date,hour);  /* próxima vela do quadrante a registrar */
+  const mkB=mascaraQBase(date,hour);       /* horário do par neste dia, sem o fechamento */
+  const fqQ=fechosQ(date,hour);            /* velas que o mercado fechou */
+  const ib=fqQ?(()=>{for(let i=0;i<NV;i++)if(fqQ[i]&&!quad[i]&&(!mkB||mkB[i]))return i;return -1;})():-1;
   const mkQ=mascaraQ(date,hour);           /* quadrante parcial: só as velas abertas aparecem */
 
   const corSt=x=>x==='G'?'Verde':x==='D'?'Doji':'Vermelha';
   const agoraD=new Date(),ehHoje=date===todayISO();
   let html='';
   for(let i=0;i<NV;i++){
-    if(mkQ&&!mkQ[i])continue;
+    if(mkB&&!mkB[i])continue;
+    if(fqQ&&fqQ[i]&&!quad[i]){
+      html+='<button class="step fech" data-i="'+i+'" title="Mercado fechado: toque para reabrir a partir desta vela">'+
+        '<span class="vela" aria-hidden="true"><i class="pv"></i><i class="cp"></i></span>'+
+        '<span class="time">'+rotVq(hour,i)+'</span><span class="st">✕ fechado</span></button>';
+      continue;
+    }
     const cor=quad[i],filled=!!cor;
     /* a vela ainda está se formando no gráfico: fecha só no fim dos 15 minutos */
     const fimVela=parseISO(date);setQ(fimVela,hour,i*MV+MV);
@@ -14765,8 +14898,8 @@ function renderRegistroBase(){
       '<span class="st">'+st+'</span></button>';
   }
   $('#cycle').innerHTML=html;
-  $('#cycle').style.setProperty('--nvq',mkQ?mkQ.filter(Boolean).length:NV);
-  $('#cycle').classList.toggle('parcial',!!mkQ);
+  $('#cycle').style.setProperty('--nvq',mkB?mkB.filter(Boolean).length:NV);
+  $('#cycle').classList.toggle('parcial',!!mkB||!!fqQ);
   renderFita(date,hour);
 
   $('#cycleCont').innerHTML='';   /* sem referência escolhida não há uma escada só para continuar */
@@ -14795,9 +14928,10 @@ function renderRegistroBase(){
   if(btnD)btnD.classList.toggle('aguarda',!!fimAlvo);
   clearTimeout(window.__regAbertaT);
   if(fimAlvo)window.__regAbertaT=setTimeout(()=>{if(VIEW==='registro'&&!document.hidden)agendarRender();},Math.max(500,fimAlvo.getTime()-Date.now()-29000));
-  $('#regState').textContent=nq===-1?(alvo?'próxima '+alvo:'completo')
+  $('#regState').textContent=nq===-1?(ib!==-1?'⊘ mercado fechado':alvo?'próxima '+alvo:'completo')
     :fimAlvo?alvo+' aberta · fecha '+p2(fimAlvo.getHours())+':'+p2(fimAlvo.getMinutes())
     :'agora: '+alvo;
+  atualizaBtnFechar(date,hour,nq,ib);
   const bd=$('#btnDesfazer');if(bd)bd.disabled=false;
   if(nq===-1){const r=$('#regResult');
     r.textContent='Todas as velas deste quadrante estão registradas';
@@ -14814,12 +14948,14 @@ function renderFita(date,hour){
   const hoje=todayISO(),hAg=qAgora();
   let nOk=0;
   const chip=h=>{
-    const c=dias[String(h)]||[],mk=mascaraQ(date,h),n=marcadasQ(c,date,h),tot=abertasQ(date,h);
+    const c=dias[String(h)]||[],mkB=mascaraQBase(date,h),fq=fechosQ(date,h),n=marcadasQ(c,date,h),tot=abertasQ(date,h);
+    const fx=!!fq&&VIDX.some(i=>fq[i]&&!c[i]&&(!mkB||mkB[i]));
+    const tudoFech=fx&&tot===0;
     if(n===tot)nOk++;
     const fut=date>hoje||(date===hoje&&h>hAg);
-    const cls='fh'+(h===hour?' on':'')+(n===tot?' ok':n?' meio':'')+(fut?' fut':'')+(date===hoje&&h===hAg?' ag':'');
-    const inn='<b>'+(mk?rotVq(h,mk.indexOf(true)):rotQh(h))+'</b><span class="fh-v">'+
-      VIDX.filter(i=>!mk||mk[i]).map(i=>'<i'+(c[i]?' class="'+(c[i]==='G'?'g':c[i]==='R'?'r':'d')+'"':'')+'></i>').join('')+'</span>';
+    const cls='fh'+(h===hour?' on':'')+(tudoFech?' fech':n===tot?' ok':n?' meio':'')+(fut?' fut':'')+(date===hoje&&h===hAg?' ag':'');
+    const inn='<b>'+(mkB?rotVq(h,mkB.indexOf(true)):rotQh(h))+'</b><span class="fh-v">'+
+      VIDX.filter(i=>!mkB||mkB[i]).map(i=>fq&&fq[i]&&!c[i]?'<i class="x"></i>':'<i'+(c[i]?' class="'+(c[i]==='G'?'g':c[i]==='R'?'r':'d')+'"':'')+'></i>').join('')+'</span>';
     return [cls,inn,rotQh(h)+', '+n+' de '+tot+' velas'];
   };
   const kDia=D.active+'|'+date+'|'+hs.join(',');
@@ -14988,6 +15124,7 @@ let VSabriu=0;
 function editCandle(date,hour,i){
   cancelAuto();
   const c=cell(date,hour,false);
+  {const fq=fechosQ(date,hour);if(fq&&fq[i]&&!(c&&c[i])){reabrirDaVela(date,hour,i);return;}}
   if(!c||!c[i])return;
   VS={date:date,hour:hour,i:i};
   $('#vsTit').textContent='Vela das '+rotVq(hour,i);
@@ -18922,6 +19059,7 @@ function cloudAttach(uid){
   rSess.on('value',sn=>applySessao(sn.val()));
   refs=[rPares,rTumbas,rSess];
   {const rn=(typeof NAVORD==='object'&&NAVORD.nuvemLigar)?NAVORD.nuvemLigar():null;if(rn)refs.push(rn);}
+  {const rf=fechosLigar(uid);if(rf)refs.push(rf);}
   gradeNuvem(uid,base);
 }
 /* M30/H1: a primeira vez na grade da corretora, o catálogo da nuvem na grade
